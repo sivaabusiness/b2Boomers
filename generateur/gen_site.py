@@ -741,7 +741,7 @@ def accueil():
   <div class="wrap">
     <p class="kicker">Nos prestations</p>
     <h2 class="t">De la création à l'entretien, tout votre extérieur</h2>
-    <p class="intro"><span class="pc">Quatre métiers, une seule équipe à Lens, Béthune, Arras et alentours : un seul interlocuteur, du premier appel à la fin du chantier.</span><span class="mo">Quatre métiers, une seule équipe, un seul interlocuteur.</span></p>
+    <p class="intro"><span class="pc">Quatre métiers à Lens, Béthune, Arras et 30 km autour, et un seul contact pour tout votre projet : on vous suit du premier appel à la fin du chantier.</span><span class="mo">Quatre métiers, un seul contact pour tout votre projet.</span></p>
     <div class="presta">
 {cartes}
     </div>
@@ -776,7 +776,7 @@ def accueil():
   <div class="wrap">
     <div>
       <h2>Clôture couchée par le vent, arbre tombé dans le jardin ?</h2>
-      <p>Appelez-nous, ou commencez votre message par URGENT : on vous rappelle en priorité.</p>
+      <p>Appelez-nous, ou choisissez « Urgent » dans le formulaire : on vous rappelle en priorité.</p>
     </div>
     <div class="act">
       {tel("btn", TEL_IC + "Appeler maintenant")}
@@ -825,7 +825,7 @@ def accueil():
       <ul class="communes">{communes}</ul>
       <div class="encart">
         <h3>Votre commune n'y est pas ?</h3>
-        <p>Si vous êtes entre Béthune, Lens et Arras, ou à moins de 20 km de l'une d'elles, c'est dans la zone.</p>
+        <p>Si vous êtes entre Béthune, Lens et Arras, ou à moins de 30 km de l'une d'elles, c'est dans la zone.</p>
         <a class="btn" href="devis.html">Recevoir mon devis gratuit</a>
       </div>
     </div>
@@ -849,7 +849,7 @@ def accueil():
 <section class="final">
   <img class="fond" src="photos/equipe.webp" alt="" width="1600" height="1000" loading="lazy">
   <div class="wrap">
-    <h2>Un devis clair, un chantier propre, un seul interlocuteur</h2>
+    <h2>Un devis clair, un chantier propre, un suivi du premier appel à la fin</h2>
     <p>Devis et déplacement gratuits, sans engagement. On vous rappelle sous 24 h.</p>
     <div class="final-act"><a class="btn" href="devis.html">Recevoir mon devis gratuit</a>{tel("btn btn-blanc", TEL_IC + "Appeler le " + TEL_AFF)}</div>
   </div>
@@ -892,7 +892,7 @@ def etape2(exemple, visible=False, choisi=""):
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi>{choisi}</b>
       <button type="button" data-retour>Modifier</button></p>
     <input type="hidden" name="service" value="{choisi}">
-    <label for="f-nom">Votre nom</label>
+    <label for="f-nom">Votre nom et prénom</label>
     <input id="f-nom" type="text" name="nom" autocomplete="name" required>
     <label for="f-tel">Votre téléphone</label>
     <input id="f-tel" type="tel" name="tel" inputmode="tel" autocomplete="tel"
@@ -918,7 +918,7 @@ def tunnel(s):
 {entete()}
 <div class="bandeau" style="background-image:url('{photo}');background-position:{s.get('focus','center')}">
   <div class="wrap">
-    <h1>{s['nom']} en Artois : {s['benefice']}</h1>
+    <h1>{s['nom']} en Artois : {s['benefice']}</h1>
     <p>On vous rappelle : devis et déplacement gratuits sous 24 h</p>
   </div>
 </div>
@@ -1372,6 +1372,7 @@ SOUS_JS = ("<script>(function(){try{var t=new URLSearchParams(location.search).g
            + json.dumps(SOUS_TRAVAUX, ensure_ascii=False)
            + ",e=document.getElementById('sous-hero');if(e&&t&&m[t])e.textContent=m[t];}catch(x){}})()</script>")
 def optim(h):
+    h = _re.sub(r"(>[^<]*?)24 h", lambda m: m.group(1) + "24\u00a0h", h)
     h = h.replace(">Aménagement, plantations<", ">Aménage&shy;ment, plantations<")
     if 'id="sous-hero"' in h:
         h = h.replace('id="sous-hero">', 'id="sous-hero">', 1)
