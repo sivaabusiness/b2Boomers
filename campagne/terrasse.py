@@ -21,7 +21,7 @@ TITRES_LIBRES = [
     "Entrée De Garage Pavée",
     "Enrochement De Talus",
     "Pavés Qui Bougent ?",
-    "Une Base Solide Qui Dure",
+    "De Niveau, Sans Flaque",
     "Devis & Déplacement Gratuits",
     "On Vous Rappelle Sous 24 h",
     "Devis Écrit Avant Travaux",
