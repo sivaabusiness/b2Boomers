@@ -670,7 +670,7 @@ def accueil():
 <section class="hero" data-photo-travaux>
   <div class="wrap">
     <div>
-      <h1><span data-titre-travaux>Paysagiste</span> à {VILLES} et alentours</h1>
+      <h1><span data-titre-travaux>Paysagiste</span> à {VILLES} et 30 km autour</h1>
       <p class="phrase">On vous rappelle : devis et déplacement gratuits sous 24 h.</p>
       <p class="sous pc" id="sous-hero">Pas de formulaire à rallonge ni d'appels à répétition : deux clics pour décrire vos travaux, on vous rappelle pour préciser votre projet, et vous décidez sans pression.</p>
       {tel("btn btn-blanc", TEL_IC + "Appeler le " + TEL_AFF)}
