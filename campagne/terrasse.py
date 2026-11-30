@@ -32,7 +32,7 @@ TITRES_LIBRES = [
 DESCRIPTIONS = [
     "Terrasse bois, composite ou dalles, allée, cour, muret : base solide et finitions nettes.",
     "Remplissez le formulaire en 2 minutes pour obtenir votre prix. On vous rappelle sous 24 h.",
-    "Lens, Béthune, Arras : on se déplace, on mesure, et devis écrit avant travaux.",
+    "Entreprise assurée partout en Artois. Devis écrit avant travaux, chantier rendu propre.",
     "Appelez-nous ou laissez votre demande : devis et déplacement gratuits, sans engagement.",
 ]
 
