@@ -705,8 +705,8 @@ def accueil():
     <p class="kicker">Nos engagements</p>
     <h2 class="t">Votre jardin entre de bonnes mains</h2>
     <div class="eng">
-      <div>{ic(ICONES['rappel'])}<h3>Rappel sous 24 h</h3><p class="pc">Vous laissez votre demande, on vous rappelle dans la journée, au plus tard le lendemain.</p></div>
-      <div>{ic(ICONES['gratuit'])}<h3>Devis et déplacement gratuits</h3><p class="pc">On vient voir le terrain, on mesure, on vous conseille. Sans engagement.</p></div>
+      <div>{ic(ICONES['rappel'])}<h3>Rappel sous 24 h, devis gratuit</h3><p class="pc">Vous laissez votre demande, on vous rappelle, puis on vient voir le terrain. Gratuit et sans engagement.</p></div>
+      <div>{ic(ICONES['gratuit'])}<h3>Prix fixé avant de commencer</h3><p class="pc">Vous recevez un devis écrit et détaillé avant les travaux. Pas de mauvaise surprise sur la facture.</p></div>
       <div>{ic(ICONES['assure'])}<h3>Assurés et équipés</h3><p class="pc">Mini-pelle, plaque vibrante, taille-haie, broyeur : le bon outil pour chaque chantier.</p></div>
       <div>{ic(ICONES['propre'])}<h3>Chantier rendu propre</h3><p class="pc">Déchets verts et gravats évacués, allées balayées. Vous retrouvez un jardin net.</p></div>
     </div>
