@@ -52,7 +52,7 @@ SERVICES = [
          urgent=("Urgent : jardin à sécuriser", "haie ou clôture tombée, jardin à sécuriser"),
          exemple="ex. haie de thuyas d'environ 20 m, 2 m de haut, à tailler avant l'hiver, puis entretien à l'année…",
          avant="haie débordante et pelouse trop haute", apres="haie taillée au cordeau, pelouse tondue"),
-    dict(slug="cloture-portail", nom="Clôture et portail", bouton="Clôture, portail",
+    dict(slug="cloture-portail", nom="Clôtures et portails", bouton="Clôtures, portails",
          court="Clôture", benefice="chez vous, à l'abri des regards",
          intro="Panneaux, bois, brise-vue ou portail : une clôture droite, solide, bien ancrée.",
          cas=["Clôture en panneaux rigides ou grillage, poteaux scellés",
@@ -599,7 +599,7 @@ PAGE_DE = {"amenagement-jardin": "creation-jardin", "terrasse-allee": "terrasses
 
 SOUS_MENU = "".join(f'<a href="{p}.html"><i data-ic="{ic}"></i>{n}</a>' for p, ic, n in [
     ("creation-jardin", "jardin", "Aménagement de jardin"), ("terrasses", "terrasse", "Terrasse et allées"),
-    ("entretien-jardin", "taille", "Entretien de jardin"), ("clotures-portails", "cloture", "Clôture et portail")])
+    ("entretien-jardin", "taille", "Entretien de jardin"), ("clotures-portails", "cloture", "Clôtures et portails")])
 
 def liens_detail():
     return "".join(f'<li><a href="{q["slug"]}.html">{q["nom"]}</a></li>' for q in PAGES)
@@ -1372,6 +1372,7 @@ SOUS_JS = ("<script>(function(){try{var t=new URLSearchParams(location.search).g
            + json.dumps(SOUS_TRAVAUX, ensure_ascii=False)
            + ",e=document.getElementById('sous-hero');if(e&&t&&m[t])e.textContent=m[t];}catch(x){}})()</script>")
 def optim(h):
+    h = h.replace(">Aménagement, plantations<", ">Aménage&shy;ment, plantations<")
     if 'id="sous-hero"' in h:
         h = h.replace('id="sous-hero">', 'id="sous-hero">', 1)
         h = _re.sub(r'(<p class="sous pc" id="sous-hero">.*?</p>)', lambda m: m.group(1) + SOUS_JS, h, count=1, flags=_re.S)

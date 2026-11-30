@@ -198,9 +198,9 @@ dict(
 dict(
   slug="clotures-portails", tunnel="cloture-portail", cat="Clôtures",
   nom="Clôtures et portails", court="Clôture",
-  h1="Pose de clôture et portail à Lens, Béthune, Arras et 30 km autour",
-  title="Clôture et portail à Lens, Béthune, Arras | Devis gratuit",
-  desc="Pose de clôture et portail à Lens, Béthune, Arras : panneaux rigides, bois, brise-vue, portillon. On vous rappelle sous 24 h, devis gratuit.",
+  h1="Pose de clôtures et portails à Lens, Béthune, Arras et 30 km autour",
+  title="Clôtures et portails à Lens, Béthune, Arras | Devis gratuit",
+  desc="Pose de clôtures et portails à Lens, Béthune, Arras : panneaux rigides, bois, brise-vue, portillon. On vous rappelle sous 24 h, devis gratuit.",
   photo="action-cloture-portail",
   accroche="Panneaux rigides, bois, brise-vue ou portail : une clôture droite, solide et bien ancrée.",
   intro=[
