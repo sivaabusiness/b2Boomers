@@ -730,9 +730,8 @@ def accueil():
         <p>À la fin, le chantier est nettoyé : déchets verts, terre en trop et gravats sont évacués.</p>
       </div>
       <ul class="garanties pc">
-        <li>Devis écrit et détaillé</li><li>Déplacement gratuit</li>
-        <li>Végétaux adaptés à votre sol</li><li>Matériel adapté à chaque chantier</li>
-        <li>Déchets verts évacués</li><li>Chantier rendu propre</li>
+        <li>Déplacement gratuit</li><li>Végétaux adaptés à votre sol</li>
+        <li>Matériel adapté à chaque chantier</li><li>Déchets verts évacués</li>
       </ul>
     </div>
   </div>
