@@ -44,7 +44,7 @@ GARDES = ("portail electrique", "portail électrique", "achat et pose portail")
 AJOUTS = [("porte de garage", "PHRASE"), ("porte garage", "PHRASE"), ("action", "BROAD")]
 # les négatifs conseillés dans nos échanges : on vérifie qu'ils sont bien là
 CONSEILLES = ["pje", "perenia", "pérénia", "jardilex", "edelman", "carnel", "ehtre", "vie active", "ab paysage",
-              "job", "jobs", "alternance", "stage", "galet", "galets", "déco", "deco", "plot", "plots", "simulateur",
+              "job", "jobs", "alternance", "stage", "galet", "galets", "déco", "deco", "simulateur",
               "fixation", "arbuste pour", "arbustes pour", "arbre pour", "serre", "modele", "modèle", "exemple",
               "horaire", "horaires", "photinia", "grès", "gres", "beton bois", "a poisson", "gabion", "carrelage",
               "moderne"]
@@ -125,6 +125,9 @@ def bilan(ads, negs):
     print(f"  Nos négatifs conseillés : {len(CONSEILLES) - len(absents)}/{len(CONSEILLES)} présents")
     if absents:
         print("  ABSENTS :", ", ".join(absents))
+    for mauvais in ("plot", "plots"):
+        if mauvais in textes:
+            print(f"  À RETIRER : « {mauvais} » bloque ton mot-clé « pose terrasse sur plot »")
     return manquants, absents
 
 
