@@ -228,6 +228,16 @@ nav.ancres .sous-menu i{flex:none;width:22px;height:22px;background:var(--sauge)
 .h-wa{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;background:#fff;color:#128C4A;border:1.5px solid #BFE3CC;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 8px 18px -12px rgba(0,0,0,.25);transition:transform .15s ease,box-shadow .15s ease}
 @media(hover:hover){.h-wa:hover{transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(18,140,74,.45)}}
 header.top .wrap .btn+.h-wa{margin-left:-14px}
+.wa-modale{position:fixed;inset:0;z-index:200;background:rgba(20,26,22,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.wa-modale[hidden]{display:none}
+.wa-boite{position:relative;background:#fff;border-radius:18px;padding:28px 30px 22px;max-width:360px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.wa-boite h3{margin:0 0 12px;font-size:21px;color:var(--sauge-n)}
+.wa-boite img{display:block;margin:0 auto 10px;width:210px;height:210px}
+.wa-boite p{margin:0 0 14px;font-size:15px;color:var(--gris)}
+.wa-boite .wa-web{width:100%;background:#128C4A}
+.wa-boite .wa-num{margin:12px 0 0}
+.wa-boite .wa-num b{white-space:nowrap}
+.wa-fermer{position:absolute;top:8px;right:12px;border:0;background:none;font-size:28px;line-height:1;color:var(--gris);cursor:pointer}
 header.top .btn{min-height:48px;padding:0 20px;font-size:16px}
 /* HERO */
 .hero{position:relative;background:var(--sauge-f) url("photos/action-amenagement-jardin.webp") center/cover no-repeat;color:#fff}
@@ -1372,6 +1382,21 @@ SOUS_TRAVAUX = {
 SOUS_JS = ("<script>(function(){try{var t=new URLSearchParams(location.search).get('travaux'),m="
            + json.dumps(SOUS_TRAVAUX, ensure_ascii=False)
            + ",e=document.getElementById('sous-hero');if(e&&t&&m[t])e.textContent=m[t];}catch(x){}})()</script>")
+# Sur ordinateur, WhatsApp ne s'ouvre pas toujours : fenêtre avec QR code (à scanner avec le téléphone) + WhatsApp Web
+WA_TEXTE = "Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20des%20travaux%20de%20jardin."
+WA_MODALE = ('<div class="wa-modale" id="wa-modale" hidden role="dialog" aria-modal="true" aria-labelledby="wa-titre">'
+  '<div class="wa-boite"><button type="button" class="wa-fermer" aria-label="Fermer">×</button>'
+  '<h3 id="wa-titre">Écrivez-nous sur WhatsApp</h3>'
+  '<img src="photos/whatsapp-qr.svg" alt="QR code WhatsApp" width="210" height="210">'
+  '<p>Scannez ce code avec l\'appareil photo de votre téléphone : la conversation s\'ouvre directement.</p>'
+  '<a class="btn wa-web" href="https://web.whatsapp.com/send?phone=' + WA_NUM + '&amp;text=' + WA_TEXTE + '" target="_blank" rel="noopener">Ouvrir WhatsApp Web</a>'
+  '<p class="wa-num">Ou depuis votre téléphone : <b>' + TEL_AFF + '</b></p></div></div>')
+WA_MODALE_JS = ("<script>(function(){var m=document.getElementById('wa-modale');if(!m)return;"
+  "function fermer(){m.hidden=true;}"
+  "document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a.h-wa');"
+  "if(a&&matchMedia('(hover:hover) and (pointer:fine)').matches){e.preventDefault();m.hidden=false;return;}"
+  "if(e.target===m||(e.target.closest&&e.target.closest('.wa-fermer')))fermer();});"
+  "document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});})()</script>")
 def optim(h):
     h = _re.sub(r"(>[^<]*?)24 h", lambda m: m.group(1) + "24\u00a0h", h)
     h = h.replace(">Aménagement, plantations<", ">Aménage&shy;ment, plantations<")
@@ -1380,7 +1405,7 @@ def optim(h):
         h = _re.sub(r'(<p class="sous pc" id="sous-hero">.*?</p>)', lambda m: m.group(1) + SOUS_JS, h, count=1, flags=_re.S)
     if '<header class="top">' in h:
         h = _re.sub(r'(<header class="top">.*?<a class="btn" href="[^"]*">Devis gratuit</a>)', lambda m: m.group(1) + WA_BTN, h, count=1, flags=_re.S)
-        h = h.replace("</body>", WA_JS + "\n</body>", 1)
+        h = h.replace("</body>", WA_MODALE + WA_JS + WA_MODALE_JS + "\n</body>", 1)
     # Liens internes vers l'accueil : "/" (et non index.html, dont la canonical pointe vers "/")
     h = h.replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"')
     # Navigation agentique (WebMCP) : formulaires décrits pour les assistants IA
