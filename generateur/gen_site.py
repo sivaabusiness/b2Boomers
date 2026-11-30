@@ -534,7 +534,7 @@ form button[type=submit]:hover{background:var(--brique-f)}
 
 CONFIANCE = """  <div class="confiance">
     <div>Gratuit et sans engagement</div>
-    <div>Un seul appel, le nôtre, jamais de démarchage</div>
+    <div>Pas d'appels à répétition, jamais de démarchage</div>
     <div>Vos coordonnées ne sont jamais revendues</div>
   </div>"""
 
@@ -632,7 +632,7 @@ def accueil():
     communes = "".join(f'<li{" class=\"pc\"" if i >= 8 else ""}>{c}</li>' for i, c in enumerate(COMMUNES))
     faq = [
         ("Vais-je être harcelé de coups de fil ?",
-         "Non. Vous recevez un seul appel : celui de la personne qui fera votre devis. Vos coordonnées ne sont jamais revendues ni partagées."),
+         "Non. On vous appelle pour préciser votre projet, puis pour fixer la visite sur place : c'est tout. Pas d'appels à répétition, et vos coordonnées ne sont jamais revendues."),
         ("Le devis est-il vraiment gratuit ?",
          "Oui. Le déplacement et le devis sont gratuits et sans engagement. Vous recevez un devis écrit et détaillé, et vous décidez tranquillement."),
         ("Sous quel délai pouvez-vous intervenir ?",
@@ -672,7 +672,7 @@ def accueil():
     <div>
       <h1><span data-titre-travaux>Paysagiste</span> à {VILLES} et alentours</h1>
       <p class="phrase">On vous rappelle : devis et déplacement gratuits sous 24 h.</p>
-      <p class="sous pc">Décrivez vos travaux en deux clics. Sans engagement, et sans démarchage derrière.</p>
+      <p class="sous pc" id="sous-hero">Pas de formulaire à rallonge ni d'appels à répétition : deux clics pour décrire vos travaux, on vous rappelle pour préciser votre projet, et vous décidez sans pression.</p>
       {tel("btn btn-blanc", TEL_IC + "Appeler le " + TEL_AFF)}
       <ul class="puces pc"><li>Professionnels assurés</li><li>Devis écrit avant travaux</li><li>Chantier rendu propre</li></ul>
     </div>
@@ -1362,7 +1362,20 @@ WA_JS = ("<script>document.addEventListener('click',function(e){var a=e.target&&
          "var s='';try{s=sessionStorage.getItem('suivi-src')||''}catch(x){}"
          "var d=JSON.stringify({page:location.pathname,numero:'+" + WA_NUM + "',appareil:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'ordinateur',source:('WhatsApp '+s).trim().slice(0,30)});"
          "try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/appel',new Blob([d],{type:'application/json'}))))fetch('/api/appel',{method:'POST',headers:{'Content-Type':'application/json'},body:d,keepalive:true})}catch(x){}},true)</script>")
+# Sous-titre de l'accueil adapté à l'annonce cliquée (?travaux=…), comme le titre
+SOUS_TRAVAUX = {
+    "cloture-portail": "Clôture rigide, brise-vue, portail : poteaux scellés au béton, ancienne clôture démontée et évacuée. Décrivez votre projet en deux clics.",
+    "terrasse-allee": "Terrasse, allée, cour, muret : une base solide et des finitions nettes. Décrivez votre projet en deux clics.",
+    "entretien-jardin": "Taille de haies, tonte, remise en état, ponctuel ou à l'année : déchets verts évacués. Décrivez vos besoins en deux clics.",
+    "amenagement-jardin": "Création de jardin, gazon, haies, plantations : on vous conseille sur place. Décrivez votre projet en deux clics.",
+}
+SOUS_JS = ("<script>(function(){try{var t=new URLSearchParams(location.search).get('travaux'),m="
+           + json.dumps(SOUS_TRAVAUX, ensure_ascii=False)
+           + ",e=document.getElementById('sous-hero');if(e&&t&&m[t])e.textContent=m[t];}catch(x){}})()</script>")
 def optim(h):
+    if 'id="sous-hero"' in h:
+        h = h.replace('id="sous-hero">', 'id="sous-hero">', 1)
+        h = _re.sub(r'(<p class="sous pc" id="sous-hero">.*?</p>)', lambda m: m.group(1) + SOUS_JS, h, count=1, flags=_re.S)
     if '<header class="top">' in h:
         h = _re.sub(r'(<header class="top">.*?<a class="btn" href="[^"]*">Devis gratuit</a>)', lambda m: m.group(1) + WA_BTN, h, count=1, flags=_re.S)
         h = h.replace("</body>", WA_JS + "\n</body>", 1)
