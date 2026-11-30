@@ -386,6 +386,7 @@ footer.pied{background:var(--sauge-n);color:rgba(255,255,255,.75);padding:70px 0
 .cols ul{list-style:none;margin:0;padding:0}.cols li{margin:0 0 8px}
 .cols a{text-decoration:none}.cols a:hover{color:#fff}
 footer.pied .marque{color:#fff;margin-bottom:12px}
+footer.pied .pied-desc{max-width:340px;line-height:1.6;margin:0 0 14px}
 footer.pied .tel a{color:#fff;font-weight:700;font-size:19px;text-decoration:none}
 .bas{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px}
 .bas a{text-decoration:none}
@@ -861,7 +862,7 @@ def accueil():
     <div class="cols">
       <div>
         <a class="marque" href="index.html">{LOGO}{NOM}</a>
-        <p class="pc">Création, aménagement et entretien de jardins à Lens, Béthune, Arras et alentours.</p>
+        <p class="pied-desc">Paysagiste dans le Pas-de-Calais : création et aménagement de jardin, terrasses et allées, murets, gazon, plantations et haies, clôtures et portails, entretien à l'année. Nous intervenons à Lens, Béthune, Arras et dans un rayon de 30 km : Liévin, Hénin-Beaumont, Bruay-la-Buissière, Carvin, Avion, Lillers et alentours. Devis et déplacement gratuits, rappel sous 24 h.</p>
         <p class="tel">{tel()}</p>
       </div>
       <div class="pied-presta"><h4>Prestations</h4><ul>{prest_footer}</ul></div>
@@ -1151,7 +1152,7 @@ def pied_site(devis_href):
     <div class="cols">
       <div>
         <a class="marque" href="index.html">{LOGO}{NOM}</a>
-        <p class="pc">Création, aménagement et entretien de jardins à Lens, Béthune, Arras et alentours.</p>
+        <p class="pied-desc">Paysagiste dans le Pas-de-Calais : création et aménagement de jardin, terrasses et allées, murets, gazon, plantations et haies, clôtures et portails, entretien à l'année. Nous intervenons à Lens, Béthune, Arras et dans un rayon de 30 km : Liévin, Hénin-Beaumont, Bruay-la-Buissière, Carvin, Avion, Lillers et alentours. Devis et déplacement gratuits, rappel sous 24 h.</p>
         <p class="tel">{tel()}</p>
       </div>
       <div class="pied-presta"><h4>Prestations</h4><ul>{liens_detail()}</ul></div>
