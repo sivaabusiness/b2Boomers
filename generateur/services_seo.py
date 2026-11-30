@@ -216,7 +216,7 @@ dict(
   inclus=["Visite et devis gratuits", "Démontage et évacuation de l'ancienne clôture", "Poteaux alignés et scellés",
           "Pose des panneaux, grillage ou lames", "Portail, portillon et piliers", "Nettoyage du chantier"],
   conseils=[
-    ("Faut-il une autorisation ?", "Selon votre commune, une clôture peut demander une déclaration préalable en mairie, et le plan local d'urbanisme peut fixer une hauteur ou un aspect. On vérifie avec vous avant la pose."),
+    ("Faut-il une autorisation ?", "Dans le Pas-de-Calais comme partout, c'est votre commune qui décide : certaines demandent une déclaration préalable pour toute clôture, et le plan local d'urbanisme peut fixer une hauteur ou un aspect. Près d'un monument historique, comme dans le centre d'Arras, l'accord de l'architecte des Bâtiments de France est aussi nécessaire. On vérifie pour votre commune avant la pose."),
     ("Limite de propriété", "La clôture se pose en limite de votre terrain ou en retrait. En cas de doute sur la limite, mieux vaut en parler avec le voisin avant les travaux."),
   ],
   faq=[
