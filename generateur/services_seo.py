@@ -56,7 +56,7 @@ dict(
   inclus=["Visite, conseil sur les matériaux et devis gratuits", "Décaissement et évacuation des terres", "Fondation compactée et pente d'écoulement",
           "Pose bois, composite, dalles ou pierre", "Bordures, marches et raccords", "Nettoyage du chantier"],
   conseils=[
-    ("Faut-il une autorisation ?", "Une terrasse de plain-pied ne demande généralement pas d'autorisation. Une terrasse surélevée peut nécessiter une déclaration préalable selon sa hauteur et sa surface : on vérifie avec vous ce que prévoit votre commune."),
+    ("Faut-il une autorisation ?", "Une terrasse de plain-pied ne demande généralement pas d'autorisation. Une terrasse surélevée peut nécessiter une déclaration préalable selon sa hauteur et sa surface, et près d'un monument historique, comme dans le centre d'Arras, les règles sont plus strictes. Dans le Pas-de-Calais, chaque commune a son plan local d'urbanisme : on vérifie le vôtre avant les travaux."),
     ("Bien choisir son matériau", "Dans le Nord, l'humidité est l'ennemie du bois : on privilégie des essences ou des composites adaptés, et des dalles antidérapantes pour les zones à l'ombre."),
   ],
   faq=[
@@ -185,7 +185,7 @@ dict(
           "Muret, blocs, pierres ou enrochement", "Drainage à l'arrière de l'ouvrage", "Plantations de finition si souhaité"],
   conseils=[
     ("L'eau, ennemie des murs", "Derrière un muret de soutènement, l'eau s'accumule et pousse. Un drainage bien fait est indispensable pour que l'ouvrage dure."),
-    ("Faut-il une autorisation ?", "Selon la hauteur du mur et les règles de votre commune, une déclaration en mairie peut être nécessaire. On vérifie avec vous avant les travaux."),
+    ("Faut-il une autorisation ?", "Selon la hauteur du mur et le plan local d'urbanisme de votre commune, une déclaration en mairie peut être nécessaire. Près d'un monument historique, comme dans le centre d'Arras, l'accord de l'architecte des Bâtiments de France l'est aussi. On vérifie pour votre commune avant les travaux."),
   ],
   faq=[
     ("Muret ou enrochement, que choisir ?", "Le muret est plus net et prend moins de place, l'enrochement est plus naturel et convient aux grands talus. On vous conseille sur place."),

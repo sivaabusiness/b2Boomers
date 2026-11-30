@@ -640,7 +640,7 @@ def accueil():
         ("Que deviennent les déchets verts et la terre ?",
          "On les évacue. Branches, tontes, souches, terre en trop : tout est ramassé et le chantier est rendu propre. C'est précisé sur le devis."),
         ("Faut-il une autorisation pour une clôture ou une terrasse ?",
-         "Ça dépend de votre commune. Une clôture, un mur ou une terrasse surélevée peuvent demander une déclaration préalable en mairie. On regarde avec vous ce que prévoit votre commune avant les travaux."),
+         "Dans le Pas-de-Calais, c'est votre commune qui décide. Une clôture, un mur ou une terrasse surélevée peuvent demander une déclaration préalable en mairie, et près d'un monument historique, comme dans le centre d'Arras, l'accord de l'architecte des Bâtiments de France est aussi nécessaire. On regarde avec vous ce que prévoit votre commune avant les travaux."),
         ("Quelle est la meilleure période ?",
          "Les plantations se font idéalement de l'automne au début du printemps, hors gel. Le gazon se sème au printemps ou en début d'automne. Terrasses, allées et clôtures se font presque toute l'année, hors grosses pluies et gel."),
         ("Mon jardin est difficile d'accès, c'est possible ?",
@@ -809,7 +809,7 @@ def accueil():
     <p class="intro"><span class="pc">Planter, clôturer, construire une terrasse : quelques règles s'appliquent. On vous les explique avant de commencer.</span><span class="mo">Haie, clôture, terrasse : on vérifie les règles avant de commencer.</span></p>
     <div class="regles">
       <div class="regle">{ic(ICONES['distance'])}<div><h3>Distances de plantation</h3><p class="pc">Une haie de plus de 2 m de haut se plante à 2 m au moins de la limite du voisin, sinon à 50 cm (Code civil). On en tient compte dès le plan.</p><p class="mo">On plante à la bonne distance du voisin.</p></div></div>
-      <div class="regle">{ic(ICONES['autorisation'])}<div><h3>Autorisations en mairie</h3><p class="pc">Clôture, mur, terrasse surélevée : selon votre commune, une déclaration préalable peut être demandée. On vérifie avec vous.</p><p class="mo">On vérifie ce que demande votre commune.</p></div></div>
+      <div class="regle">{ic(ICONES['autorisation'])}<div><h3>Autorisations en mairie</h3><p class="pc">Clôture, mur, terrasse surélevée : chaque commune du Pas-de-Calais a ses règles, et une déclaration préalable peut être demandée. On vérifie pour la vôtre.</p><p class="mo">On vérifie ce que demande votre commune.</p></div></div>
       <div class="regle">{ic(ICONES['securite'])}<div><h3>Sécurité du chantier</h3><p class="pc">Réseaux enterrés repérés avant de creuser, zone de travail balisée, matériel rangé chaque soir.</p><p class="mo">Réseaux repérés, chantier balisé.</p></div></div>
     </div>
     <div class="remonte"><span>Une question sur votre projet ?</span><a class="btn" href="devis.html">Recevoir mon devis gratuit →</a></div>
