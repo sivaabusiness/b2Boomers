@@ -1046,8 +1046,8 @@ CONFID = f"""
 
 <h2>Mesure d'audience et cookies</h2>
 <p>Ce site n'utilise <b>aucun outil de mesure d'audience</b>.</p>
-<p>Les clics sur notre numéro de téléphone sont comptés <b>sans cookie</b> (page, heure, type d'appareil), pour vérifier les appels reçus.</p>
-<p>Si les annonces Google Ads sont mesurées (formulaire envoyé, appels), une petite barre vous demande d'abord votre accord. Sans accord, aucun cookie publicitaire n'est déposé. Avec votre accord, les cookies de Google sont conservés 13 mois au plus ; votre choix est gardé 6 mois. Pour en savoir plus sur Google : <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
+<p>Les clics sur notre numéro de téléphone et sur WhatsApp sont comptés <b>sans cookie</b> (page, heure, type d'appareil), pour vérifier les appels reçus.</p>
+<p>Les annonces Google Ads sont mesurées (formulaire envoyé, appels) : pour cela, Google dépose des cookies publicitaires sur votre appareil, conservés 13 mois au plus. Vous pouvez les bloquer ou les supprimer à tout moment dans les réglages de votre navigateur, et gérer vos préférences publicitaires sur <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a>. Pour en savoir plus sur Google : <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
 
 <h2>Vos droits</h2>
 <p>Vous pouvez demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:k.eklou.contact@gmail.com">k.eklou.contact@gmail.com</a>. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).</p>
