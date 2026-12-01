@@ -2,6 +2,7 @@
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
+CARTE_ZONE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "carte_zone.svg"), encoding="utf-8").read().replace('class="carte-zone"', 'class="carte-zone pc"')
 BASE = "https://allopaysagisteartois.fr"
 
 OUT = sys.argv[1]
@@ -370,6 +371,17 @@ input:focus,textarea:focus{outline:none;border-color:var(--sauge);box-shadow:0 0
 .zone .encart{background:#fff;color:var(--texte);border-radius:var(--r);padding:30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 .zone .encart h3{font-size:24px;color:var(--sauge-n)}
 .zone .encart p{color:var(--gris);margin:10px 0 20px}
+.zone-droite{display:grid;gap:18px}
+.carte-zone{width:100%;height:auto;border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.verif-form{display:flex;gap:10px}
+.verif-form input{flex:1;min-width:0}
+.verif-form .btn{flex:none;min-height:54px;padding:0 20px}
+.verif-res{margin-top:14px;padding:14px 16px;border-radius:12px;font-size:16px;line-height:1.5}
+.verif-res .btn{display:flex;width:100%;margin-top:12px}
+.verif-res.ok{background:#EAF4EA;color:#24502D;border:1.5px solid #BFDCC2}
+.verif-res.loin{background:#FDF3E8;color:#7A4A12;border:1.5px solid #F0D3AE}
+.verif-res.wait{background:#F4F4F1;color:var(--gris)}
 /* FAQ */
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
 .faq .gauche .btn{margin-top:28px}
@@ -830,10 +842,18 @@ def accueil():
     <p class="intro"><span class="pc">On intervient dans le bassin de Lens, autour de Béthune et dans l'Arrageois.</span><span class="mo">Bassin de Lens, Béthunois et Arrageois.</span></p>
     <div class="grille">
       <ul class="communes">{communes}</ul>
-      <div class="encart">
-        <h3>Votre commune n'y est pas ?</h3>
-        <p>Si vous êtes entre Béthune, Lens et Arras, ou à moins de 30 km de l'une d'elles, c'est dans la zone.</p>
-        <a class="btn" href="devis.html">Recevoir mon devis gratuit</a>
+      <div class="zone-droite">
+        {CARTE_ZONE}
+        <div class="encart verif">
+          <h3>Vous êtes dans la zone ?</h3>
+          <p>Tapez votre commune, on vous répond tout de suite.</p>
+          <form class="verif-form" id="verif-form" novalidate>
+            <label for="v-commune" class="sr-only">Votre commune</label>
+            <input id="v-commune" type="text" placeholder="ex. Liévin, Bruay…" autocomplete="address-level2" enterkeyhint="search">
+            <button type="submit" class="btn">Vérifier</button>
+          </form>
+          <div class="verif-res" id="verif-res" aria-live="polite" hidden></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1407,7 +1427,28 @@ WA_MODALE_JS = ("<script>(function(){var m=document.getElementById('wa-modale');
   "if(a&&matchMedia('(hover:hover) and (pointer:fine)').matches){e.preventDefault();m.hidden=false;return;}"
   "if(e.target===m||(e.target.closest&&e.target.closest('.wa-fermer')))fermer();});"
   "document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});})()</script>")
+# Section Zone : carte dessinée (ordinateur) + vérificateur de commune (30 km de Lens, Béthune ou Arras)
+VERIF_JS = ("<script>(function(){var f=document.getElementById('verif-form'),o=document.getElementById('verif-res');if(!f)return;"
+ "var V=[['Lens',50.4329,2.8317],['Béthune',50.5303,2.6408],['Arras',50.291,2.7775]];"
+ "var L={lens:[50.4329,2.8317,'Lens'],bethune:[50.5303,2.6408,'Béthune'],arras:[50.291,2.7775,'Arras'],lievin:[50.42,2.78,'Liévin'],'henin-beaumont':[50.421,2.95,'Hénin-Beaumont'],'bruay-la-buissiere':[50.483,2.55,'Bruay-la-Buissière'],carvin:[50.492,2.958,'Carvin'],avion:[50.41,2.833,'Avion'],'bully-les-mines':[50.443,2.727,'Bully-les-Mines'],harnes:[50.446,2.905,'Harnes'],'noeux-les-mines':[50.48,2.665,'Nœux-les-Mines'],lillers:[50.562,2.482,'Lillers'],beuvry:[50.52,2.68,'Beuvry'],mericourt:[50.402,2.866,'Méricourt'],achicourt:[50.274,2.757,'Achicourt'],beaurains:[50.266,2.793,'Beaurains'],'saint-laurent-blangy':[50.295,2.808,'Saint-Laurent-Blangy'],vimy:[50.372,2.811,'Vimy']};"
+ "function n(t){return t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/œ/g,'oe').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');}"
+ "function d(a,b,c,e){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((e-b)*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a*r)*Math.cos(c*r)*y*y));}"
+ "var T='" + TEL_LIEN + "',TA='" + TEL_AFF + "';"
+ "function aff(cls,html){o.className='verif-res '+cls;o.innerHTML=html;o.hidden=false;}"
+ "function res(nom,la,lo){var m=null;V.forEach(function(v){var k=d(la,lo,v[1],v[2]);if(!m||k<m[1])m=[v[0],k];});var km=Math.round(m[1]);"
+ "if(m[1]<=30)aff('ok','<b>✓ Oui, on intervient à '+nom+'</b> (environ '+km+' km de '+m[0]+').<a class=\"btn\" href=\"devis.html\">Recevoir mon devis gratuit</a>');"
+ "else aff('loin','<b>'+nom+' est à environ '+km+' km de '+m[0]+'</b> : un peu loin, mais appelez-nous, on regarde ensemble.<a class=\"btn\" href=\"tel:'+T+'\">Appeler le '+TA+'</a>');}"
+ "function inconnu(q){aff('loin','<b>On n\\'a pas trouvé « '+q.replace(/[<>&\"]/g,'')+' ».</b> Vérifiez l\\'orthographe, ou appelez-nous : on vous répond tout de suite.<a class=\"btn\" href=\"tel:'+T+'\">Appeler le '+TA+'</a>');}"
+ "f.addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('v-commune').value.trim();if(q.length<2)return;"
+ "var l=L[n(q)];aff('wait','Recherche…');var ok=false,t=setTimeout(function(){if(!ok){ok=true;l?res(l[2],l[0],l[1]):inconnu(q);}},4000);"
+ "fetch('https://geo.api.gouv.fr/communes?nom='+encodeURIComponent(q)+'&fields=nom,centre,codeDepartement&boost=population&limit=8')"
+ ".then(function(r){return r.json();}).then(function(a){if(ok)return;ok=true;clearTimeout(t);"
+ "var c=(a||[]).filter(function(x){return x.centre&&(x.codeDepartement==='62'||x.codeDepartement==='59');})[0]||(a||[]).filter(function(x){return x.centre;})[0];"
+ "if(c)res(c.nom,c.centre.coordinates[1],c.centre.coordinates[0]);else if(l)res(l[2],l[0],l[1]);else inconnu(q);})"
+ ".catch(function(){if(ok)return;ok=true;clearTimeout(t);l?res(l[2],l[0],l[1]):inconnu(q);});});})()</script>")
 def optim(h):
+    if 'id="verif-form"' in h:
+        h = h.replace("</body>", VERIF_JS + "\n</body>", 1)
     h = _re.sub(r"(>[^<]*?)24 h", lambda m: m.group(1) + "24\u00a0h", h)
     h = h.replace(">Aménagement, plantations<", ">Aménage&shy;ment, plantations<")
     if 'id="sous-hero"' in h:
