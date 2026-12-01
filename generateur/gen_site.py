@@ -768,21 +768,6 @@ def accueil():
   </div>
 </section>
 
-<section class="express" aria-label="Rappel express">
-  <div class="wrap">
-    <div class="txt"><h2>Pas le temps d'écrire ?</h2><p>Laissez votre numéro : on vous rappelle, gratuitement.</p></div>
-<form class="rappel-express" data-moteur="rappel" data-service="Paysagiste" novalidate>
-  <div class="champ"><label for="r-nom">Votre prénom</label>
-    <input id="r-nom" type="text" name="nom" autocomplete="given-name" required></div>
-  <div class="champ"><label for="r-tel">Votre téléphone</label>
-    <input id="r-tel" type="tel" name="tel" inputmode="tel" autocomplete="tel"
-      placeholder="06 12 34 56 78" pattern="[\\s.\\-\\(\\)]*(?:\\+[1-9](?:[\\s.\\-\\(\\)]*[0-9]){{7,14}}|0?[\\s.\\-\\(\\)]*[1-9](?:[\\s.\\-\\(\\)]*[0-9]){{8}})[\\s.\\-\\(\\)]*" required><small class="aide-tel">Il manque des chiffres, par exemple 06 12 34 56 78</small></div>
-  <div aria-hidden="true" style="position:absolute;left:-6000px"><label>Laisser vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
-  <button type="submit">Être rappelé →</button>
-</form>
-  </div>
-</section>
-
 <section class="urgence">
   <div class="wrap">
     <div>
@@ -848,12 +833,26 @@ def accueil():
     <div class="gauche">
       <p class="kicker">Questions fréquentes</p>
       <h2 class="t">Vos questions, nos réponses</h2>
-      <p class="intro"><span class="pc">Une autre question ? Le plus simple, c'est d'en parler de vive voix.</span><span class="mo">Une autre question ? Parlons-en de vive voix.</span></p>
-      <a class="btn btn-2" href="devis.html">Être rappelé gratuitement</a>
+      <p class="intro"><span class="pc">Une autre question ? Le plus simple, c'est d'en parler de vive voix : laissez votre numéro juste en dessous.</span><span class="mo">Une autre question ? Laissez votre numéro juste en dessous.</span></p>
     </div>
     <div>
 {faq_html}
     </div>
+  </div>
+</section>
+
+<section class="express" aria-label="Rappel express">
+  <div class="wrap">
+    <div class="txt"><h2>Pas le temps d'écrire ?</h2><p>Laissez votre numéro : on vous rappelle, gratuitement.</p></div>
+<form class="rappel-express" data-moteur="rappel" data-service="Paysagiste" novalidate>
+  <div class="champ"><label for="r-nom">Votre prénom</label>
+    <input id="r-nom" type="text" name="nom" autocomplete="given-name" required></div>
+  <div class="champ"><label for="r-tel">Votre téléphone</label>
+    <input id="r-tel" type="tel" name="tel" inputmode="tel" autocomplete="tel"
+      placeholder="06 12 34 56 78" pattern="[\\s.\\-\\(\\)]*(?:\\+[1-9](?:[\\s.\\-\\(\\)]*[0-9]){{7,14}}|0?[\\s.\\-\\(\\)]*[1-9](?:[\\s.\\-\\(\\)]*[0-9]){{8}})[\\s.\\-\\(\\)]*" required><small class="aide-tel">Il manque des chiffres, par exemple 06 12 34 56 78</small></div>
+  <div aria-hidden="true" style="position:absolute;left:-6000px"><label>Laisser vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
+  <button type="submit">Être rappelé →</button>
+</form>
   </div>
 </section>
 
