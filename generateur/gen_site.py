@@ -565,7 +565,7 @@ CONFIANCE = """  <div class="confiance">
 CSS_LISIBLE = """@media(max-width:820px){body{font-size:17px}.intro,.sv-zone .zone-txt,.sv-intro p,.sv-var p,.carte-s .leg p{font-size:17px}
 .mo,.local,.confiance,.form-card .confiance,.pied li,.pied p,.pied .tel,.faq details p,.regle p,.carte-s li{font-size:16px}
 .pied li,.pied p{color:rgba(255,255,255,.88)}
-.sec-methode,.sec-regles,#prestations .detail{display:none}
+.sec-methode,.sec-regles{display:none}
 #prestations .presta{gap:12px}
 .carte-s{display:grid;grid-template-columns:104px 1fr;row-gap:0;grid-template-areas:"img txt" "img btn";align-items:center;column-gap:14px;padding:12px;border-radius:16px}
 .carte-s .img{display:contents}
@@ -575,7 +575,13 @@ CSS_LISIBLE = """@media(max-width:820px){body{font-size:17px}.intro,.sv-zone .zo
 .carte-s .leg h3{grid-area:txt;align-self:end;font-size:19px;line-height:1.2;margin:0;color:var(--sauge-n)}
 .carte-s .leg p,.carte-s ul{display:none}
 .carte-s .btn{grid-area:btn;margin:8px 0 0;min-height:46px;font-size:16px;padding:0 14px;align-self:start}
-.carte-s .lien-plus{position:static;margin:0;font-size:0}}
+.carte-s{grid-template-areas:"img txt" "img btn" "img plus"}
+.carte-s .lien-plus{grid-area:plus;position:static;margin:6px 0 0;font-size:14px}
+#prestations .detail summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#prestations .detail summary::-webkit-details-marker{display:none}
+#prestations .detail summary::after{content:"+";font-size:26px;color:var(--brique);line-height:1}
+#prestations .detail[open] summary::after{content:"–"}
+#prestations .detail summary h3{margin:0;font-size:18px}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:96px}
 @media(max-width:820px){[id]{scroll-margin-top:12px}}
@@ -779,7 +785,7 @@ def accueil():
     <div class="presta">
 {cartes}
     </div>
-    <div class="detail"><h3>Toutes nos prestations en détail</h3><ul>{liens_detail()}</ul></div>
+    <details class="detail" open><summary><h3>Toutes nos prestations en détail</h3></summary><ul>{liens_detail()}</ul></details>
   </div>
 </section>
 
@@ -1409,6 +1415,7 @@ SOUS_TRAVAUX = {
     "entretien-jardin": "Taille de haies, tonte, remise en état, ponctuel ou à l'année : déchets verts évacués. Décrivez vos besoins en deux clics.",
     "amenagement-jardin": "Création de jardin, gazon, haies, plantations : on vous conseille sur place. Décrivez votre projet en deux clics.",
 }
+DETAIL_JS = "<script>if(matchMedia('(max-width:820px)').matches){var d=document.getElementById('detail-presta');if(d)d.open=false}</script>"
 SOUS_JS = ("<script>(function(){try{var t=new URLSearchParams(location.search).get('travaux'),m="
            + json.dumps(SOUS_TRAVAUX, ensure_ascii=False)
            + ",e=document.getElementById('sous-hero');if(e&&t&&m[t])e.textContent=m[t];}catch(x){}})()</script>")
@@ -1447,6 +1454,9 @@ VERIF_JS = ("<script>(function(){var f=document.getElementById('verif-form'),o=d
  "if(c)res(c.nom,c.centre.coordinates[1],c.centre.coordinates[0]);else if(l)res(l[2],l[0],l[1]);else inconnu(q);})"
  ".catch(function(){if(ok)return;ok=true;clearTimeout(t);l?res(l[2],l[0],l[1]):inconnu(q);});});})()</script>")
 def optim(h):
+    if '<details class="detail" open>' in h:
+        h = h.replace('<details class="detail" open>', '<details class="detail" open id="detail-presta">').replace('id="detail-presta">', 'id="detail-presta">', 1)
+        h = h.replace('</details>\n    </div>\n  </div>\n</section>', '</details>' + DETAIL_JS + '\n    </div>\n  </div>\n</section>', 1)
     if 'id="verif-form"' in h:
         h = h.replace("</body>", VERIF_JS + "\n</body>", 1)
     h = _re.sub(r"(>[^<]*?)24 h", lambda m: m.group(1) + "24\u00a0h", h)

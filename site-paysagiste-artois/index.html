@@ -412,7 +412,7 @@ footer.pied .tel a{color:#fff;font-weight:700;font-size:19px;text-decoration:non
 @media(max-width:820px){body{font-size:17px}.intro,.sv-zone .zone-txt,.sv-intro p,.sv-var p,.carte-s .leg p{font-size:17px}
 .mo,.local,.confiance,.form-card .confiance,.pied li,.pied p,.pied .tel,.faq details p,.regle p,.carte-s li{font-size:16px}
 .pied li,.pied p{color:rgba(255,255,255,.88)}
-.sec-methode,.sec-regles,#prestations .detail{display:none}
+.sec-methode,.sec-regles{display:none}
 #prestations .presta{gap:12px}
 .carte-s{display:grid;grid-template-columns:104px 1fr;row-gap:0;grid-template-areas:"img txt" "img btn";align-items:center;column-gap:14px;padding:12px;border-radius:16px}
 .carte-s .img{display:contents}
@@ -422,7 +422,13 @@ footer.pied .tel a{color:#fff;font-weight:700;font-size:19px;text-decoration:non
 .carte-s .leg h3{grid-area:txt;align-self:end;font-size:19px;line-height:1.2;margin:0;color:var(--sauge-n)}
 .carte-s .leg p,.carte-s ul{display:none}
 .carte-s .btn{grid-area:btn;margin:8px 0 0;min-height:46px;font-size:16px;padding:0 14px;align-self:start}
-.carte-s .lien-plus{position:static;margin:0;font-size:0}}
+.carte-s{grid-template-areas:"img txt" "img btn" "img plus"}
+.carte-s .lien-plus{grid-area:plus;position:static;margin:6px 0 0;font-size:14px}
+#prestations .detail summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#prestations .detail summary::-webkit-details-marker{display:none}
+#prestations .detail summary::after{content:"+";font-size:26px;color:var(--brique);line-height:1}
+#prestations .detail[open] summary::after{content:"–"}
+#prestations .detail summary h3{margin:0;font-size:18px}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:96px}
 @media(max-width:820px){[id]{scroll-margin-top:12px}}
@@ -586,7 +592,7 @@ html{scroll-behavior:smooth}
   <a class="lien-plus" href="clotures-portails.html">En savoir plus sur clôtures et portails</a>
 </article>
     </div>
-    <div class="detail"><h3>Toutes nos prestations en détail</h3><ul><li><a href="creation-jardin.html">Création de jardin</a></li><li><a href="terrasses.html">Terrasses</a></li><li><a href="entretien-jardin.html">Entretien de jardin</a></li><li><a href="allees-cours-pavage.html">Allées, cours et pavage</a></li><li><a href="gazon-engazonnement.html">Gazon et engazonnement</a></li><li><a href="murets-enrochement.html">Murets, enrochement et talus</a></li><li><a href="clotures-portails.html">Clôtures et portails</a></li><li><a href="plantations-massifs-haies.html">Plantations, massifs et haies</a></li><li><a href="arrosage-automatique-bassin.html">Arrosage automatique et bassins</a></li></ul></div>
+    <details class="detail" open id="detail-presta"><summary><h3>Toutes nos prestations en détail</h3></summary><ul><li><a href="creation-jardin.html">Création de jardin</a></li><li><a href="terrasses.html">Terrasses</a></li><li><a href="entretien-jardin.html">Entretien de jardin</a></li><li><a href="allees-cours-pavage.html">Allées, cours et pavage</a></li><li><a href="gazon-engazonnement.html">Gazon et engazonnement</a></li><li><a href="murets-enrochement.html">Murets, enrochement et talus</a></li><li><a href="clotures-portails.html">Clôtures et portails</a></li><li><a href="plantations-massifs-haies.html">Plantations, massifs et haies</a></li><li><a href="arrosage-automatique-bassin.html">Arrosage automatique et bassins</a></li></ul></details>
   </div>
 </section>
 <section class="bande" aria-label="Notre façon de travailler">
@@ -675,7 +681,7 @@ html{scroll-behavior:smooth}
 <details name="faq"><summary>Faut-il une autorisation pour une clôture ou une terrasse ?</summary><p>Dans le Pas-de-Calais, c'est votre commune qui décide. Une clôture, un mur ou une terrasse surélevée peuvent demander une déclaration préalable en mairie, et près d'un monument historique, comme dans le centre d'Arras, l'accord de l'architecte des Bâtiments de France est aussi nécessaire. On regarde avec vous ce que prévoit votre commune avant les travaux.</p></details>
 <details name="faq"><summary>Quelle est la meilleure période ?</summary><p>Les plantations se font idéalement de l'automne au début du printemps, hors gel. Le gazon se sème au printemps ou en début d'automne. Terrasses, allées et clôtures se font presque toute l'année, hors grosses pluies et gel.</p></details>
 <details name="faq"><summary>Mon jardin est difficile d'accès, c'est possible ?</summary><p>Le plus souvent, oui : passage étroit, jardin à l'arrière, pas d'accès camion… On regarde tout ça lors de la visite et on adapte le matériel.</p></details>
-<details name="faq"><summary>Qui réalise les travaux ?</summary><p>Des professionnels du métier, du secteur, assurés. La même équipe vous rappelle, passe voir votre jardin, fait le devis et réalise les travaux.</p></details>
+<details name="faq"><summary>Qui réalise les travaux ?</summary><p>Des professionnels du métier, du secteur, assurés. La même équipe vous rappelle, passe voir votre jardin, fait le devis et réalise les travaux.</p></details><script>if(matchMedia('(max-width:820px)').matches){var d=document.getElementById('detail-presta');if(d)d.open=false}</script>
     </div>
   </div>
 </section>

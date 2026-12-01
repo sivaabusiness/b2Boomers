@@ -111,7 +111,7 @@ form button[type=submit]:hover{background:var(--brique-f)}
 @media(max-width:820px){body{font-size:17px}.intro,.sv-zone .zone-txt,.sv-intro p,.sv-var p,.carte-s .leg p{font-size:17px}
 .mo,.local,.confiance,.form-card .confiance,.pied li,.pied p,.pied .tel,.faq details p,.regle p,.carte-s li{font-size:16px}
 .pied li,.pied p{color:rgba(255,255,255,.88)}
-.sec-methode,.sec-regles,#prestations .detail{display:none}
+.sec-methode,.sec-regles{display:none}
 #prestations .presta{gap:12px}
 .carte-s{display:grid;grid-template-columns:104px 1fr;row-gap:0;grid-template-areas:"img txt" "img btn";align-items:center;column-gap:14px;padding:12px;border-radius:16px}
 .carte-s .img{display:contents}
@@ -121,7 +121,13 @@ form button[type=submit]:hover{background:var(--brique-f)}
 .carte-s .leg h3{grid-area:txt;align-self:end;font-size:19px;line-height:1.2;margin:0;color:var(--sauge-n)}
 .carte-s .leg p,.carte-s ul{display:none}
 .carte-s .btn{grid-area:btn;margin:8px 0 0;min-height:46px;font-size:16px;padding:0 14px;align-self:start}
-.carte-s .lien-plus{position:static;margin:0;font-size:0}}
+.carte-s{grid-template-areas:"img txt" "img btn" "img plus"}
+.carte-s .lien-plus{grid-area:plus;position:static;margin:6px 0 0;font-size:14px}
+#prestations .detail summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#prestations .detail summary::-webkit-details-marker{display:none}
+#prestations .detail summary::after{content:"+";font-size:26px;color:var(--brique);line-height:1}
+#prestations .detail[open] summary::after{content:"–"}
+#prestations .detail summary h3{margin:0;font-size:18px}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:96px}
 @media(max-width:820px){[id]{scroll-margin-top:12px}}
