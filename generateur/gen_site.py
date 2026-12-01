@@ -552,7 +552,18 @@ CONFIANCE = """  <div class="confiance">
 # Lisibilité sur téléphone (public 50 ans et plus) : textes courants à 17 px, petits textes à 16 px au moins
 CSS_LISIBLE = """@media(max-width:820px){body{font-size:17px}.intro,.sv-zone .zone-txt,.sv-intro p,.sv-var p,.carte-s .leg p{font-size:17px}
 .mo,.local,.confiance,.form-card .confiance,.pied li,.pied p,.pied .tel,.faq details p,.regle p,.carte-s li{font-size:16px}
-.pied li,.pied p{color:rgba(255,255,255,.88)}}
+.pied li,.pied p{color:rgba(255,255,255,.88)}
+.sec-methode,.sec-regles,#prestations .detail{display:none}
+#prestations .presta{gap:12px}
+.carte-s{display:grid;grid-template-columns:104px 1fr;row-gap:0;grid-template-areas:"img txt" "img btn";align-items:center;column-gap:14px;padding:12px;border-radius:16px}
+.carte-s .img{display:contents}
+.carte-s .img img{grid-area:img;aspect-ratio:auto;width:104px;height:104px;border-radius:12px;object-fit:cover}
+.carte-s .img .leg{grid-area:txt}
+.carte-s .leg{display:contents}
+.carte-s .leg h3{grid-area:txt;align-self:end;font-size:19px;line-height:1.2;margin:0;color:var(--sauge-n)}
+.carte-s .leg p,.carte-s ul{display:none}
+.carte-s .btn{grid-area:btn;margin:8px 0 0;min-height:46px;font-size:16px;padding:0 14px;align-self:start}
+.carte-s .lien-plus{position:static;margin:0;font-size:0}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:96px}
 @media(max-width:820px){[id]{scroll-margin-top:12px}}
@@ -781,7 +792,7 @@ def accueil():
   </div>
 </section>
 
-<section class="s">
+<section class="s sec-methode">
   <div class="wrap methode">
     <div class="photo"><img src="photos/conseil-client.webp" alt="Le paysagiste conseille un propriétaire dans son jardin" width="1200" height="1500" loading="lazy"></div>
     <div>
@@ -798,7 +809,7 @@ def accueil():
   </div>
 </section>
 
-<section class="s sable">
+<section class="s sable sec-regles">
   <div class="wrap">
     <p class="kicker">On vous guide</p>
     <h2 class="t">Les règles à connaître, on s'en occupe</h2>
