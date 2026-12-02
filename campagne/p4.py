@@ -119,7 +119,7 @@ def main():
     if a.lire:
         print(f"Campagne {NOM} · {len(negs)} négatifs en place · lecture seule ({datetime.date.today()})")
         tableau("7 derniers jours", termes(cl, cid, camp_id, "segments.date DURING LAST_7_DAYS"), negs)
-        tableau("Depuis le lancement", termes(cl, cid, camp_id, "segments.date >= '2026-11-20'"), negs)
+        tableau("Depuis le lancement", termes(cl, cid, camp_id, f"segments.date BETWEEN '2026-11-20' AND '{datetime.date.today().isoformat()}'"), negs)
         print("\nRien n'a été modifié. Envoie ce texte à Claude pour la liste finale.")
         return
 
