@@ -6,7 +6,7 @@ Règle de Léo : une ligne par procédure qui écrit (date · procédure · chan
 
 | Date | Procédure | Changement (avant → après) | Chiffre à suivre | À regarder le | Résultat |
 |---|---|---|---|---|---|
-| 24/11 | Lancement | Campagne créée : 4 groupes, 99 mots-clés, CPC manuel, budget 15 €/jour | Dépense / jour | 27/11 | Plafond atteint dès le 3e jour ✅ |
+| 21/11 | Lancement | Campagne créée : 4 groupes, 99 mots-clés, CPC manuel, budget 15 €/jour (premiers clics le 24/11, après validation des annonces) | Dépense / jour | 27/11 | Plafond atteint dès le 3e jour de diffusion ✅ |
 | 27–28/11 | P4 | 1re série de négatifs : concurrents, emploi, déco, plots, simulateur… | Termes hors sujet | (pas d'attente) | Fait |
 | 30/11 | P4 | +11 négatifs (porte de garage, action, photinia, grès, gabion, carrelage, moderne…) → 256 négatifs. « plots » à retirer à la main | Termes hors sujet | (pas d'attente) | Fait · « plots » : à vérifier |
 | 30/11 | P3 | Aménagement : Contactez-Nous → Appelez-Nous Maintenant · Remplissez Le Formulaire → Obtenez Un Prix Aujourd'hui · Arrosage Automatique → Jardin Clé En Main | CTR Aménagement (avant 5,67 %) | 03/12 | |
