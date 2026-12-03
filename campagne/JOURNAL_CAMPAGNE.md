@@ -23,3 +23,7 @@ On juge sur le coût par demande, pas sur le CTR.
 | 30/11 | Site | Bandeau cookies retiré (SANS_BANDEAU=1) : conversions mieux mesurées | Conversions Google vs vraies demandes | 07/12 | |
 
 **Prochaine étape prévue (pas avant le 06/12)** : relancer P1. Budget 20 €/jour si « perdue (budget) » > 20 % (19,21 % au 03/12, juste en dessous). Sinon P3 Entretien de jardin (CTR 4,48 %, sous 7 %).
+
+**Notes du 03/12**
+- Demande Aménagement du 25/11 (Feuquières-lès-Lens, « Arrosage ou bassin ») : transmise à ArboGrimp le 03/12 (1re demande de la semaine d'essai). Christophe fait la rénovation de bassin → devis prévu. La seule demande d'Aménagement était donc vendable.
+- À trancher avant le 06/12 : Christophe fait-il la création de bassin et l'arrosage ? Si oui → Aménagement réduit à bassin + gazon + haies (pause des mots-clés création de jardin). Si non → pause complète d'Aménagement. Terrasse en pause dans tous les cas, remplacé par Élagage & abattage le jour où la page est en ligne.
