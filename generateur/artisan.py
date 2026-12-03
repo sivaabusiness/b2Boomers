@@ -20,36 +20,36 @@ POINTS = [
 ]
 # Vraies photos d'ArboGrimp (photos/ag-*.webp) : texte alternatif = ce que montre la photo
 PH = {
-    "ag-camions": "Camion benne, broyeur et nacelle d'ArboGrimp devant un chantier",
-    "ag-nacelle": "Élagage d'un pin depuis la nacelle",
-    "ag-grimpeur": "Grimpeur encordé pendant le démontage d'un bouleau",
-    "ag-demontage": "Démontage d'un grand peuplier par un grimpeur",
-    "ag-abattage": "Abattage d'un tronc à la tronçonneuse",
-    "ag-nacelle-2": "Nacelle araignée installée dans un jardin pour élaguer",
-    "ag-arbre-taille": "Arbre taillé près d'une maison, bois coupé et rangé",
-    "ag-elagage-sapin": "Grimpeur en haut d'un sapin pendant l'élagage",
-    "ag-haie-rabattage": "Haie de conifères rabattue",
-    "ag-cloture": "Clôture rigide posée sur soubassement béton",
-    "ag-gazon": "Pose de gazon en rouleaux : avant et après",
-    "ag-haie-avant-apres": "Taille d'une haie : avant et après",
-    "ag-haie-avant-apres-2": "Taille d'une haie en bord de route : avant et après",
-    "ag-haie-rue": "Haie taillée au carré au-dessus d'un muret de briques",
-    "ag-cloture-occultante": "Clôture rigide occultante posée sur soubassement béton",
-    "ag-cloture-occultante-2": "Clôture occultante grise posée le long d'un jardin",
-    "ag-elagage-saule": "Grimpeur encordé pendant l'élagage d'un saule",
-    "ag-abattage-chene-avant-apres": "Abattage par démontage d'un gros arbre par un grimpeur",
-    "ag-nacelle-peuplier": "Démontage d'un peuplier depuis une nacelle araignée",
-    "ag-sol-avant-apres": "Préparation du sol avant un nouveau gazon : avant et après",
-    "ag-sol-avant-apres-2": "Ancienne pelouse retirée et terre préparée : avant et après",
-    "ag-sol-prepare": "Terre travaillée et préparée le long d'une allée",
+    "arbogrimp-camion-broyeur-nacelle-elagage": "Camion benne, broyeur et nacelle d'ArboGrimp devant un chantier",
+    "elagage-pin-nacelle-arbogrimp": "Élagage d'un pin depuis la nacelle",
+    "demontage-bouleau-grimpeur-arbogrimp": "Grimpeur encordé pendant le démontage d'un bouleau",
+    "demontage-peuplier-grimpeur-arbogrimp": "Démontage d'un grand peuplier par un grimpeur",
+    "abattage-arbre-tronconneuse-arbogrimp": "Abattage d'un tronc à la tronçonneuse",
+    "elagage-nacelle-araignee-jardin-arbogrimp": "Nacelle araignée installée dans un jardin pour élaguer",
+    "taille-arbre-pres-maison-arbogrimp": "Arbre taillé près d'une maison, bois coupé et rangé",
+    "elagage-sapin-grimpeur-arbogrimp": "Grimpeur en haut d'un sapin pendant l'élagage",
+    "rabattage-haie-coniferes-arbogrimp": "Haie de conifères rabattue",
+    "pose-cloture-rigide-soubassement-arbogrimp": "Clôture rigide posée sur soubassement béton",
+    "pose-gazon-rouleaux-avant-apres-arbogrimp": "Pose de gazon en rouleaux : avant et après",
+    "taille-haie-avant-apres-arbogrimp": "Taille d'une haie : avant et après",
+    "taille-haie-bord-de-route-avant-apres-arbogrimp": "Taille d'une haie en bord de route : avant et après",
+    "taille-haie-muret-brique-arbogrimp": "Haie taillée au carré au-dessus d'un muret de briques",
+    "pose-cloture-occultante-arbogrimp": "Clôture rigide occultante posée sur soubassement béton",
+    "cloture-occultante-grise-jardin-arbogrimp": "Clôture occultante grise posée le long d'un jardin",
+    "elagage-saule-grimpeur-arbogrimp": "Grimpeur encordé pendant l'élagage d'un saule",
+    "abattage-demontage-gros-arbre-avant-apres-arbogrimp": "Abattage par démontage d'un gros arbre par un grimpeur",
+    "demontage-peuplier-nacelle-araignee-arbogrimp": "Démontage d'un peuplier depuis une nacelle araignée",
+    "preparation-sol-gazon-avant-apres-arbogrimp": "Préparation du sol avant un nouveau gazon : avant et après",
+    "preparation-terrain-pelouse-avant-apres-arbogrimp": "Ancienne pelouse retirée et terre préparée : avant et après",
+    "terre-preparee-le-long-allee-arbogrimp": "Terre travaillée et préparée le long d'une allée",
 }
-PHOTOS = ["ag-camions", "ag-nacelle", "ag-demontage", "ag-elagage-saule", "ag-abattage-chene-avant-apres", "ag-nacelle-peuplier",
-          "ag-grimpeur", "ag-haie-rue", "ag-cloture-occultante", "ag-gazon"]
+PHOTOS = ["arbogrimp-camion-broyeur-nacelle-elagage", "elagage-pin-nacelle-arbogrimp", "demontage-peuplier-grimpeur-arbogrimp", "elagage-saule-grimpeur-arbogrimp", "abattage-demontage-gros-arbre-avant-apres-arbogrimp", "demontage-peuplier-nacelle-araignee-arbogrimp",
+          "demontage-bouleau-grimpeur-arbogrimp", "taille-haie-muret-brique-arbogrimp", "pose-cloture-occultante-arbogrimp", "pose-gazon-rouleaux-avant-apres-arbogrimp"]
 PHOTOS_PAGE = {
-    "clotures-portails.html": ["ag-cloture-occultante", "ag-cloture-occultante-2", "ag-cloture"],
-    "entretien-jardin.html": ["ag-haie-rue", "ag-haie-avant-apres", "ag-haie-avant-apres-2", "ag-haie-rabattage"],
-    "plantations-massifs-haies.html": ["ag-haie-rue", "ag-haie-avant-apres-2", "ag-haie-avant-apres"],
-    "gazon-engazonnement.html": ["ag-gazon", "ag-sol-avant-apres", "ag-sol-avant-apres-2", "ag-sol-prepare"],
+    "clotures-portails.html": ["pose-cloture-occultante-arbogrimp", "cloture-occultante-grise-jardin-arbogrimp", "pose-cloture-rigide-soubassement-arbogrimp"],
+    "entretien-jardin.html": ["taille-haie-muret-brique-arbogrimp", "taille-haie-avant-apres-arbogrimp", "taille-haie-bord-de-route-avant-apres-arbogrimp", "rabattage-haie-coniferes-arbogrimp"],
+    "plantations-massifs-haies.html": ["taille-haie-muret-brique-arbogrimp", "taille-haie-bord-de-route-avant-apres-arbogrimp", "taille-haie-avant-apres-arbogrimp"],
+    "gazon-engazonnement.html": ["pose-gazon-rouleaux-avant-apres-arbogrimp", "preparation-sol-gazon-avant-apres-arbogrimp", "preparation-terrain-pelouse-avant-apres-arbogrimp", "terre-preparee-le-long-allee-arbogrimp"],
 }
 LOGO = "logo-arbogrimp"
 
@@ -138,7 +138,7 @@ ENTIER = ' class="entier"'
 def galerie(photos):
     if not photos:
         return ""
-    figs = "".join(f'<figure><img{ENTIER if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p])}" width="800" height="1000" loading="lazy">'
+    figs = "".join(f'<figure><img{ENTIER if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p] + ' – ' + NOM + ', ' + VILLE + ' (Pas-de-Calais)')}" width="800" height="1000" loading="lazy">'
                    f'<figcaption>Chantier réalisé par {NOM}</figcaption></figure>' for p in photos)
     return f'<div class="gal" data-carrousel><div class="gal-piste piste">{figs}</div>{fleches(len(photos), 4)}</div>'
 
