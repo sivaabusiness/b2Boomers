@@ -2,6 +2,8 @@
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
+import artisan
+PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
 CARTE_ZONE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "carte_zone.svg"), encoding="utf-8").read().replace('class="carte-zone"', 'class="carte-zone pc"')
 BASE = "https://allopaysagisteartois.fr"
 
@@ -639,7 +641,8 @@ PAGE_DE = {"amenagement-jardin": "creation-jardin", "terrasse-allee": "terrasses
 
 SOUS_MENU = "".join(f'<a href="{p}.html"><i data-ic="{ic}"></i>{n}</a>' for p, ic, n in [
     ("creation-jardin", "jardin", "Aménagement de jardin"), ("terrasses", "terrasse", "Terrasse et allées"),
-    ("entretien-jardin", "taille", "Entretien de jardin"), ("clotures-portails", "cloture", "Clôtures et portails")])
+    ("entretien-jardin", "taille", "Entretien de jardin"), ("clotures-portails", "cloture", "Clôtures et portails")]
+    + ([("elagage-abattage", "haie", "Élagage et abattage")] if artisan.ACTIF else []))
 
 def liens_detail():
     return "".join(f'<li><a href="{q["slug"]}.html">{q["nom"]}</a></li>' for q in PAGES)
@@ -1213,7 +1216,7 @@ def pied_site(devis_href):
 def page_service(q):
     url = f"{BASE}/{q['slug']}.html"
     devis_href = "#devis"
-    sv = {x["slug"]: x for x in SERVICES}[q["tunnel"]]
+    sv = dict({x["slug"]: x for x in SERVICES}[q["tunnel"]], **q.get("form", {}))
     rep_sv = "\n".join(f'      <button type="button" data-service="{sv["nom"]} — {r}" data-ic="{i}">{r}</button>' for i, r in sv["reponses"])
     if sv.get("urgent"):
         rep_sv += f'\n      <button type="button" class="urgent" data-service="URGENT — {sv["nom"]} — {sv["urgent"][1]}" data-ic="urgent">{sv["urgent"][0]}</button>'
@@ -1483,7 +1486,6 @@ def optim(h):
     h = _re.sub(r"background-image:url\('photos/([a-z0-9-]+)\.webp'\)", _fond, h)
     h = _re.sub(r'<link rel="preload" as="image" href="photos/([a-z0-9-]+)\.webp" fetchpriority="high">', _preload, h)
     return h.replace("</head>", FOND_MOBILE + "\n</head>", 1)
-import artisan
 for n, h in pages.items():
     h = optim(artisan.appliquer(n, h))
     h = "\n".join(l for l in h.split("\n") if l.strip() != "")  # retire les lignes vides

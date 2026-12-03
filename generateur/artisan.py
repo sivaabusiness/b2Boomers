@@ -46,6 +46,10 @@ PH = {
 PHOTOS = ["arbogrimp-camion-broyeur-nacelle-elagage", "elagage-pin-nacelle-arbogrimp", "demontage-peuplier-grimpeur-arbogrimp", "elagage-saule-grimpeur-arbogrimp", "abattage-demontage-gros-arbre-avant-apres-arbogrimp", "demontage-peuplier-nacelle-araignee-arbogrimp",
           "demontage-bouleau-grimpeur-arbogrimp", "taille-haie-muret-brique-arbogrimp", "pose-cloture-occultante-arbogrimp", "pose-gazon-rouleaux-avant-apres-arbogrimp"]
 PHOTOS_PAGE = {
+    "elagage-abattage.html": ["demontage-peuplier-nacelle-araignee-arbogrimp", "elagage-saule-grimpeur-arbogrimp",
+                              "abattage-demontage-gros-arbre-avant-apres-arbogrimp", "demontage-bouleau-grimpeur-arbogrimp",
+                              "elagage-sapin-grimpeur-arbogrimp", "taille-arbre-pres-maison-arbogrimp",
+                              "elagage-pin-nacelle-arbogrimp", "arbogrimp-camion-broyeur-nacelle-elagage"],
     "clotures-portails.html": ["pose-cloture-occultante-arbogrimp", "cloture-occultante-grise-jardin-arbogrimp", "pose-cloture-rigide-soubassement-arbogrimp"],
     "entretien-jardin.html": ["taille-haie-muret-brique-arbogrimp", "taille-haie-avant-apres-arbogrimp", "taille-haie-bord-de-route-avant-apres-arbogrimp", "rabattage-haie-coniferes-arbogrimp"],
     "plantations-massifs-haies.html": ["taille-haie-muret-brique-arbogrimp", "taille-haie-bord-de-route-avant-apres-arbogrimp", "taille-haie-avant-apres-arbogrimp"],
@@ -69,6 +73,7 @@ AVIS = {  # prénom + initiale -> texte mot pour mot (espaces multiples réduits
 ACCUEIL = ["philippe", "stephanie", "nathalie", "marie", "celine", "klothilde"]
 # Pages où ArboGrimp réalise vraiment les travaux. Les autres (terrasses, allées, murets, arrosage, création) : rien.
 PAR_PAGE = {
+    "elagage-abattage.html": ["philippe", "nathalie", "alain", "klothilde"],
     "clotures-portails.html": ["marie", "seb"],
     "entretien-jardin.html": ["murielle", "bernard", "mathieu"],
     "plantations-massifs-haies.html": ["alain", "stephanie", "murielle"],
@@ -236,6 +241,10 @@ def appliquer(nom, h):
         h = re.sub(r'(<section class="s sable" id="prestations">.*?</section>\n)', lambda m: m.group(1) + section(ACCUEIL, True), h, count=1, flags=re.S)
     elif nom in PAR_PAGE:
         cles = PAR_PAGE[nom]
+        if nom == "entretien-jardin.html":  # photo d'illustration pour la tonte (pas un chantier ArboGrimp)
+            h = h.replace('src="photos/apres-entretien-jardin.webp" alt="Pelouse et haie impeccables"',
+                          'src="photos/tonte-pelouse-tondeuse.webp" alt="Tonte de la pelouse à la tondeuse"', 1)
+            h = h.replace("<h3>Pelouse et haie impeccables</h3>", "<h3>Tonte de la pelouse</h3>", 1)
         h = re.sub(r'(<section class="sv-hero"[^>]*>\s*<div class="wrap sv-hero-g">\s*<div>\s*<p class="kicker">[^<]*</p>)',
                    lambda m: m.group(1) + "\n    " + pastille(True), h, count=1)
         sec = section(cles, False).replace('class="avis-liste piste"', 'class="avis-liste piste' + {1: ' un', 2: ' deux'}.get(len(cles), '') + '"')
