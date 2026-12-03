@@ -939,7 +939,7 @@ def etape2(exemple, visible=False, choisi=""):
     <div class="prog" aria-hidden="true"><i></i></div>
     <p class="pas">Étape 2 sur 2 · c'est presque fini</p>
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi>{choisi}</b>
-      <button type="button" data-retour>Modifier</button></p>
+      <button type="button" data-retour aria-label="Modifier mon choix de travaux"><span aria-hidden="true">← </span>Modifier</button></p>
     <input type="hidden" name="service" value="{choisi}">
     <label for="f-nom">Votre nom et prénom</label>
     <input id="f-nom" type="text" name="nom" autocomplete="name" required>
