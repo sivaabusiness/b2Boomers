@@ -26,4 +26,4 @@ On juge sur le coût par demande, pas sur le CTR.
 
 **Notes du 03/12**
 - Demande Aménagement du 25/11 (Feuquières-lès-Lens, « Arrosage ou bassin ») : transmise à ArboGrimp le 03/12 (1re demande de la semaine d'essai). Christophe fait la rénovation de bassin → devis prévu. La seule demande d'Aménagement était donc vendable.
-- À trancher avant le 06/12 : Christophe fait-il la création de bassin et l'arrosage ? Si oui → Aménagement réduit à bassin + gazon + haies (pause des mots-clés création de jardin). Si non → pause complète d'Aménagement. Terrasse en pause dans tous les cas, remplacé par Élagage & abattage le jour où la page est en ligne.
+- Christophe fait la création ET la rénovation de bassin (arrosage : pas confirmé). Décision pour le 06/12 : Aménagement réduit à bassin + gazon + haies ; pause des mots-clés création de jardin et arrosage (à rallumer si l'arrosage est confirmé). Terrasse en pause dans tous les cas, remplacé par Élagage & abattage le jour où la page est en ligne.
