@@ -1483,8 +1483,9 @@ def optim(h):
     h = _re.sub(r"background-image:url\('photos/([a-z0-9-]+)\.webp'\)", _fond, h)
     h = _re.sub(r'<link rel="preload" as="image" href="photos/([a-z0-9-]+)\.webp" fetchpriority="high">', _preload, h)
     return h.replace("</head>", FOND_MOBILE + "\n</head>", 1)
+import artisan
 for n, h in pages.items():
-    h = optim(h)
+    h = optim(artisan.appliquer(n, h))
     h = "\n".join(l for l in h.split("\n") if l.strip() != "")  # retire les lignes vides
     with open(os.path.join(OUT, n), "w", encoding="utf-8") as f:
         f.write(h + "\n")
