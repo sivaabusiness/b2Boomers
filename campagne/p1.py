@@ -58,6 +58,11 @@ def main():
         a, b, t = av.get(g, {}), ap_.get(g, {}), tot.get(g, {})
         print(f"{g[:28]:28} {pct(a.get('clics', 0), a.get('impr', 0)):>10} {pct(b.get('clics', 0), b.get('impr', 0)):>10} "
               f"{b.get('impr', 0):11d} {t.get('clics', 0):11d} {t.get('cout', 0):9.2f}€ {t.get('conv', 0):5.1f}")
+    print(f"\n{'Groupe':28} {'CPC moy.':>8} {'Taux conv.':>10} {'Coût/conv.':>10}")
+    for g in sorted(tot):
+        t = tot[g]
+        print(f"{g[:28]:28} {t['cout'] / t['clics'] if t['clics'] else 0:7.2f}€ {pct(t['conv'], t['clics']):>10} "
+              f"{(f'{t["cout"] / t["conv"]:.2f} €') if t['conv'] else '—':>10}")
     T = {k: sum(x[k] for x in tot.values()) for k in ("impr", "clics", "cout", "conv")}
     print(f"\nCampagne depuis le lancement : {T['cout']:.2f} € · {T['clics']} clics · CTR {pct(T['clics'], T['impr']).strip()} · "
           f"{T['conv']:.1f} conversions Google · CPC moyen {T['cout'] / T['clics'] if T['clics'] else 0:.2f} €")
@@ -71,6 +76,14 @@ def main():
             f = lambda k: f"{100 * float(m[k]):.2f} %" if k in m else "—"
             print(f"Part d'impressions ({titre}) : {f('searchImpressionShare')} · perdue classement {f('searchRankLostImpressionShare')}"
                   f" · perdue budget {f('searchBudgetLostImpressionShare')} · dépense {int(m.get('costMicros', 0)) / 1e6:.2f} €")
+    print(f"\nPlace des annonces (7 derniers jours) : {'Groupe':28} part impr. · haut de page · 1re position · perdue classement")
+    for r in cl.search(cid, "SELECT ad_group.name, metrics.search_impression_share, metrics.search_top_impression_share, "
+                            "metrics.search_absolute_top_impression_share, metrics.search_rank_lost_impression_share FROM ad_group "
+                            f"WHERE campaign.id = {camp_id} AND segments.date DURING LAST_7_DAYS"):
+        m = r.get("metrics", {})
+        f = lambda k: f"{100 * float(m[k]):6.2f} %" if k in m else "   —   "
+        print(f"   {r['adGroup']['name'][:28]:28} {f('searchImpressionShare')} · {f('searchTopImpressionShare')} · "
+              f"{f('searchAbsoluteTopImpressionShare')} · {f('searchRankLostImpressionShare')}")
     print("\nRien n'a été modifié. Envoie ce texte à Claude.")
 
 
