@@ -19,7 +19,7 @@ POINTS = [
     ("La sécurité avant tout", "Abattage par démontage, même près d'une maison ou en accès difficile."),
 ]
 PHOTOS = []  # [("artisan-1", "Légende")] : vraies photos d'ArboGrimp, à déposer dans photos/ (en .webp)
-LOGO = None  # "logo-arbogrimp" quand on l'a
+LOGO = "logo-arbogrimp"
 
 AVIS = {  # prénom + initiale -> texte mot pour mot (espaces multiples réduits)
     "philippe": ("Philippe", "Je recommande la société arbo grimp à 100% ,pour un travail bien fait. Pour l abattages des deux peupliers de plus de 30 mètres  et 1.30 m de diamètre, avec les racines dans l eau ,et à moins de 20 mètres d une ligne haut tension,  et merci à leur grimpeur qui a fait un excellent travail."),
@@ -45,6 +45,14 @@ PAR_PAGE = {
 TUNNELS = {"devis-cloture-portail.html", "devis-entretien-jardin.html"}
 
 E = lambda s: html.escape(s, quote=True)
+G = ('<svg class="g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">'
+     '<path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>'
+     '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>'
+     '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>'
+     '<path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>')
+CARROUSEL_JS = ("<script>document.querySelectorAll('[data-carrousel]').forEach(function(c){var l=c.querySelector('.avis-liste');"
+                "c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){"
+                "var w=l.querySelector('.avis-c').offsetWidth+16;l.scrollBy({left:+b.dataset.dir*w,behavior:'smooth'});});});});</script>")
 
 
 def etoiles(cls="et"):
@@ -52,7 +60,7 @@ def etoiles(cls="et"):
 
 
 def pastille(lien):
-    t = f'{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google'
+    t = f'{G}{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google'
     if lien:
         return f'<a class="pastille" href="#avis" aria-label="Note Google de {NOM} : {NOTE} sur 5, {NB} avis">{t}</a>'
     return f'<p class="pastille" aria-label="Note Google de {NOM} : {NOTE} sur 5, {NB} avis">{t}</p>'
@@ -61,23 +69,24 @@ def pastille(lien):
 def carte(cle, cls=""):
     nom, txt = AVIS[cle]
     return (f'<figure class="avis-c{cls}"><figcaption><span class="ini" aria-hidden="true">{E(nom[0])}</span>'
-            f'<b>{E(nom)}</b>{etoiles()}</figcaption><blockquote>{E(re.sub(r"\s+", " ", txt).strip())}</blockquote></figure>')
+            f'<b>{E(nom)}</b>{etoiles()}{G}</figcaption><blockquote>{E(re.sub(r"\s+", " ", txt).strip())}</blockquote></figure>')
 
 
 def section(cles, accueil):
-    cartes = "".join(carte(c, " pc" if accueil and i >= 3 else "") for i, c in enumerate(cles))
+    cartes = "".join(carte(c) for c in cles)
+    fleches = (f'<div class="avis-fl{" peu" if len(cles) <= 3 else ""}"><button type="button" data-dir="-1" aria-label="Avis précédents">←</button>'
+               '<button type="button" data-dir="1" aria-label="Avis suivants">→</button></div>') if len(cles) > 1 else ""
     return f"""<section class="s avis" id="avis">
   <div class="wrap avis-g">
     <div class="avis-tete">
-      <p class="kicker">Avis Google</p>
+      <p class="kicker">{G} Avis Google</p>
       <h2 class="t">Ce que disent ses clients</h2>
       <p class="avis-note">{NOTE}<small>/5</small></p>
       {etoiles("et et-gros")}
       <p class="avis-nb">{NB} avis Google · note relevée en {RELEVE}</p>
       <p class="avis-qui">Les avis Google de <b>{NOM}</b>, à {VILLE} : l'entreprise qui intervient chez vous.</p>
-      <a class="avis-lien" href="{FICHE}" target="_blank" rel="noopener">Voir tous ses avis sur Google →</a>
     </div>
-    <div class="avis-liste">{cartes}</div>
+    <div class="avis-car" data-carrousel><div class="avis-liste">{cartes}</div>{fleches}</div>
     <p class="avis-mention">Sélection d'avis publiés sur Google par les clients de {NOM}. Ils ne sont ni rédigés ni modifiés par nous ; retrouvez-les tous sur <a href="{FICHE}" target="_blank" rel="noopener">sa fiche Google</a>.</p>
   </div>
 </section>
@@ -98,7 +107,7 @@ def bloc_entreprise():
   <div class="wrap">
     <div class="ent-tete">{marque}<div><p class="kicker">L'entreprise qui intervient chez vous</p>
       <h2 class="t">{NOM}, à {VILLE}</h2>
-      <a class="pastille pastille-clair" href="#avis">{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google</a></div></div>
+      <a class="pastille pastille-clair" href="#avis">{G}{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google</a></div></div>
     <ul class="ent-points">{pts}</ul>
     {visu}
   </div>
@@ -120,15 +129,25 @@ a.pastille:hover{background:#fff}
 .avis-nb{margin:6px 0 12px;color:var(--gris);font-size:15px}
 .avis-qui{margin:0 0 14px}
 .avis-lien{font-weight:600;color:var(--brique)}
-.avis-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.avis-car{min-width:0}
+.avis-liste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.avis-liste::-webkit-scrollbar{display:none}
+.avis-liste>.avis-c{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+.avis-fl{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.avis-fl button{width:44px;height:44px;border-radius:50%;border:1.5px solid #D9D3C4;background:#fff;color:var(--sauge-n);font-size:18px;cursor:pointer;transition:background .3s ease}
+.avis-fl button:hover{background:#F2F6F1}
+.avis-fl.peu{display:none}
+.g{flex:none;vertical-align:-3px}
+.kicker .g{width:16px;height:16px;margin-right:4px}
+.avis-c figcaption .g{grid-column:3;grid-row:1/3;align-self:center}
 .avis-c{margin:0;padding:18px;border:1px solid #E7E2D6;border-radius:14px;background:#FCFBF8;display:flex;flex-direction:column;gap:10px}
-.avis-c figcaption{display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:center}
+.avis-c figcaption{display:grid;grid-template-columns:38px 1fr auto;column-gap:10px;align-items:center}
 .avis-c .ini{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sauge);color:#fff;font-weight:700}
 .avis-c figcaption .et{font-size:13px;line-height:1}
 .avis-c blockquote{margin:0;font-size:15.5px;line-height:1.55;color:#33382F}
 .avis-mention{grid-column:1/-1;margin:4px 0 0;font-size:13.5px;color:var(--gris)}
-.avis-liste.deux{grid-template-columns:repeat(2,1fr)}
-.avis-liste.un{grid-template-columns:1fr;max-width:640px}
+.avis-liste.deux>.avis-c{flex-basis:calc((100% - 16px)/2)}
+.avis-liste.un>.avis-c{flex-basis:100%;max-width:640px}
 .entreprise .ent-tete{display:flex;align-items:center;gap:22px;margin-bottom:24px}
 .ent-mono{flex:none;width:96px;height:96px;border-radius:24px;display:grid;place-items:center;background:var(--sauge-n);color:#fff;font:800 34px "Bricolage Grotesque",sans-serif}
 .ent-logo{flex:none;width:96px;height:96px;object-fit:contain;border-radius:18px;background:#fff}
@@ -138,7 +157,7 @@ a.pastille:hover{background:#fff}
 .ent-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 .ent-photos figure{margin:0}.ent-photos img{width:100%;height:auto;border-radius:14px;display:block}
 .ent-photos figcaption{font-size:13.5px;color:var(--gris);margin-top:6px}
-@media(max-width:820px){.avis-g{grid-template-columns:1fr}.avis-liste,.avis-liste.deux{grid-template-columns:1fr}
+@media(max-width:820px){.avis-fl.peu{display:flex}.avis-g{grid-template-columns:1fr}.avis-liste>.avis-c,.avis-liste.deux>.avis-c{flex-basis:86%}.avis-liste.un>.avis-c{flex-basis:100%}
 .ent-points,.ent-photos{grid-template-columns:1fr}.entreprise .ent-tete{gap:14px}.ent-mono,.ent-logo{width:72px;height:72px;font-size:26px}
 .avis-note{font-size:52px}.pastille{font-size:14px}}
 """
@@ -165,4 +184,6 @@ def appliquer(nom, h):
         h = re.sub(r'(<div class="bandeau"[^>]*>\s*<div class="wrap">)', lambda m: m.group(1) + "\n    " + pastille(False), h, count=1)
     else:
         return h
+    if 'data-carrousel' in h:
+        h = h.replace("</body>", CARROUSEL_JS + "\n</body>", 1)
     return h.replace("</style>", CSS + "</style>", 1)
