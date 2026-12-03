@@ -18,7 +18,29 @@ POINTS = [
     ("Entreprise familiale", "Basée à Béthune, le patron suit ses chantiers."),
     ("La sécurité avant tout", "Abattage par démontage, même près d'une maison ou en accès difficile."),
 ]
-PHOTOS = []  # [("artisan-1", "Légende")] : vraies photos d'ArboGrimp, à déposer dans photos/ (en .webp)
+# Vraies photos d'ArboGrimp (photos/ag-*.webp) : texte alternatif = ce que montre la photo
+PH = {
+    "ag-camions": "Camion benne, broyeur et nacelle d'ArboGrimp devant un chantier",
+    "ag-nacelle": "Élagage d'un pin depuis la nacelle",
+    "ag-grimpeur": "Grimpeur encordé pendant le démontage d'un bouleau",
+    "ag-demontage": "Démontage d'un grand peuplier par un grimpeur",
+    "ag-abattage": "Abattage d'un tronc à la tronçonneuse",
+    "ag-nacelle-2": "Nacelle araignée installée dans un jardin pour élaguer",
+    "ag-arbre-taille": "Arbre taillé près d'une maison, bois coupé et rangé",
+    "ag-elagage-sapin": "Grimpeur en haut d'un sapin pendant l'élagage",
+    "ag-haie-rabattage": "Haie de conifères rabattue",
+    "ag-cloture": "Clôture rigide posée sur soubassement béton",
+    "ag-gazon": "Pose de gazon en rouleaux : avant et après",
+    "ag-haie-avant-apres": "Taille d'une haie : avant et après",
+    "ag-haie-avant-apres-2": "Taille d'une haie en bord de route : avant et après",
+}
+PHOTOS = ["ag-camions", "ag-nacelle", "ag-demontage", "ag-grimpeur", "ag-abattage", "ag-nacelle-2", "ag-arbre-taille", "ag-haie-avant-apres"]
+PHOTOS_PAGE = {
+    "clotures-portails.html": ["ag-cloture", "ag-camions"],
+    "entretien-jardin.html": ["ag-haie-avant-apres", "ag-haie-avant-apres-2", "ag-haie-rabattage", "ag-camions"],
+    "plantations-massifs-haies.html": ["ag-haie-avant-apres-2", "ag-haie-avant-apres", "ag-haie-rabattage"],
+    "gazon-engazonnement.html": ["ag-gazon", "ag-camions"],
+}
 LOGO = "logo-arbogrimp"
 
 AVIS = {  # prénom + initiale -> texte mot pour mot (espaces multiples réduits)
@@ -50,9 +72,9 @@ G = ('<svg class="g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="tru
      '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>'
      '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>'
      '<path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>')
-CARROUSEL_JS = ("<script>document.querySelectorAll('[data-carrousel]').forEach(function(c){var l=c.querySelector('.avis-liste');"
+CARROUSEL_JS = ("<script>document.querySelectorAll('[data-carrousel]').forEach(function(c){var l=c.querySelector('.piste');"
                 "c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){"
-                "var w=l.querySelector('.avis-c').offsetWidth+16;l.scrollBy({left:+b.dataset.dir*w,behavior:'smooth'});});});});</script>")
+                "var w=l.firstElementChild.offsetWidth+16;l.scrollBy({left:+b.dataset.dir*w,behavior:'smooth'});});});});</script>")
 
 
 def etoiles(cls="et"):
@@ -86,8 +108,34 @@ def section(cles, accueil):
       <p class="avis-nb">{NB} avis Google · note relevée en {RELEVE}</p>
       <p class="avis-qui">Les avis Google de <b>{NOM}</b>, à {VILLE} : l'entreprise qui intervient chez vous.</p>
     </div>
-    <div class="avis-car" data-carrousel><div class="avis-liste">{cartes}</div>{fleches}</div>
+    <div class="avis-car" data-carrousel><div class="avis-liste piste">{cartes}</div>{fleches}</div>
     <p class="avis-mention">Sélection d'avis publiés sur Google par les clients de {NOM}. Ils ne sont ni rédigés ni modifiés par nous ; retrouvez-les tous sur <a href="{FICHE}" target="_blank" rel="noopener">sa fiche Google</a>.</p>
+  </div>
+</section>
+"""
+
+
+def fleches(n, peu):
+    if n < 2:
+        return ""
+    return (f'<div class="avis-fl{" peu" if n <= peu else ""}"><button type="button" data-dir="-1" aria-label="Précédent">←</button>'
+            '<button type="button" data-dir="1" aria-label="Suivant">→</button></div>')
+
+
+def galerie(photos):
+    if not photos:
+        return ""
+    figs = "".join(f'<figure><img{" class=\"entier\"" if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p])}" width="800" height="1000" loading="lazy">'
+                   f'<figcaption>Chantier réalisé par {NOM}</figcaption></figure>' for p in photos)
+    return f'<div class="gal" data-carrousel><div class="gal-piste piste">{figs}</div>{fleches(len(photos), 4)}</div>'
+
+
+def section_photos(photos):
+    return f"""<section class="s chantiers">
+  <div class="wrap">
+    <p class="kicker">En images</p>
+    <h2 class="t">Des chantiers réalisés par {NOM}</h2>
+    {galerie(photos)}
   </div>
 </section>
 """
@@ -97,12 +145,7 @@ def bloc_entreprise():
     pts = "".join(f"<li><b>{E(t)}</b><span>{E(d)}</span></li>" for t, d in POINTS)
     marque = (f'<img class="ent-logo" src="photos/{LOGO}.webp" alt="Logo {NOM}" width="120" height="120">' if LOGO
               else f'<span class="ent-mono" aria-hidden="true">AG</span>')
-    if PHOTOS:
-        visu = "".join(f'<figure><img src="photos/{p}.webp" alt="{E(l)}" width="800" height="600" loading="lazy">'
-                       f'<figcaption>Chantier réalisé par {NOM}</figcaption></figure>' for p, l in PHOTOS[:3])
-        visu = f'<div class="ent-photos">{visu}</div>'
-    else:
-        visu = ""
+    visu = galerie(PHOTOS)
     return f"""<section class="s entreprise">
   <div class="wrap">
     <div class="ent-tete">{marque}<div><p class="kicker">L'entreprise qui intervient chez vous</p>
@@ -154,11 +197,17 @@ a.pastille:hover{background:#fff}
 .ent-points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ent-points li{padding:18px 20px;border-radius:14px;background:#fff;border:1px solid #E7E2D6;display:flex;flex-direction:column;gap:6px}
 .ent-points b{font-size:18px;color:var(--sauge-n)}
-.ent-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.ent-photos figure{margin:0}.ent-photos img{width:100%;height:auto;border-radius:14px;display:block}
-.ent-photos figcaption{font-size:13.5px;color:var(--gris);margin-top:6px}
+.gal{margin-top:22px;min-width:0}
+.gal-piste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal-piste::-webkit-scrollbar{display:none}
+.gal-piste figure{margin:0;flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}
+.gal-piste img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:14px;display:block;background:#E7E2D6}
+.gal-piste figcaption{font-size:13.5px;color:var(--gris);margin-top:6px}
+.chantiers .gal{margin-top:10px}
+.gal-piste img.entier{object-fit:contain;background:#fff}
 @media(max-width:820px){.avis-fl.peu{display:flex}.avis-g{grid-template-columns:1fr}.avis-liste>.avis-c,.avis-liste.deux>.avis-c{flex-basis:86%}.avis-liste.un>.avis-c{flex-basis:100%}
-.ent-points,.ent-photos{grid-template-columns:1fr}.entreprise .ent-tete{gap:14px}.ent-mono,.ent-logo{width:72px;height:72px;font-size:26px}
+.ent-points{grid-template-columns:1fr}.gal-piste figure{flex-basis:72%}.entreprise .ent-tete{flex-direction:column;align-items:flex-start}
+.ent-points li{padding:14px 16px}.entreprise .ent-tete{gap:14px}.ent-mono,.ent-logo{width:72px;height:72px;font-size:26px}
 .avis-note{font-size:52px}.pastille{font-size:14px}}
 """
 
@@ -176,7 +225,8 @@ def appliquer(nom, h):
         cles = PAR_PAGE[nom]
         h = re.sub(r'(<section class="sv-hero"[^>]*>\s*<div class="wrap sv-hero-g">\s*<div>\s*<p class="kicker">[^<]*</p>)',
                    lambda m: m.group(1) + "\n    " + pastille(True), h, count=1)
-        sec = section(cles, False).replace('class="avis-liste"', 'class="avis-liste' + {1: ' un', 2: ' deux'}.get(len(cles), '') + '"')
+        sec = section(cles, False).replace('class="avis-liste piste"', 'class="avis-liste piste' + {1: ' un', 2: ' deux'}.get(len(cles), '') + '"')
+        sec = section_photos(PHOTOS_PAGE.get(nom, [])) + sec if PHOTOS_PAGE.get(nom) else sec
         h = h.replace('<section class="s sable" id="faq">', sec + '<section class="s sable" id="faq">', 1)
     elif nom == "mentions-legales.html":
         return h.replace("<h2>Hébergement</h2>", f"<p>Les travaux d'élagage, d'abattage, de taille, de tonte, de pose de gazon et de clôture sont réalisés par <b>{NOM}</b> (Christophe Hoffmann, entrepreneur individuel, SIRET 532 243 730 00027, 286 rue Fernand Bar, 62400 Béthune).</p>\n\n<h2>Hébergement</h2>", 1)
