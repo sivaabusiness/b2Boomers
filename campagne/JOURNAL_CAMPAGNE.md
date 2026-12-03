@@ -4,6 +4,12 @@ Règle de Léo : une ligne par procédure qui écrit (date · procédure · chan
 
 **Repères à connaître par cœur** (au 30/11, depuis le lancement) : 113,98 € dépensés · 87 clics · 3 vraies demandes · **38 € la demande** · CTR 8,84 % · taux d'impr. RR 24,45 % (perdues classement 69,25 %, budget 6,30 %).
 
+**Règle du coût par demande** (décidée le 03/12) : une demande se revend 187 € → objectif **50 € maximum par demande**.
+- < 50 € par demande → on garde et on renforce.
+- 50 à 100 € par demande → on corrige (négatifs, titres, enchères −20 %).
+- **100 € dépensés dans un groupe sans aucune demande → on coupe ou on baisse fortement.**
+On juge sur le coût par demande, pas sur le CTR.
+
 | Date | Procédure | Changement (avant → après) | Chiffre à suivre | À regarder le | Résultat |
 |---|---|---|---|---|---|
 | 21/11 | Lancement | Campagne créée : 4 groupes, 99 mots-clés, CPC manuel, budget 15 €/jour (premiers clics le 24/11, après validation des annonces) | Dépense / jour | 27/11 | Plafond atteint dès le 3e jour de diffusion ✅ |
