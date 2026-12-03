@@ -33,13 +33,23 @@ PH = {
     "ag-gazon": "Pose de gazon en rouleaux : avant et après",
     "ag-haie-avant-apres": "Taille d'une haie : avant et après",
     "ag-haie-avant-apres-2": "Taille d'une haie en bord de route : avant et après",
+    "ag-haie-rue": "Haie taillée au carré au-dessus d'un muret de briques",
+    "ag-cloture-occultante": "Clôture rigide occultante posée sur soubassement béton",
+    "ag-cloture-occultante-2": "Clôture occultante grise posée le long d'un jardin",
+    "ag-elagage-saule": "Grimpeur encordé pendant l'élagage d'un saule",
+    "ag-abattage-chene-avant-apres": "Abattage par démontage d'un gros arbre par un grimpeur",
+    "ag-nacelle-peuplier": "Démontage d'un peuplier depuis une nacelle araignée",
+    "ag-sol-avant-apres": "Préparation du sol avant un nouveau gazon : avant et après",
+    "ag-sol-avant-apres-2": "Ancienne pelouse retirée et terre préparée : avant et après",
+    "ag-sol-prepare": "Terre travaillée et préparée le long d'une allée",
 }
-PHOTOS = ["ag-camions", "ag-nacelle", "ag-demontage", "ag-grimpeur", "ag-abattage", "ag-nacelle-2", "ag-arbre-taille", "ag-haie-avant-apres"]
+PHOTOS = ["ag-camions", "ag-nacelle", "ag-demontage", "ag-elagage-saule", "ag-abattage-chene-avant-apres", "ag-nacelle-peuplier",
+          "ag-grimpeur", "ag-haie-rue", "ag-cloture-occultante", "ag-gazon"]
 PHOTOS_PAGE = {
-    "clotures-portails.html": ["ag-cloture", "ag-camions"],
-    "entretien-jardin.html": ["ag-haie-avant-apres", "ag-haie-avant-apres-2", "ag-haie-rabattage", "ag-camions"],
-    "plantations-massifs-haies.html": ["ag-haie-avant-apres-2", "ag-haie-avant-apres", "ag-haie-rabattage"],
-    "gazon-engazonnement.html": ["ag-gazon", "ag-camions"],
+    "clotures-portails.html": ["ag-cloture-occultante", "ag-cloture-occultante-2", "ag-cloture"],
+    "entretien-jardin.html": ["ag-haie-rue", "ag-haie-avant-apres", "ag-haie-avant-apres-2", "ag-haie-rabattage"],
+    "plantations-massifs-haies.html": ["ag-haie-rue", "ag-haie-avant-apres-2", "ag-haie-avant-apres"],
+    "gazon-engazonnement.html": ["ag-gazon", "ag-sol-avant-apres", "ag-sol-avant-apres-2", "ag-sol-prepare"],
 }
 LOGO = "logo-arbogrimp"
 
@@ -122,10 +132,13 @@ def fleches(n, peu):
             '<button type="button" data-dir="1" aria-label="Suivant">→</button></div>')
 
 
+ENTIER = ' class="entier"'
+
+
 def galerie(photos):
     if not photos:
         return ""
-    figs = "".join(f'<figure><img{" class=\"entier\"" if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p])}" width="800" height="1000" loading="lazy">'
+    figs = "".join(f'<figure><img{ENTIER if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p])}" width="800" height="1000" loading="lazy">'
                    f'<figcaption>Chantier réalisé par {NOM}</figcaption></figure>' for p in photos)
     return f'<div class="gal" data-carrousel><div class="gal-piste piste">{figs}</div>{fleches(len(photos), 4)}</div>'
 
