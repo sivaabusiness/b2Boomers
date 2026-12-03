@@ -852,7 +852,6 @@ def accueil():
     <div class="grille">
       <ul class="communes">{communes}</ul>
       <div class="zone-droite">
-        {CARTE_ZONE}
         <div class="encart verif">
           <h3>Vous êtes dans la zone ?</h3>
           <p>Tapez votre commune, on vous répond tout de suite.</p>
