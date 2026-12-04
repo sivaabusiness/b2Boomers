@@ -32,3 +32,10 @@ On juge sur le coût par demande, pas sur le CTR.
 **Notes du 04/12**
 - Vraies demandes depuis le lancement : 4 formulaires + 2 appels = 6 contacts pour 202,88 € → ~34 € le contact. Google compte 5 conversions pour 4 formulaires (1 de trop : doublon ou test probable).
 - La 2e demande du groupe Aménagement est une demande d'Entretien de jardin (la personne a choisi Entretien sur le site) → vendable à ArboGrimp. Décision pour le 06/12 : on GARDE Aménagement tel quel (49 €/demande, sous la règle des 50 €) ; pause de Terrasse seulement (plus aucun affichage depuis le 03/12).
+
+**Audit A1 du 04/12 (Claude sur le Mac)** — stade 3 « on lit ». Coût par vraie demande ~34 €. Perdu classement 61 %, perdu budget 17 %, plafond atteint 3 jours de suite.
+- À corriger (P6, ne compte pas comme un changement d'enchères/budget) : « Actions locales – Itinéraire » comptée en conversion principale → passer en secondaire (c'est le « doublon » : 5 conv. Google pour 4 formulaires).
+- Les 4 premiers termes « à exclure » du A1 l'étaient déjà depuis le 02/12 ; seul « barrière jardin pas cher » est nouveau.
+- Terrasse apparaît « en pause » dans le A1 : date de la pause à confirmer.
+- Décision pour le 06/12 (règle du skill « accélérer » : plafond tapé + demandes) : budget 15 → 20 €/jour, si Clôture a progressé. Les enchères ne bougent pas.
+- Plus tard (P5, à partir de 10-15 demandes) : « amenagement exterieur » payé trop cher (1,52 € pour 1,17 € demandés en 1re page, 316 impr., 0 demande). Ne pas suivre « entreprise paysagiste » (5,79 € demandés).
