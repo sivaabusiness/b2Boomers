@@ -30,11 +30,11 @@ On juge sur le coût par demande, pas sur le CTR.
 - Christophe fait la création ET la rénovation de bassin (arrosage : pas confirmé). Décision pour le 06/12 : Aménagement réduit à bassin + gazon + haies ; pause des mots-clés création de jardin et arrosage (à rallumer si l'arrosage est confirmé). Terrasse en pause dans tous les cas, remplacé par Élagage & abattage le jour où la page est en ligne.
 
 **Notes du 04/12**
-- Vraies demandes depuis le lancement : 4 formulaires + 2 appels = 6 contacts pour 202,88 € → ~34 € le contact. Google compte 5 conversions pour 4 formulaires (1 de trop : doublon ou test probable).
+- Vraies demandes depuis le lancement : 4 formulaires + 2 appels = 6 contacts pour 202,88 € → ~34 € le contact. Google compte 5 conversions (formulaires + appels) pour 6 vrais contacts : il sous-compte d'1.
 - La 2e demande du groupe Aménagement est une demande d'Entretien de jardin (la personne a choisi Entretien sur le site) → vendable à ArboGrimp. Décision pour le 06/12 : on GARDE Aménagement tel quel (49 €/demande, sous la règle des 50 €) ; pause de Terrasse seulement (plus aucun affichage depuis le 03/12).
 
 **Audit A1 du 04/12 (Claude sur le Mac)** — stade 3 « on lit ». Coût par vraie demande ~34 €. Perdu classement 61 %, perdu budget 17 %, plafond atteint 3 jours de suite.
-- À corriger (P6, ne compte pas comme un changement d'enchères/budget) : « Actions locales – Itinéraire » comptée en conversion principale → passer en secondaire (c'est le « doublon » : 5 conv. Google pour 4 formulaires).
+- Vérifié le 04/12 (campagne/itineraire.py --lire) : l'objectif Itinéraire est déjà NON enchérissable (compte et campagne) → il ne compte pas dans « Conversions ». Erreur de l'audit A1, rien à faire. Seuls comptent : formulaire + appels depuis le site + appels depuis l'annonce. Google compte 5 pour 6 vrais contacts (4 formulaires + 2 appels) : il sous-compte d'1, il n'y a pas de doublon.
 - Les 4 premiers termes « à exclure » du A1 l'étaient déjà depuis le 02/12 ; seul « barrière jardin pas cher » est nouveau.
 - Terrasse apparaît « en pause » dans le A1 : date de la pause à confirmer.
 - Décision pour le 06/12 (règle du skill « accélérer » : plafond tapé + demandes) : budget 15 → 20 €/jour, si Clôture a progressé. Les enchères ne bougent pas.
