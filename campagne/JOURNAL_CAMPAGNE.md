@@ -28,3 +28,7 @@ On juge sur le coût par demande, pas sur le CTR.
 **Notes du 03/12**
 - Demande Aménagement du 25/11 (Feuquières-lès-Lens, « Arrosage ou bassin ») : transmise à ArboGrimp le 03/12 (1re demande de la semaine d'essai). Christophe fait la rénovation de bassin → devis prévu. La seule demande d'Aménagement était donc vendable.
 - Christophe fait la création ET la rénovation de bassin (arrosage : pas confirmé). Décision pour le 06/12 : Aménagement réduit à bassin + gazon + haies ; pause des mots-clés création de jardin et arrosage (à rallumer si l'arrosage est confirmé). Terrasse en pause dans tous les cas, remplacé par Élagage & abattage le jour où la page est en ligne.
+
+**Notes du 04/12**
+- Vraies demandes depuis le lancement : 4 formulaires + 2 appels = 6 contacts pour 202,88 € → ~34 € le contact. Google compte 5 conversions pour 4 formulaires (1 de trop : doublon ou test probable).
+- La 2e demande du groupe Aménagement est une demande d'Entretien de jardin (la personne a choisi Entretien sur le site) → vendable à ArboGrimp. Décision pour le 06/12 : on GARDE Aménagement tel quel (49 €/demande, sous la règle des 50 €) ; pause de Terrasse seulement (plus aucun affichage depuis le 03/12).
