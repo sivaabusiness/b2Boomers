@@ -34,12 +34,11 @@ def main():
     from google_ads_client import GoogleAdsClient
     cl = GoogleAdsClient(os.path.join(pack, "env.local.txt")); cid = cl.customer_id
 
-    camp = cl.search(cid, "SELECT campaign.id, campaign.conversion_goal_config.goal_config_level FROM campaign "
+    camp = cl.search(cid, "SELECT campaign.id FROM campaign "
                           f"WHERE campaign.name = '{NOM}' AND campaign.status != 'REMOVED'")
     if len(camp) != 1:
         sys.exit(f"STOP : campagne « {NOM} » introuvable.")
     camp_id = camp[0]["campaign"]["id"]
-    niveau = camp[0]["campaign"].get("conversionGoalConfig", {}).get("goalConfigLevel", "?")
 
     print("Actions de conversion (principale = compte dans « Conversions ») :")
     for r in cl.search(cid, "SELECT conversion_action.name, conversion_action.category, conversion_action.primary_for_goal, "
@@ -56,7 +55,7 @@ def main():
         if g["category"] == CAT and g.get("biddable"):
             cible.append({"customerConversionGoalOperation": {"update": {"resourceName": g["resourceName"], "biddable": False},
                                                               "updateMask": "biddable"}})
-    print(f"\nObjectifs de la campagne (réglage : {niveau}) :")
+    print("\nObjectifs propres à la campagne (vide = elle suit ceux du compte) :")
     for r in cl.search(cid, "SELECT campaign_conversion_goal.resource_name, campaign_conversion_goal.category, "
                             "campaign_conversion_goal.origin, campaign_conversion_goal.biddable FROM campaign_conversion_goal "
                             f"WHERE campaign.id = {camp_id}"):
