@@ -7,7 +7,7 @@ Règle de Léo : une ligne par procédure qui écrit (date · procédure · chan
 **Règle du coût par demande** (décidée le 03/12) : une demande se revend 187 € → objectif **50 € maximum par demande**.
 - < 50 € par demande → on garde et on renforce.
 - 50 à 100 € par demande → on corrige (négatifs, titres, enchères −20 %).
-- **100 € dépensés dans un groupe sans aucune demande → on coupe ou on baisse fortement.**
+- **Seuils de coupe du skill (prompt A1, ils priment) : plus de 60 € sans aucune demande ; 1 demande puis 100-150 € sans la 2e ; une semaine sans demande → pause (jamais de suppression).**
 On juge sur le coût par demande, pas sur le CTR.
 
 | Date | Procédure | Changement (avant → après) | Chiffre à suivre | À regarder le | Résultat |
