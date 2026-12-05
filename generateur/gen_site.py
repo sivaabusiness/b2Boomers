@@ -45,12 +45,13 @@ SERVICES = [
          court="Entretien", benefice="un jardin net toute l'année",
          intro="Taille, tonte, remise en état : ponctuel ou à l'année, votre jardin reste impeccable.",
          cas=["Taille de haies et d'arbustes, déchets ramassés",
+              "Élagage et abattage d'arbres, en sécurité, bois broyé ou évacué",
               "Tonte et entretien régulier, à la saison ou à l'année",
               "Remise en état d'un jardin laissé à l'abandon",
               "Débroussaillage, désherbage des allées et massifs",
               "Ramassage des feuilles et évacuation des déchets verts"],
          question="Quel entretien ?",
-         reponses=[("taille", "Taille de haies"), ("tonte", "Tonte, entretien régulier"),
+         reponses=[("taille", "Taille de haies"), ("haie", "Élagage, abattage d'arbre"), ("tonte", "Tonte, entretien régulier"),
                    ("remise", "Remise en état d'un jardin négligé"), ("debroussaillage", "Débroussaillage, évacuation")],
          urgent=("Urgent : jardin à sécuriser", "haie ou clôture tombée, jardin à sécuriser"),
          exemple="ex. haie de thuyas d'environ 20 m, 2 m de haut, à tailler avant l'hiver, puis entretien à l'année…",
@@ -1414,7 +1415,7 @@ WA_JS = ("<script>document.addEventListener('click',function(e){var a=e.target&&
 SOUS_TRAVAUX = {
     "cloture-portail": "Clôture rigide, brise-vue, portail : poteaux scellés au béton, ancienne clôture démontée et évacuée. Décrivez votre projet en deux clics.",
     "terrasse-allee": "Terrasse, allée, cour, muret : une base solide et des finitions nettes. Décrivez votre projet en deux clics.",
-    "entretien-jardin": "Taille de haies, tonte, remise en état, ponctuel ou à l'année : déchets verts évacués. Décrivez vos besoins en deux clics.",
+    "entretien-jardin": "Taille de haies, élagage et abattage d'arbres, tonte, remise en état : déchets verts évacués. Décrivez vos besoins en deux clics.",
     "amenagement-jardin": "Création de jardin, gazon, haies, plantations : on vous conseille sur place. Décrivez votre projet en deux clics.",
 }
 DETAIL_JS = "<script>if(matchMedia('(max-width:820px)').matches){var d=document.getElementById('detail-presta');if(d)d.open=false}</script>"

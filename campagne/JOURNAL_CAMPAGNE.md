@@ -39,3 +39,8 @@ On juge sur le coût par demande, pas sur le CTR.
 - Terrasse apparaît « en pause » dans le A1 : date de la pause à confirmer.
 - Décision pour le 06/12 (règle du skill « accélérer » : plafond tapé + demandes) : budget 15 → 20 €/jour, si Clôture a progressé. Les enchères ne bougent pas.
 - Plus tard (P5, à partir de 10-15 demandes) : « amenagement exterieur » payé trop cher (1,52 € pour 1,17 € demandés en 1re page, 316 impr., 0 demande). Ne pas suivre « entreprise paysagiste » (5,79 € demandés).
+
+**Notes du 05/12**
+- Conseil de Léo : ne plus mettre de groupe en pause pour que la campagne dépense ; on monte le budget au besoin. → Annule la pause de Terrasse prévue le 06/12 (et le réactiver s'il est en pause).
+- Site : choix « Élagage, abattage d'arbre » ajouté au formulaire Entretien (pages Entretien) ; la page Élagage complète et le groupe d'annonces Élagage attendent l'autorisation d'ArboGrimp.
+- Le 06/12 après 16 h 45 : P1 puis budget 15 → 20 €/jour (seul changement).
