@@ -41,7 +41,7 @@ SERVICES = [
                    ("allee", "Allée, cour, entrée de garage"), ("muret", "Muret, enrochement, talus")],
          exemple="ex. terrasse d'environ 25 m² le long de la maison, accès par le côté, pour cet été…",
          avant="coin de jardin en terre et herbe abîmée", apres="terrasse en dalles posée, propre et de niveau"),
-    dict(slug="entretien-jardin", focus="center 8%", nom="Entretien de jardin", bouton="Entretien, taille de haies",
+    dict(slug="entretien-jardin", focus="center 8%", nom="Entretien de jardin", bouton="Entretien, haies, élagage",
          court="Entretien", benefice="un jardin net toute l'année",
          intro="Taille, tonte, remise en état : ponctuel ou à l'année, votre jardin reste impeccable.",
          cas=["Taille de haies et d'arbustes, déchets ramassés",
