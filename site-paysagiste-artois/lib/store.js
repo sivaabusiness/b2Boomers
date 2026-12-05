@@ -136,3 +136,60 @@ export async function dejaVu(cle, secondes) {
   if (!useRest) return false;
   return (await rest(['SET', cle, '1', 'EX', String(secondes), 'NX'])) === null;
 }
+
+// ── Les mesures du site (api/mesure.js) — sans cookie ni donnée personnelle ──
+// stats:<AAAA-MM-JJ> -> hash « page|test|version|source|appareil|mesure » -> nombre
+// (un compteur par jour ; en local : fichier .dev-stats.json)
+const FILE_STATS = path.join(process.cwd(), '.dev-stats.json');
+function readStats() { try { return JSON.parse(fs.readFileSync(FILE_STATS, 'utf8')); } catch { return {}; } }
+
+// Plusieurs commandes en un seul appel à la base (Upstash : /pipeline).
+async function pipeline(cmds) {
+  const res = await fetch(String(REST_URL).replace(/\/$/, '') + '/pipeline', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${REST_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(cmds),
+  });
+  if (!res.ok) throw new Error('KV pipeline ' + res.status + ' ' + (await res.text()));
+  return (await res.json()).map(r => (r && 'result' in r ? r.result : null));
+}
+
+// Le jour à Paris, au format AAAA-MM-JJ.
+export function jourParis(d = new Date()) {
+  return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+}
+
+// champs : [[nomDuChamp, nombre], …] ajoutés aux compteurs du jour.
+export async function compter(jour, champs) {
+  if (!champs.length) return;
+  if (useRest) {
+    await pipeline(champs.map(([c, n]) => ['HINCRBY', 'stats:' + jour, c, String(n)]));
+  } else {
+    const s = readStats();
+    s[jour] = s[jour] || {};
+    for (const [c, n] of champs) s[jour][c] = (s[jour][c] || 0) + n;
+    fs.writeFileSync(FILE_STATS, JSON.stringify(s, null, 2));
+  }
+}
+
+// Les compteurs des `jours` derniers jours : { 'AAAA-MM-JJ': { champ: nombre } }.
+export async function lireStats(jours = 62) {
+  const dates = [];
+  for (let i = 0; i < jours; i++) dates.push(jourParis(new Date(Date.now() - i * 864e5)));
+  const out = {};
+  if (useRest) {
+    const r = await pipeline(dates.map(d => ['HGETALL', 'stats:' + d]));
+    dates.forEach((d, i) => {
+      const v = r[i];
+      if (!v) return;
+      const o = {};
+      if (Array.isArray(v)) { for (let k = 0; k < v.length; k += 2) o[v[k]] = Number(v[k + 1]) || 0; }
+      else for (const k in v) o[k] = Number(v[k]) || 0;
+      if (Object.keys(o).length) out[d] = o;
+    });
+  } else {
+    const s = readStats();
+    for (const d of dates) if (s[d]) out[d] = s[d];
+  }
+  return out;
+}

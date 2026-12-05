@@ -13,6 +13,12 @@
 import crypto from 'node:crypto';
 import { saveAppel, dejaVu } from '../lib/store.js';
 
+// Le test A/B vu par ce visiteur (« titre-prix:B »), envoyé par le moteur avec la demande ou le clic.
+function abPropre(v) {
+  const s = String(v || '').trim();
+  return /^[a-z0-9-]{1,30}:[AB]$/.test(s) ? s : '';
+}
+
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"]/g, c => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]
@@ -45,6 +51,7 @@ export default async function handler(req, res) {
     numero: String(b.numero || '').replace(/[^\d+]/g, '').slice(0, 20),
     appareil: b.appareil === 'mobile' ? 'mobile' : 'ordinateur',
     source: String(b.source || '').slice(0, 30),
+    ab: abPropre(b.ab),
   };
   try {
     await saveAppel(appel);
@@ -73,6 +80,7 @@ async function notifyTelegram(a, site) {
     `🗓 ${esc(jour)}\n` +
     `📄 ${esc(a.page || '/')} · ${a.appareil === 'mobile' ? '📱 mobile' : '💻 ordinateur'}` +
     (a.source ? ` · ${esc(a.source)}` : '') + '\n' +
+    (a.ab ? `🆎 Test « ${esc(a.ab.split(':')[0])} » · version ${esc(a.ab.split(':')[1])}\n` : '') +
     `→ Note l'heure : au débrief, demande à l'artisan s'il a eu un appel vers ${heure}.`;
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',

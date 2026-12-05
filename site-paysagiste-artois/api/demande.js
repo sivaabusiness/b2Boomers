@@ -16,6 +16,12 @@ function isValidPhone(tel) {
   if (/^\+[1-9]\d{7,14}$/.test(c)) return true; // international
   return /^0[1-9]\d{8}$/.test(c);               // format FR local
 }
+// Le test A/B vu par ce visiteur (« titre-prix:B »), envoyé par le moteur avec la demande ou le clic.
+function abPropre(v) {
+  const s = String(v || '').trim();
+  return /^[a-z0-9-]{1,30}:[AB]$/.test(s) ? s : '';
+}
+
 // Un e-mail plausible ou rien : la case est libre côté visiteur, on ne garde jamais autre chose
 // qu'une adresse (pas de guillemets, chevrons ni espaces : rien qui puisse devenir du code).
 function emailPropre(v) {
@@ -72,6 +78,7 @@ export default async function handler(req, res) {
     service,
     description: txt(b.description, 2000),
     page: txt(b.page, 300),
+    ab: abPropre(b.ab),
     note: '',
   };
 
@@ -109,6 +116,7 @@ async function notifyTelegram(d, site) {
     `👤 <b>${esc(d.nom)}</b>\n` +
     `📱 <b>${esc(d.tel)}</b> · <a href="https://wa.me/${wa}">WhatsApp</a>\n` +
     (d.email ? `✉️ ${esc(d.email)}\n` : '') +
+    (d.ab ? `🆎 Test « ${esc(d.ab.split(':')[0])} » · version ${esc(d.ab.split(':')[1])}\n` : '') +
     (d.description ? `\n💬 ${esc(d.description)}` : '');
 
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {

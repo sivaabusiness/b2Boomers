@@ -62,6 +62,12 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
 .app .appmeta{color:var(--muted);font-size:12.5px;font-weight:600}
 .appplus{color:var(--muted);font-size:12.5px;font-weight:600;padding-top:8px;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
+
+/* ── onglets + statistiques ── */
+.onglets{display:flex;gap:6px;margin:-4px 0 16px}
+.onglets button{font-family:var(--ui);font-weight:700;font-size:13.5px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:100px;padding:7px 14px;cursor:pointer}
+.onglets button.on{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.abtag{font-size:11.5px;font-weight:700;color:#C4B5FD;border:1px solid rgba(196,181,253,.4);border-radius:100px;padding:2px 9px;background:rgba(196,181,253,.08);margin-left:6px}
 </style>
 </head>
 <body>
@@ -78,14 +84,19 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
     <h1>Demandes<small id="count"></small></h1>
     <button class="btn" id="refresh">Actualiser</button>
   </header>
+  <nav class="onglets"><button class="on" data-onglet="demandes">Demandes</button><button data-onglet="stats">📊 Stats du site</button></nav>
+  <div id="vue-stats" hidden><div id="sv"></div></div>
+  <div id="vue-demandes">
   <section id="appels" hidden>
     <h2>📞 Clics sur ton numéro<small id="appcount"></small></h2>
     <p class="apphint">Quelqu’un a appuyé sur ton numéro à cette heure-là (la notif part aussi sur ton Telegram). Au débrief, vérifie avec l’artisan qu’il a bien eu l’appel — et supprime tes clics de test.</p>
     <div id="applist"></div>
   </section>
   <div id="list"></div>
+  </div>
 </div>
 
+<script src="/stats-vue.js"></script>
 <script>
 (function(){
   var KEY = 'demandes_pw';
@@ -105,6 +116,11 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
     var d = new Date(iso);
     return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' · ' +
            d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  }
+  // « titre-prix:B » → la pastille « 🆎 titre-prix · B » (la version vue par la personne)
+  function abTag(ab){
+    var m = /^([a-z0-9-]{1,30}):([AB])$/.exec(String(ab || ''));
+    return m ? '<span class="abtag" title="Test A/B en cours quand la demande est arrivée">🆎 ' + esc(m[1]) + ' · version ' + m[2] + '</span>' : '';
   }
   function stClass(st){ return st === 'envoyée' ? 'st-envoyee' : (st === 'traitée' ? 'st-traitee' : ''); }
 
@@ -126,7 +142,7 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
         return '<option value="' + s + '"' + (d.statut === s ? ' selected' : '') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>';
       }).join('');
       return '<div class="card ' + stClass(d.statut) + '" data-id="' + esc(d.id) + '">' +
-        '<div class="top"><span class="badge">' + esc(d.service || 'demande') + '</span>' +
+        '<div class="top"><span><span class="badge">' + esc(d.service || 'demande') + '</span>' + abTag(d.ab) + '</span>' +
         '<span class="date">' + fmtDate(d.createdAt) + '</span></div>' +
         '<div class="nom">' + esc(d.nom) + '</div>' +
         '<div class="loc">' + esc([d.commune, d.adresse].filter(Boolean).join(' · ') || '—') + '</div>' +
@@ -155,7 +171,7 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
     document.getElementById('applist').innerHTML = items.slice(0, 30).map(function(a){
       return '<div class="app" data-appel="' + esc(a.id) + '"><span class="date">' + fmtDate(a.createdAt) + '</span>' +
         '<span class="apppage">' + esc(a.page || '/') + '</span>' +
-        '<span class="appmeta">' + (a.appareil === 'mobile' ? '📱 mobile' : '💻 ordinateur') + (a.source ? ' · ' + esc(a.source) : '') + '</span>' +
+        '<span class="appmeta">' + (a.appareil === 'mobile' ? '📱 mobile' : '💻 ordinateur') + (a.source ? ' · ' + esc(a.source) : '') + '</span>' + abTag(a.ab) +
         '<button class="del">Supprimer</button></div>';
     }).join('') + (items.length > 30 ? '<div class="appplus">… et ' + (items.length - 30) + ' plus anciens</div>' : '');
   }
@@ -167,6 +183,7 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
       login.hidden = true; app.hidden = false;
       renderAppels(j.appels || []);
       render(j.demandes);
+      if (location.hash === '#stats' && document.getElementById('vue-stats').hidden) document.querySelector('[data-onglet=stats]').click();
     } catch(e) {
       app.hidden = true; login.hidden = false;
       if (pw()) loginerr.style.display = 'block';
@@ -179,7 +196,10 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
   document.getElementById('pw').addEventListener('keydown', function(e){
     if (e.key === 'Enter') document.getElementById('go').click();
   });
-  document.getElementById('refresh').addEventListener('click', load);
+  document.getElementById('refresh').addEventListener('click', function(){
+    load();
+    if (!document.getElementById('vue-stats').hidden) chargerStats().catch(function(){});
+  });
 
   list.addEventListener('change', function(e){
     var card = e.target.closest('.card'); if (!card) return;
@@ -204,6 +224,39 @@ select{background:var(--field);border:1px solid var(--line);border-radius:9px;co
     if (!e.target.classList.contains('del')) return;
     var ligne = e.target.closest('.app');
     api('DELETE', { appel: ligne.dataset.appel }).then(load);
+  });
+
+  // ── Les stats du site : l'affichage est dans /stats-vue.js (le même écran que dans l'espace de Léo).
+  var VUE = null;
+  async function chargerStats(){
+    var res = await fetch('/api/stats', { headers: { 'Authorization': 'Bearer ' + pw() } });
+    if (res.status === 401) throw new Error('auth');
+    var j = await res.json();
+    VUE = window.StatsVue.monter(document.getElementById('sv'), (j && j.jours) || {}, { exporter: true, envoyer: envoyerRapport, site: location.host });
+    // une fois par jour, le rapport part tout seul vers ton espace B2Boomers (si le site y est relié)
+    try { if (localStorage.getItem('rapport-envoye') !== new Date().toLocaleDateString('sv-SE')) envoyerRapport(false); } catch (e) {}
+  }
+  async function envoyerRapport(clic){
+    if (VUE && clic) VUE.message('Envoi en cours…');
+    try {
+      var res = await fetch('/api/stats', { method: 'POST', headers: { 'Authorization': 'Bearer ' + pw(), 'Content-Type': 'application/json' }, body: JSON.stringify({ envoyer: true }) });
+      var j = await res.json();
+      if (j && j.ok) {
+        try { localStorage.setItem('rapport-envoye', new Date().toLocaleDateString('sv-SE')); } catch (e) {}
+        if (VUE) VUE.message('✅ Rapport envoyé à Léo le ' + new Date().toLocaleString('fr-FR') + '. Il ne contient que les compteurs : rien sur tes visiteurs ni sur tes demandes.');
+      } else if (VUE && clic) {
+        VUE.message(j && j.error === 'code' ? 'Ton site n’est pas relié à ton espace : ajoute la variable B2B_CODE_MEMBRE (ton code membre) sur Vercel, puis remets le site en ligne.'
+          : 'L’envoi n’a pas marché. Réessaie dans un instant.');
+      }
+    } catch (e) { if (VUE && clic) VUE.message('L’envoi n’a pas marché. Réessaie dans un instant.'); }
+  }
+  document.querySelector('.onglets').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-onglet]'); if (!b) return;
+    document.querySelectorAll('.onglets button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    var stats = b.dataset.onglet === 'stats';
+    document.getElementById('vue-stats').hidden = !stats;
+    document.getElementById('vue-demandes').hidden = stats;
+    if (stats) chargerStats().catch(function(){ document.getElementById('sv').innerHTML = '<p style="color:var(--muted)">Les stats ne se chargent pas. Le moteur du site est-il à jour (api/stats.js, stats-vue.js) ?</p>'; });
   });
 
   if (pw()) load();
