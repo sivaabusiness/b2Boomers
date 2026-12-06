@@ -44,3 +44,9 @@ On juge sur le coût par demande, pas sur le CTR.
 - Conseil de Léo : ne plus mettre de groupe en pause pour que la campagne dépense ; on monte le budget au besoin. → Annule la pause de Terrasse prévue le 06/12 (et le réactiver s'il est en pause).
 - Site : choix « Élagage, abattage d'arbre » ajouté au formulaire Entretien (pages Entretien) ; la page Élagage complète et le groupe d'annonces Élagage attendent l'autorisation d'ArboGrimp.
 - Le 06/12 après 16 h 45 : P1 puis budget 15 → 20 €/jour (seul changement).
+
+**Notes du 06/12 — Élagage (artisan : Reyes élagage, Lens, 126 €/demande)**
+- Fiches Atlas Élagage (campagne/fiches_elagage/) : Lens 668 rech./mois (~4,6 demandes), Béthune 749 (~5,3), Arras 559 (~3,7) → ~2 000 recherches et ~13 demandes possibles par mois sous 63 € la demande ; dépense utile ~20 €/jour à elle seule. Mêmes 506 communes que la campagne actuelle (42 + 187 + 277) : ciblage inchangé.
+- CPC max (identiques sur les 3 secteurs) : abattage/démontage 2,09 € · élagueur 2,02 € · élagage/taille d'arbre 1,56 € · débroussaillage 1,38 € · fruitiers 1,36 € · dessouchage 1,19 € · taille de haie 0,72 € · broyage 0,72 €.
+- Site : service Entretien renommé « Élagage, abattage et haies » (tuile, titre ?travaux=entretien-jardin, formulaire avec Élagage en 1er choix).
+- Prochain changement : groupe Entretien transformé en « Élagage, abattage & haies » (mots-clés élagage aux CPC des fiches, titres élagage, négatifs). Plus tard : haie à 0,72 € (au lieu de ~1,52 €), Arras centre −20 %, Lens Nord-Est 4 −30 %, ajustements +15/+25 % (P5, après 10-15 demandes).
