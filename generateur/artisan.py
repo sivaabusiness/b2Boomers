@@ -13,7 +13,7 @@ NOM = "Reyes élagage"
 VILLE = "Lens"
 NOTE, NB, RELEVE = "5,0", "+130",  "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
-HERO, HERO_POS = "hero-taille-haie-reyes-elagage", "38% center"
+HERO, HERO_POS = None, "center"  # photo du haut : None = illustration du site
 POINTS = [
     ("Depuis 2009", "Plus de 17 ans d'expertise à Lens : élagage, abattage et entretien."),
     ("Élagage à la nacelle", "Le bon outil pour les arbres hauts, sans abîmer le jardin."),

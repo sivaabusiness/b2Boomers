@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
 import artisan
 PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
-HERO = artisan.HERO if artisan.ACTIF else "action-amenagement-jardin"  # photo du haut de l'accueil
+HERO = (artisan.HERO if artisan.ACTIF else None) or "action-amenagement-jardin"  # photo du haut de l'accueil
 CARTE_ZONE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "carte_zone.svg"), encoding="utf-8").read().replace('class="carte-zone"', 'class="carte-zone pc"')
 BASE = "https://allopaysagisteartois.fr"
 
