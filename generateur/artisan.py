@@ -11,7 +11,7 @@ ACTIF = os.environ.get("ARTISAN", "1") == "1"  # Reyes élagage : autorisation s
 
 NOM = "Reyes élagage"
 VILLE = "Lens"
-NOTE, NB, RELEVE = "5,0", 135, "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
+NOTE, NB, RELEVE = "5,0", "+130",  "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
 POINTS = [
     ("Depuis 2009", "Entreprise de Lens, créée en 2009 : élagage, abattage et entretien."),
@@ -132,8 +132,8 @@ def pastille(lien):
         return ""
     t = f'{G}{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google'
     if lien:
-        return f'<a class="pastille" href="#avis" aria-label="Note Google de {NOM} : {NOTE} sur 5, {NB} avis">{t}</a>'
-    return f'<p class="pastille" aria-label="Note Google de {NOM} : {NOTE} sur 5, {NB} avis">{t}</p>'
+        return f'<a class="pastille" href="#avis" aria-label="Note Google de {NOM} : {NOTE} sur 5, plus de 130 avis">{t}</a>'
+    return f'<p class="pastille" aria-label="Note Google de {NOM} : {NOTE} sur 5, plus de 130 avis">{t}</p>'
 
 
 def carte(cle, cls=""):
@@ -154,7 +154,7 @@ def section(cles, accueil):
       <p class="kicker">{G} Avis Google</p>
       <h2 class="t">Ce que disent ses clients</h2>
       {f'<p class="avis-note">{NOTE}<small>/5</small></p>' + etoiles("et et-gros") if NOTE else ""}
-      <p class="avis-nb">{NB} avis Google · relevé en {RELEVE}</p>
+      <p class="avis-nb">Plus de 130 avis Google · relevé en {RELEVE}</p>
       <p class="avis-qui">Les avis Google de <b>{NOM}</b>, à {VILLE} : l'entreprise qui intervient chez vous.</p>
     </div>
     <div class="avis-car" data-carrousel><div class="avis-liste piste">{cartes}</div>{fleches}</div>
