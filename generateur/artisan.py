@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Artisan qui réalise les travaux (ArboGrimp) : note Google, avis, bloc entreprise.
+"""Artisan qui réalise les travaux (Reyes élagage) : note Google, avis, bloc entreprise.
 
 Désactivé par défaut. Activation (après l'autorisation signée) :  ARTISAN=1 python3 -I generateur/gen_site.py site-paysagiste-artois
 Règles du pack : avis mot pour mot (prénom + initiale), attribués à l'entreprise par son nom, lien vers la fiche,
@@ -9,76 +9,45 @@ import html, os, re
 
 ACTIF = os.environ.get("ARTISAN") == "1"
 
-NOM = "ArboGrimp"
-VILLE = "Béthune"
-NOTE, NB, RELEVE = "4,9", 125, "décembre 2026"
-FICHE = "https://www.google.com/maps?cid=18081145178400616216"
+NOM = "Reyes élagage"
+VILLE = "Lens"
+NOTE, NB, RELEVE = None, None, "décembre 2026"  # à remplir quand on a la note Google (ex. "4,9", 37)
+FICHE = "https://www.google.com/maps?cid=4250217460974700339"
 POINTS = [
-    ("Depuis 2011", "Élagage et entretien d'arbres dans le Nord-Pas-de-Calais."),
-    ("Entreprise familiale", "Basée à Béthune, le patron suit ses chantiers."),
-    ("La sécurité avant tout", "Abattage par démontage, même près d'une maison ou en accès difficile."),
+    ("Depuis 2009", "Entreprise de Lens, créée en 2009 : élagage, abattage et entretien."),
+    ("Élagage à la nacelle", "Le bon outil pour les arbres hauts, sans abîmer le jardin."),
+    ("Abattage en démontage", "Arbre découpé par morceaux, même tout près d'une maison."),
 ]
-# Vraies photos d'ArboGrimp (photos/ag-*.webp) : texte alternatif = ce que montre la photo
+# Vraies photos de Reyes élagage (photos/*-reyes-elagage.webp) : texte alternatif = ce que montre la photo
 PH = {
-    "arbogrimp-camion-broyeur-nacelle-elagage": "Camion benne, broyeur et nacelle d'ArboGrimp devant un chantier",
-    "elagage-pin-nacelle-arbogrimp": "Élagage d'un pin depuis la nacelle",
-    "demontage-bouleau-grimpeur-arbogrimp": "Grimpeur encordé pendant le démontage d'un bouleau",
-    "demontage-peuplier-grimpeur-arbogrimp": "Démontage d'un grand peuplier par un grimpeur",
-    "abattage-arbre-tronconneuse-arbogrimp": "Abattage d'un tronc à la tronçonneuse",
-    "elagage-nacelle-araignee-jardin-arbogrimp": "Nacelle araignée installée dans un jardin pour élaguer",
-    "taille-arbre-pres-maison-arbogrimp": "Arbre taillé près d'une maison, bois coupé et rangé",
-    "elagage-sapin-grimpeur-arbogrimp": "Grimpeur en haut d'un sapin pendant l'élagage",
-    "rabattage-haie-coniferes-arbogrimp": "Haie de conifères rabattue",
-    "pose-cloture-rigide-soubassement-arbogrimp": "Clôture rigide posée sur soubassement béton",
-    "pose-gazon-rouleaux-avant-apres-arbogrimp": "Pose de gazon en rouleaux : avant et après",
-    "taille-haie-avant-apres-arbogrimp": "Taille d'une haie : avant et après",
-    "taille-haie-bord-de-route-avant-apres-arbogrimp": "Taille d'une haie en bord de route : avant et après",
-    "taille-haie-muret-brique-arbogrimp": "Haie taillée au carré au-dessus d'un muret de briques",
-    "pose-cloture-occultante-arbogrimp": "Clôture rigide occultante posée sur soubassement béton",
-    "cloture-occultante-grise-jardin-arbogrimp": "Clôture occultante grise posée le long d'un jardin",
-    "elagage-saule-grimpeur-arbogrimp": "Grimpeur encordé pendant l'élagage d'un saule",
-    "abattage-demontage-gros-arbre-avant-apres-arbogrimp": "Abattage par démontage d'un gros arbre par un grimpeur",
-    "demontage-peuplier-nacelle-araignee-arbogrimp": "Démontage d'un peuplier depuis une nacelle araignée",
-    "preparation-sol-gazon-avant-apres-arbogrimp": "Préparation du sol avant un nouveau gazon : avant et après",
-    "preparation-terrain-pelouse-avant-apres-arbogrimp": "Ancienne pelouse retirée et terre préparée : avant et après",
-    "terre-preparee-le-long-allee-arbogrimp": "Terre travaillée et préparée le long d'une allée",
+    "elagage-sapin-nacelle-reyes-elagage": "Élagage d'un grand sapin depuis la nacelle",
+    "elagage-chene-carvin-avant-apres-reyes-elagage": "Élagage d'un chêne à Carvin : avant et après",
+    "abattage-sapin-jardin-avant-apres-reyes-elagage": "Abattage d'un grand sapin près d'une maison : avant et après",
+    "abattage-saule-pleureur-avant-apres-reyes-elagage": "Abattage d'un saule pleureur dans un jardin : avant et après",
+    "elagage-alignement-peupliers-avant-apres-reyes-elagage": "Élagage d'un alignement de peupliers le long d'une allée : avant et après",
+    "taille-haie-arbustes-avant-apres-reyes-elagage": "Taille de haie et d'arbustes : avant et après",
+    "dessouchage-rogneuse-souche-reyes-elagage": "Dessouchage à la rogneuse de souche",
+    "remise-en-etat-cour-avant-apres-reyes-elagage": "Cour envahie par les herbes remise en état : avant et après",
+    "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage": "Pose de 100 m² de gazon en rouleau à Sallaumines : avant et après",
 }
-PHOTOS = ["arbogrimp-camion-broyeur-nacelle-elagage", "elagage-pin-nacelle-arbogrimp", "demontage-peuplier-grimpeur-arbogrimp", "elagage-saule-grimpeur-arbogrimp", "abattage-demontage-gros-arbre-avant-apres-arbogrimp", "demontage-peuplier-nacelle-araignee-arbogrimp",
-          "demontage-bouleau-grimpeur-arbogrimp", "taille-haie-muret-brique-arbogrimp", "pose-cloture-occultante-arbogrimp", "pose-gazon-rouleaux-avant-apres-arbogrimp"]
+PHOTOS = ["elagage-sapin-nacelle-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
+          "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-saule-pleureur-avant-apres-reyes-elagage",
+          "elagage-alignement-peupliers-avant-apres-reyes-elagage", "dessouchage-rogneuse-souche-reyes-elagage",
+          "taille-haie-arbustes-avant-apres-reyes-elagage", "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"]
 PHOTOS_PAGE = {
-    "elagage-abattage.html": ["demontage-peuplier-nacelle-araignee-arbogrimp", "elagage-saule-grimpeur-arbogrimp",
-                              "abattage-demontage-gros-arbre-avant-apres-arbogrimp", "demontage-bouleau-grimpeur-arbogrimp",
-                              "elagage-sapin-grimpeur-arbogrimp", "taille-arbre-pres-maison-arbogrimp",
-                              "elagage-pin-nacelle-arbogrimp", "arbogrimp-camion-broyeur-nacelle-elagage"],
-    "clotures-portails.html": ["pose-cloture-occultante-arbogrimp", "cloture-occultante-grise-jardin-arbogrimp", "pose-cloture-rigide-soubassement-arbogrimp"],
-    "entretien-jardin.html": ["taille-haie-muret-brique-arbogrimp", "taille-haie-avant-apres-arbogrimp", "taille-haie-bord-de-route-avant-apres-arbogrimp", "rabattage-haie-coniferes-arbogrimp"],
-    "plantations-massifs-haies.html": ["taille-haie-muret-brique-arbogrimp", "taille-haie-bord-de-route-avant-apres-arbogrimp", "taille-haie-avant-apres-arbogrimp"],
-    "gazon-engazonnement.html": ["pose-gazon-rouleaux-avant-apres-arbogrimp", "preparation-sol-gazon-avant-apres-arbogrimp", "preparation-terrain-pelouse-avant-apres-arbogrimp", "terre-preparee-le-long-allee-arbogrimp"],
+    "elagage-abattage.html": ["elagage-sapin-nacelle-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
+                              "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-saule-pleureur-avant-apres-reyes-elagage",
+                              "elagage-alignement-peupliers-avant-apres-reyes-elagage", "dessouchage-rogneuse-souche-reyes-elagage"],
+    "entretien-jardin.html": ["taille-haie-arbustes-avant-apres-reyes-elagage", "remise-en-etat-cour-avant-apres-reyes-elagage",
+                              "elagage-sapin-nacelle-reyes-elagage"],
+    "plantations-massifs-haies.html": ["taille-haie-arbustes-avant-apres-reyes-elagage"],
+    "gazon-engazonnement.html": ["pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"],
 }
-LOGO = "logo-arbogrimp"
+LOGO = "logo-reyes-elagage"
 
-AVIS = {  # prénom + initiale -> texte mot pour mot (espaces multiples réduits)
-    "philippe": ("Philippe", "Je recommande la société arbo grimp à 100% ,pour un travail bien fait. Pour l abattages des deux peupliers de plus de 30 mètres  et 1.30 m de diamètre, avec les racines dans l eau ,et à moins de 20 mètres d une ligne haut tension,  et merci à leur grimpeur qui a fait un excellent travail."),
-    "stephanie": ("Stéphanie P.", "Abattage d’une haie . Réponse rapide à la demande de devis, intervention proposée dans les 10 j suivants. Travail sérieux, équipe sympathique. Gérant à l’écoute, disponible. Ils sont réintervenus une deuxième fois pour me satisfaire sans supplément. Je recommande cette entreprise."),
-    "nathalie": ("Nathalie C.", "Nous avons fait appel Arbogrimp pour l'abattage d'un cèdre dans notre jardin , le patron et son équipe sont très professionnels , le travail est fait minutieusement. Nous recommandons vraiment cette équipe, le patron connaît vraiment bien son métier et il nous explique chaque étape de l'avancement."),
-    "marie": ("Marie B.", "Nous avons appelé cette entreprise pour enlever notre haie de tuyas et mettre des clôtures avec occultants. Le travail a été réalisé avec soin et serieux, je recommande."),
-    "celine": ("Céline B.", "Entreprise sérieuse, professionnelle, à l’écoute et très ponctuelle! Nous avons fait faire le terrassement de notre jardin et la pose de rouleaux de gazon. Travail soigné avec de bons conseils! Je recommande vivement!"),
-    "klothilde": ("Klothilde B.", "J'ai fais appel à la société arbogrimp pour l'abbatage d'une haie. J'ai été très satisfaite car le patron était à l'écoute et m'a bien conseillé. Il m'a bien expliqué la façon de procéder, avec une équipe professionnelle et dynamique ! Chantier suivi par le patron. Je recommande ! Société très compétente !"),
-    "seb": ("Seb B.", "J'ai fait appel à la société arbogrimp j'avais le projet de faire abattre ma haie de laurier et de faire posé une clôture rigide le commercial de la société ma convaincu je lui et fait confiance et je suis ravie je recommande cette société personne très agréable et très professionnel"),
-    "murielle": ("Murielle V.", "Intervenu fin juillet pour la taille de haies, très bon travail, soigné, bien débarrasser après travaux et personnel très sympathique qui répond à nos demandes. Je recommande cette société"),
-    "bernard": ("Bernard B.", "Intervention rapide. équipe ponctuelle et très efficace. contact sympathique et chaleureux. Chantier rendu très propre après élimination des végétaux.Je recommande."),
-    "mathieu": ("Mathieu L.", "Travail de qualité et soigné. Le chantier est effectué dans les conditions convenus puis nettoyé. Ils s'occupent de tout."),
-    "alain": ("Alain P.", "Appelé en urgence pour l'élagage d'une haie de cyprès devenue dangereuse et difficile d'accès le travail soigné effectué par une équipe sérieuse et professionnelle a donné le résultat souhaité parfait merci pour la rapidité de votre intervention"),
-}
-ACCUEIL = ["philippe", "stephanie", "nathalie", "marie", "celine", "klothilde"]
-# Pages où ArboGrimp réalise vraiment les travaux. Les autres (terrasses, allées, murets, arrosage, création) : rien.
-PAR_PAGE = {
-    "elagage-abattage.html": ["philippe", "nathalie", "alain", "klothilde"],
-    "clotures-portails.html": ["marie", "seb"],
-    "entretien-jardin.html": ["murielle", "bernard", "mathieu"],
-    "plantations-massifs-haies.html": ["alain", "stephanie", "murielle"],
-    "gazon-engazonnement.html": ["celine"],
-}
+AVIS = {}  # à remplir avec les avis Google de Reyes élagage (prénom + initiale -> texte mot pour mot)
+ACCUEIL = []
+PAR_PAGE = {p: [] for p in PHOTOS_PAGE}  # pages où Reyes élagage réalise vraiment les travaux
 TUNNELS = {"devis-cloture-portail.html", "devis-entretien-jardin.html"}
 
 E = lambda s: html.escape(s, quote=True)
@@ -97,6 +66,8 @@ def etoiles(cls="et"):
 
 
 def pastille(lien):
+    if not NOTE:
+        return ""
     t = f'{G}{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google'
     if lien:
         return f'<a class="pastille" href="#avis" aria-label="Note Google de {NOM} : {NOTE} sur 5, {NB} avis">{t}</a>'
@@ -159,6 +130,13 @@ def section_photos(photos):
 """
 
 
+def pastille_bloc():
+    if not NOTE:
+        return ""
+    lien = ' href="#avis"' if AVIS else f' href="{FICHE}" target="_blank" rel="noopener"'
+    return f'<a class="pastille pastille-clair"{lien}>{G}{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google</a>'
+
+
 def bloc_entreprise():
     pts = "".join(f"<li><b>{E(t)}</b><span>{E(d)}</span></li>" for t, d in POINTS)
     marque = (f'<img class="ent-logo" src="photos/{LOGO}.webp" alt="Logo {NOM}" width="120" height="120">' if LOGO
@@ -168,7 +146,7 @@ def bloc_entreprise():
   <div class="wrap">
     <div class="ent-tete">{marque}<div><p class="kicker">L'entreprise qui intervient chez vous</p>
       <h2 class="t">{NOM}, à {VILLE}</h2>
-      <a class="pastille pastille-clair" href="#avis">{G}{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google</a></div></div>
+      {pastille_bloc()}</div></div>
     <ul class="ent-points">{pts}</ul>
     {visu}
   </div>
@@ -238,20 +216,21 @@ def appliquer(nom, h):
         h = h.replace('<h1><span data-titre-travaux>', pastille(True) + '\n      <h1><span data-titre-travaux>', 1)
         # le bloc « équipe » (présentation) est remplacé par le bloc entreprise
         h = re.sub(r'<section class="s">\s*<div class="wrap pres">.*?</section>\n', lambda m: bloc_entreprise(), h, count=1, flags=re.S)
-        h = re.sub(r'(<section class="s sable" id="prestations">.*?</section>\n)', lambda m: m.group(1) + section(ACCUEIL, True), h, count=1, flags=re.S)
+        if ACCUEIL:
+            h = re.sub(r'(<section class="s sable" id="prestations">.*?</section>\n)', lambda m: m.group(1) + section(ACCUEIL, True), h, count=1, flags=re.S)
     elif nom in PAR_PAGE:
         cles = PAR_PAGE[nom]
-        if nom == "entretien-jardin.html":  # photo d'illustration pour la tonte (pas un chantier ArboGrimp)
+        if nom == "entretien-jardin.html":  # photo d'illustration pour la tonte (pas un chantier de l'artisan)
             h = h.replace('src="photos/apres-entretien-jardin.webp" alt="Pelouse et haie impeccables"',
                           'src="photos/tonte-pelouse-tondeuse.webp" alt="Tonte de la pelouse à la tondeuse"', 1)
             h = h.replace("<h3>Pelouse et haie impeccables</h3>", "<h3>Tonte de la pelouse</h3>", 1)
         h = re.sub(r'(<section class="sv-hero"[^>]*>\s*<div class="wrap sv-hero-g">\s*<div>\s*<p class="kicker">[^<]*</p>)',
                    lambda m: m.group(1) + "\n    " + pastille(True), h, count=1)
-        sec = section(cles, False).replace('class="avis-liste piste"', 'class="avis-liste piste' + {1: ' un', 2: ' deux'}.get(len(cles), '') + '"')
+        sec = "" if not cles else section(cles, False).replace('class="avis-liste piste"', 'class="avis-liste piste' + {1: ' un', 2: ' deux'}.get(len(cles), '') + '"')
         sec = section_photos(PHOTOS_PAGE.get(nom, [])) + sec if PHOTOS_PAGE.get(nom) else sec
         h = h.replace('<section class="s sable" id="faq">', sec + '<section class="s sable" id="faq">', 1)
     elif nom == "mentions-legales.html":
-        return h.replace("<h2>Hébergement</h2>", f"<p>Les travaux d'élagage, d'abattage, de taille, de tonte, de pose de gazon et de clôture sont réalisés par <b>{NOM}</b> (Christophe Hoffmann, entrepreneur individuel, SIRET 532 243 730 00027, 286 rue Fernand Bar, 62400 Béthune).</p>\n\n<h2>Hébergement</h2>", 1)
+        return h.replace("<h2>Hébergement</h2>", f"<p>Les travaux d'élagage, d'abattage, de dessouchage, de taille de haies, de débroussaillage et de pose de gazon sont réalisés par <b>{NOM}</b> (Manolo Reyes, entrepreneur individuel, SIRET 511 517 419 00012, 17 bis place Jean Jaurès, 62300 Lens).</p>\n\n<h2>Hébergement</h2>", 1)
     elif nom in TUNNELS:
         h = re.sub(r'(<div class="bandeau"[^>]*>\s*<div class="wrap">)', lambda m: m.group(1) + "\n    " + pastille(False), h, count=1)
     else:
