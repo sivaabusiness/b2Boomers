@@ -7,7 +7,7 @@ Règles du pack : avis mot pour mot (prénom + initiale), attribués à l'entrep
 """
 import html, os, re
 
-ACTIF = os.environ.get("ARTISAN") == "1"
+ACTIF = os.environ.get("ARTISAN", "1") == "1"  # Reyes élagage : autorisation signée. ARTISAN=0 pour tout retirer
 
 NOM = "Reyes élagage"
 VILLE = "Lens"
