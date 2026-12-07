@@ -29,6 +29,9 @@ PH = {
     "dessouchage-rogneuse-souche-reyes-elagage": "Dessouchage à la rogneuse de souche",
     "remise-en-etat-cour-avant-apres-reyes-elagage": "Cour envahie par les herbes remise en état : avant et après",
     "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage": "Pose de 100 m² de gazon en rouleau à Sallaumines : avant et après",
+    "arrachage-thuya-devant-maison-avant-apres-reyes-elagage": "Thuya arraché devant une maison, souche retirée : avant et après",
+    "abattage-sapin-bleu-avant-apres-reyes-elagage": "Abattage d'un sapin bleu dans un jardin de ville : avant et après",
+    "taille-arbres-tetard-avant-apres-reyes-elagage": "Taille d'arbres en têtard dans un jardin : avant et après",
 }
 PHOTOS = ["elagage-sapin-nacelle-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
           "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-saule-pleureur-avant-apres-reyes-elagage",
@@ -37,10 +40,12 @@ PHOTOS = ["elagage-sapin-nacelle-reyes-elagage", "elagage-chene-carvin-avant-apr
 PHOTOS_PAGE = {
     "elagage-abattage.html": ["elagage-sapin-nacelle-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
                               "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-saule-pleureur-avant-apres-reyes-elagage",
-                              "elagage-alignement-peupliers-avant-apres-reyes-elagage", "dessouchage-rogneuse-souche-reyes-elagage"],
+                              "elagage-alignement-peupliers-avant-apres-reyes-elagage", "abattage-sapin-bleu-avant-apres-reyes-elagage",
+                              "taille-arbres-tetard-avant-apres-reyes-elagage", "dessouchage-rogneuse-souche-reyes-elagage",
+                              "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
     "entretien-jardin.html": ["taille-haie-arbustes-avant-apres-reyes-elagage", "remise-en-etat-cour-avant-apres-reyes-elagage",
                               "elagage-sapin-nacelle-reyes-elagage"],
-    "plantations-massifs-haies.html": ["taille-haie-arbustes-avant-apres-reyes-elagage"],
+    "plantations-massifs-haies.html": ["taille-haie-arbustes-avant-apres-reyes-elagage", "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
     "gazon-engazonnement.html": ["pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"],
 }
 LOGO = "logo-reyes-elagage"
