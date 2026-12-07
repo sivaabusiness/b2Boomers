@@ -329,8 +329,6 @@ def appliquer(nom, h):
             classe = ' class="entier"' if "avant-apres" in nouveau else ""
             h = re.sub(r'<img src="photos/' + ancien + r'\.webp" alt="[^"]*"',
                        lambda m: f'<img{classe} src="photos/{nouveau}.webp" alt="{E(PH[nouveau] + " – " + NOM + ", " + VILLE)}"', h, count=1)
-            h = re.sub(r'(<div class="ph"><img[^>]*photos/' + nouveau + r'\.webp[^>]*>)',
-                       lambda m: m.group(1) + f'<span class="vrai">Chantier {E(NOM)}</span>', h, count=1)
         h = h.replace('<section class="s sable" id="faq">', sec + '<section class="s sable" id="faq">', 1)
     elif nom == "mentions-legales.html":
         return h.replace("<h2>Hébergement</h2>", f"<p>Les travaux d'élagage, d'abattage, de dessouchage, de taille de haies, de débroussaillage et de pose de gazon sont réalisés par <b>{NOM}</b> (Manolo Reyes, entrepreneur individuel, SIRET 511 517 419 00012, 17 bis place Jean Jaurès, 62300 Lens).</p>\n\n<h2>Hébergement</h2>", 1)
