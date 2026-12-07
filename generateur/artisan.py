@@ -61,19 +61,19 @@ LOGO = "logo-reyes-elagage"
 
 AVIS = {  # avis Google de Reyes élagage, mot pour mot ; nom affiché = prénom + initiale du nom
     "audrey": ("Audrey S.", "Un travail sérieux et soigné. Les arbres et la végétation n'avaient visiblement pas été entretenus depuis longtemps. Le travail a été difficile pour tout élaguer et arracher le lierre, mais le résultat est très satisfaisant ! Je recommande vivement, M. Reyes est disponible, de bon conseil et efficace ! En témoignent les photos avant/après 👍"),
-    "sac2noeud": ("Sac2noeud L.", "Abattage d un arbre sur la commune de Montigny en gohelle Fait avec une nacelle et avec le sourire Travail propre, coup de souffleur avant de repartir Personne pro et sympa Merci"),
+    "sac2noeud": ("Sac2noeud L.", "Abattage d un arbre sur la commune de Montigny en gohelle\nFait avec une nacelle et avec le sourire\nTravail propre, coup de souffleur avant de repartir\nPersonne pro et sympa\nMerci"),
     "didier": ("Didier M.", "La société Reyes est intervenue pour la taille de mes haies et des travaux d'élagage dans mon jardin à Marcq en Baroeul. Les travaux ont été effectués en toute sécurité avec une nacelle élévatrice, ce qui était nécessaire vu la grande hauteur de mes haies. L'intervention a été effectuée à l'heure, dans les temps et avec un résultat de très grande qualité. Le service a été très sérieux et soigné. Je recommande fortement cette société que j'utiliserai à nouveau en toute confiance."),
-    "nono": ("Nono", "⭐⭐⭐⭐⭐ Très satisfait du travail réalisé pour l’élagage du jardin ! Le jardin était vraiment dans un piteux état avant l’intervention, avec beaucoup de branches et de végétation à reprendre. L’équipe a fait un excellent travail, propre, efficace et soigné. Le résultat est vraiment impressionnant, le jardin a retrouvé une belle allure. Je recommande vivement pour leur sérieux et leur professionnalisme !"),
+    "nono": ("Nono", "⭐⭐⭐⭐⭐\nTrès satisfait du travail réalisé pour l’élagage du jardin ! Le jardin était vraiment dans un piteux état avant l’intervention, avec beaucoup de branches et de végétation à reprendre. L’équipe a fait un excellent travail, propre, efficace et soigné. Le résultat est vraiment impressionnant, le jardin a retrouvé une belle allure.\nJe recommande vivement pour leur sérieux et leur professionnalisme !"),
     "daniel": ("Daniel D.", "Nous avons sollicité la société REYES pour couper et évacuer 25 cyprés. De suite la communication est aisée et monsieur REYES est à l écoute de nos demandes.Courageux malgré des imprévues (météo et présence de ronces envahisantes), la bonne humeur reste intacte. Méritant, monsieur REYES respecte le contrat et j adresse toutes mes félicitations au travail accompli."),
     "jeanjacques": ("Jean-Jacques U.", "Un sapin de 20 mètres de haut en limite de propriété à couper, l’entreprise a fait un super travail, aucun déchets chez le voisin. Merci pour votre professionnalisme."),
-    "pamela": ("Pamela M.", "Intervention en urgence sur un arbre menaçant de tomber, et je ne peux que recommander cette entreprise les yeux fermés Une équipe au top: sérieuse, professionnelle, réactive et respectueuse. Le travail a été réalisé rapidement et en toute sécurité Un grand merci Manolo, David, et Nolan pour votre efficacité et votre professionnalisme !"),
+    "pamela": ("Pamela M.", "Intervention en urgence sur un arbre menaçant de tomber, et je ne peux que recommander cette entreprise les yeux fermés\nUne équipe au top: sérieuse, professionnelle, réactive et respectueuse. Le travail a été réalisé rapidement et en toute sécurité\nUn grand merci Manolo, David, et Nolan pour votre efficacité et votre professionnalisme !"),
     "faustine": ("Faustine P.", "Je ne l'ai pas engagé moi-même, je suis juste une voisine chez qui il avait besoin de venir pour l'élagage d'un arbre. Et cependant, il a été très à l'écoute, a respecté mes exigences (je suis assistante maternelle), aussi bien sur les horaires que sur les passages dans le garage. Au top du top 👍🙏"),
-    "romain": ("Romain L.", "Personne sérieuse et travail de qualité , sur son travail , sur la propreté chantier et ses conseils 👍 vous pouvez y aller les yeux fermés . Merci Reyes Élagage 👍"),
-    "etienne": ("Etienne D.", "Équipe sympathique, efficace. Des professionnels sérieux que je vous conseil si vous avez besoin d'une prestation entrant dans leurs capacités. Le travail est rapide soigné et sans dégâts."),
-    "korian": ("Korian B.", "Disponible , dynamique et très sympathique il a su revenir pour nous aider suite a un mauvais choix de notre part . Je recommande fortement Le travail et de qualité et le chantier bien nettoyé"),
-    "martine": ("Martine V.", "Travaux d'abattage de bouleaux de très grande taille ( plus de 10 mètres voire 15 mètres) Excellente maîtrise de la technique d'abattage et une précision incroyable pour diriger la chute des troncs à l'endroit déterminé. Monsieur REYES est un professionnel affable, qui travaille en sécurité et qui communique très bien avec le client sur le déroulement des travaux. Tout simplement REMARQUABLE !"),
+    "romain": ("Romain L.", "Personne sérieuse et travail de qualité , sur son travail , sur la propreté chantier et ses conseils 👍 vous pouvez y aller les yeux fermés .\nMerci Reyes Élagage 👍"),
+    "etienne": ("Etienne D.", "Équipe sympathique, efficace. Des professionnels sérieux que je vous conseil si vous avez besoin d'une prestation entrant dans leurs capacités.\nLe travail est rapide soigné et sans dégâts."),
+    "korian": ("Korian B.", "Disponible , dynamique et très sympathique\nil a su revenir pour nous aider suite a un mauvais choix de notre part .\nJe recommande fortement\nLe travail et de qualité et le chantier bien nettoyé"),
+    "martine": ("Martine V.", "Travaux d'abattage de bouleaux de très grande taille ( plus de 10 mètres voire 15 mètres)\nExcellente maîtrise de la technique d'abattage et une précision incroyable pour diriger la chute des troncs à l'endroit déterminé.\nMonsieur REYES est un professionnel affable, qui travaille en sécurité et qui communique très bien avec le client sur le déroulement des travaux. Tout simplement REMARQUABLE !"),
     "aurore": ("Aurore N.", "Excellente réactivité. Mr Reyes propose un travail de qualité. Il a dû passer les branches par notre maison, il a fait attention à ne rien abîmer et à tout nettoyé ensuite. Très bon contact, partage son expérience pour nous conseiller. Excellent rapport qualité-prix."),
-    "mickael": ("Mickael V.", "M. Reyes est intervenu chez moi pour abattre 5 grands cèdres bleus à proximité immédiate de mon habitation ainsi que pour le rognage des souches. Travail rapide et soigné à un tarif très raisonnable. Chantier nettoyé avant son départ. M Reyes est à l'écoute du client et de bon conseil. N'hésitez pas à lui confier vos travaux !"),
+    "mickael": ("Mickael V.", "M. Reyes est intervenu chez moi pour abattre 5 grands cèdres bleus à proximité immédiate de mon habitation ainsi que pour le rognage des souches. Travail rapide et soigné à un tarif très raisonnable. Chantier nettoyé avant son départ. M Reyes est à l'écoute du client et de bon conseil.\nN'hésitez pas à lui confier vos travaux !"),
 }
 ACCUEIL = ["martine", "audrey", "mickael", "jeanjacques", "pamela", "sac2noeud", "aurore", "didier"]
 PAR_PAGE = {
@@ -92,7 +92,10 @@ G = ('<svg class="g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="tru
      '<path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>')
 CARROUSEL_JS = ("<script>document.querySelectorAll('[data-carrousel]').forEach(function(c){var l=c.querySelector('.piste');"
                 "c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){"
-                "var w=l.firstElementChild.offsetWidth+16;l.scrollBy({left:+b.dataset.dir*w,behavior:'smooth'});});});});</script>")
+                "var w=l.firstElementChild.offsetWidth+16;l.scrollBy({left:+b.dataset.dir*w,behavior:'smooth'});});});});"
+                "document.querySelectorAll('.avis-c').forEach(function(c){var q=c.querySelector('blockquote'),b=c.querySelector('.avis-plus');"
+                "if(q.scrollHeight>q.clientHeight+4){b.hidden=false;b.addEventListener('click',function(){var o=c.classList.toggle('ouvert');"
+                "b.textContent=o?'Réduire':'Lire la suite';});}});</script>")
 
 
 def etoiles(cls="et"):
@@ -111,7 +114,9 @@ def pastille(lien):
 def carte(cle, cls=""):
     nom, txt = AVIS[cle]
     return (f'<figure class="avis-c{cls}"><figcaption><span class="ini" aria-hidden="true">{E(nom[0])}</span>'
-            f'<b>{E(nom)}</b>{etoiles()}{G}</figcaption><blockquote>{E(re.sub(r"\s+", " ", txt).strip())}</blockquote></figure>')
+            f'<b>{E(nom)}</b>{etoiles()}{G}</figcaption><blockquote>'
+            + "".join(f"<p>{E(re.sub(r'[ \t]+', ' ', l).strip())}</p>" for l in txt.split("\n") if l.strip())
+            + '</blockquote><button type="button" class="avis-plus" hidden>Lire la suite</button></figure>')
 
 
 def section(cles, accueil):
@@ -205,7 +210,7 @@ a.pastille:hover{background:#fff}
 .avis-liste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .avis-liste::-webkit-scrollbar{display:none}
 .avis-liste>.avis-c{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
-.avis-liste{align-items:flex-start}
+.avis-liste{align-items:stretch}
 .avis-fl{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
 .avis-fl button{width:44px;height:44px;border-radius:50%;border:1.5px solid #D9D3C4;background:#fff;color:var(--sauge-n);font-size:18px;cursor:pointer;transition:background .3s ease}
 .avis-fl button:hover{background:#F2F6F1}
@@ -217,7 +222,11 @@ a.pastille:hover{background:#fff}
 .avis-c figcaption{display:grid;grid-template-columns:38px 1fr auto;column-gap:10px;align-items:center}
 .avis-c .ini{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sauge);color:#fff;font-weight:700}
 .avis-c figcaption .et{font-size:13px;line-height:1}
-.avis-c blockquote{margin:0;font-size:15.5px;line-height:1.55;color:#33382F}
+.avis-c blockquote{margin:0;font-size:15.5px;line-height:1.6;color:#33382F;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;line-clamp:7;overflow:hidden}
+.avis-c blockquote p{margin:0 0 .45em}.avis-c blockquote p:last-child{margin:0}
+.avis-c.ouvert blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}
+.avis-plus{margin-top:auto;align-self:flex-start;background:none;border:0;padding:4px 0;font:600 14.5px Inter,sans-serif;color:var(--brique);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.avis-c{min-height:290px}
 .avis-mention{grid-column:1/-1;margin:4px 0 0;font-size:13.5px;color:var(--gris)}
 .avis-liste.deux>.avis-c{flex-basis:calc((100% - 16px)/2)}
 .avis-liste.un>.avis-c{flex-basis:100%;max-width:640px}
