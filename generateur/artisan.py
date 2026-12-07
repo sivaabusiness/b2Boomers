@@ -297,6 +297,9 @@ def appliquer(nom, h):
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
                   f"Élagage, abattage et entretien réalisés par {NOM}, à {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
     if nom == "index.html":
+        # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
+        h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="[^"]+" width="1600" height="1000"',
+                   f'<img src="photos/taille-haie-cypres-echelle-reyes-elagage.webp" alt="Taille d\'une haie de cyprès par {NOM}" width="1600" height="1000"', h, count=1)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="" width="46" height="46"[^>]*>',
                    '<img src="photos/tuile-taille-haie-reyes-elagage.webp" alt="" width="46" height="46">', h, count=1)
         h = h.replace("Mini-pelle, plaque vibrante, taille-haie, broyeur : le bon outil pour chaque chantier.",
