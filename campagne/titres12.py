@@ -5,10 +5,14 @@ import argparse, datetime, json, os, sys
 NOM = "Paysagiste Artois"
 CHANGEMENTS = {  # groupe -> {ancien titre: (nouveau titre, épinglé en position 1 ?)}
     "Aménagement & création": {
-        "Partout En Artois": ("Aménagement Extérieur {LOCATION(City):Lens}", True),
+        "Partout En Artois": ("Aménagement Extérieur {LOCATION(City):Artois}", True),
         "Terrain Nu À Aménager": ("Du Terrain Nu Au Jardin Fini", False),
         "Entreprise Assurée": ("Devant De Maison Refait", False),
         "Prix Clair Avant Travaux": ("Jardin En Pente ? On Aménage", False),
+    },
+    "Élagage, abattage & haies": {  # même texte de secours que les autres groupes
+        "Élagueur {LOCATION(City):Lens}": ("Élagueur {LOCATION(City):Artois}", True),
+        "Élagage Arbre {LOCATION(City):Lens}": ("Élagage Arbre {LOCATION(City):Artois}", True),
     },
     "Clôture & portail": {
         "Contactez-Nous": ("Pose De Clôture Rigide", False),
@@ -73,8 +77,9 @@ def main():
         if len(set(textes)) != len(textes):
             sys.exit(f"STOP : un titre apparaîtrait deux fois dans {g}.")
         desc = [dict(d) for d in rsa["descriptions"]]
-        print(f"   description 1 : {desc[0]['text']}\n                 → {DESC1[g]}")
-        desc[0] = dict(desc[0], text=DESC1[g])
+        if g in DESC1:
+            print(f"   description 1 : {desc[0]['text']}\n                 → {DESC1[g]}")
+            desc[0] = dict(desc[0], text=DESC1[g])
         journal["annonces"].append({"groupe": g, "resource": ad["resourceName"], "titres_avant": rsa["headlines"], "descriptions_avant": rsa["descriptions"]})
         ops.append({"adOperation": {"update": {"resourceName": ad["resourceName"], "responsiveSearchAd": {"headlines": titres, "descriptions": desc}},
                                     "updateMask": "responsive_search_ad.headlines,responsive_search_ad.descriptions"}})
