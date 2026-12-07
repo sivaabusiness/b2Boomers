@@ -11,7 +11,7 @@ ACTIF = os.environ.get("ARTISAN") == "1"
 
 NOM = "Reyes élagage"
 VILLE = "Lens"
-NOTE, NB, RELEVE = None, None, "décembre 2026"  # à remplir quand on a la note Google (ex. "4,9", 37)
+NOTE, NB, RELEVE = None, 135, "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
 POINTS = [
     ("Depuis 2009", "Entreprise de Lens, créée en 2009 : élagage, abattage et entretien."),
@@ -32,27 +32,49 @@ PH = {
     "arrachage-thuya-devant-maison-avant-apres-reyes-elagage": "Thuya arraché devant une maison, souche retirée : avant et après",
     "abattage-sapin-bleu-avant-apres-reyes-elagage": "Abattage d'un sapin bleu dans un jardin de ville : avant et après",
     "taille-arbres-tetard-avant-apres-reyes-elagage": "Taille d'arbres en têtard dans un jardin : avant et après",
+    "dessouchage-rogneuse-souche-jardin-reyes-elagage": "Dessouchage d'une pelouse à la rogneuse de souche",
+    "elagueur-grimpeur-pin-reyes-elagage": "Élagueur grimpeur en haut d'un pin, pendant le démontage",
+    "taille-haie-cypres-echelle-reyes-elagage": "Taille d'une haie de cyprès en bord de rue, déchets sur bâche",
+    "elagueur-grimpeur-saule-maison-reyes-elagage": "Élagueur grimpeur dans un saule à côté d'une maison",
+    "elagueur-grimpeur-cime-epicea-reyes-elagage": "Élagueur grimpeur à la cime d'un grand épicéa",
 }
-PHOTOS = ["elagage-sapin-nacelle-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
-          "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-saule-pleureur-avant-apres-reyes-elagage",
-          "elagage-alignement-peupliers-avant-apres-reyes-elagage", "dessouchage-rogneuse-souche-reyes-elagage",
-          "taille-haie-arbustes-avant-apres-reyes-elagage", "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"]
+PHOTOS = ["elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
+          "abattage-sapin-jardin-avant-apres-reyes-elagage", "taille-haie-cypres-echelle-reyes-elagage",
+          "abattage-saule-pleureur-avant-apres-reyes-elagage", "elagage-alignement-peupliers-avant-apres-reyes-elagage",
+          "dessouchage-rogneuse-souche-reyes-elagage", "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"]
 PHOTOS_PAGE = {
-    "elagage-abattage.html": ["elagage-sapin-nacelle-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
-                              "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-saule-pleureur-avant-apres-reyes-elagage",
-                              "elagage-alignement-peupliers-avant-apres-reyes-elagage", "abattage-sapin-bleu-avant-apres-reyes-elagage",
-                              "taille-arbres-tetard-avant-apres-reyes-elagage", "dessouchage-rogneuse-souche-reyes-elagage",
+    "elagage-abattage.html": ["elagueur-grimpeur-pin-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage",
+                              "elagage-chene-carvin-avant-apres-reyes-elagage", "elagueur-grimpeur-saule-maison-reyes-elagage",
+                              "abattage-sapin-jardin-avant-apres-reyes-elagage", "elagueur-grimpeur-cime-epicea-reyes-elagage",
+                              "abattage-saule-pleureur-avant-apres-reyes-elagage", "abattage-sapin-bleu-avant-apres-reyes-elagage",
+                              "elagage-alignement-peupliers-avant-apres-reyes-elagage", "taille-arbres-tetard-avant-apres-reyes-elagage",
+                              "dessouchage-rogneuse-souche-reyes-elagage", "dessouchage-rogneuse-souche-jardin-reyes-elagage",
                               "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
-    "entretien-jardin.html": ["taille-haie-arbustes-avant-apres-reyes-elagage", "remise-en-etat-cour-avant-apres-reyes-elagage",
-                              "elagage-sapin-nacelle-reyes-elagage"],
-    "plantations-massifs-haies.html": ["taille-haie-arbustes-avant-apres-reyes-elagage", "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
+    "entretien-jardin.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+                              "remise-en-etat-cour-avant-apres-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage"],
+    "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+                                       "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
     "gazon-engazonnement.html": ["pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"],
 }
 LOGO = "logo-reyes-elagage"
 
-AVIS = {}  # à remplir avec les avis Google de Reyes élagage (prénom + initiale -> texte mot pour mot)
-ACCUEIL = []
-PAR_PAGE = {p: [] for p in PHOTOS_PAGE}  # pages où Reyes élagage réalise vraiment les travaux
+AVIS = {  # avis Google de Reyes élagage, mot pour mot ; nom affiché = prénom + initiale du nom
+    "audrey": ("Audrey S.", "Un travail sérieux et soigné. Les arbres et la végétation n'avaient visiblement pas été entretenus depuis longtemps. Le travail a été difficile pour tout élaguer et arracher le lierre, mais le résultat est très satisfaisant ! Je recommande vivement, M. Reyes est disponible, de bon conseil et efficace ! En témoignent les photos avant/après 👍"),
+    "sac2noeud": ("Sac2noeud L.", "Abattage d un arbre sur la commune de Montigny en gohelle Fait avec une nacelle et avec le sourire Travail propre, coup de souffleur avant de repartir Personne pro et sympa Merci"),
+    "didier": ("Didier M.", "La société Reyes est intervenue pour la taille de mes haies et des travaux d'élagage dans mon jardin à Marcq en Baroeul. Les travaux ont été effectués en toute sécurité avec une nacelle élévatrice, ce qui était nécessaire vu la grande hauteur de mes haies. L'intervention a été effectuée à l'heure, dans les temps et avec un résultat de très grande qualité. Le service a été très sérieux et soigné. Je recommande fortement cette société que j'utiliserai à nouveau en toute confiance."),
+    "nono": ("Nono", "⭐⭐⭐⭐⭐ Très satisfait du travail réalisé pour l’élagage du jardin ! Le jardin était vraiment dans un piteux état avant l’intervention, avec beaucoup de branches et de végétation à reprendre. L’équipe a fait un excellent travail, propre, efficace et soigné. Le résultat est vraiment impressionnant, le jardin a retrouvé une belle allure. Je recommande vivement pour leur sérieux et leur professionnalisme !"),
+    "daniel": ("Daniel D.", "Nous avons sollicité la société REYES pour couper et évacuer 25 cyprés. De suite la communication est aisée et monsieur REYES est à l écoute de nos demandes.Courageux malgré des imprévues (météo et présence de ronces envahisantes), la bonne humeur reste intacte. Méritant, monsieur REYES respecte le contrat et j adresse toutes mes félicitations au travail accompli."),
+    "jeanjacques": ("Jean-Jacques U.", "Un sapin de 20 mètres de haut en limite de propriété à couper, l’entreprise a fait un super travail, aucun déchets chez le voisin. Merci pour votre professionnalisme."),
+    "pamela": ("Pamela M.", "Intervention en urgence sur un arbre menaçant de tomber, et je ne peux que recommander cette entreprise les yeux fermés Une équipe au top: sérieuse, professionnelle, réactive et respectueuse. Le travail a été réalisé rapidement et en toute sécurité Un grand merci Manolo, David, et Nolan pour votre efficacité et votre professionnalisme !"),
+    "faustine": ("Faustine P.", "Je ne l'ai pas engagé moi-même, je suis juste une voisine chez qui il avait besoin de venir pour l'élagage d'un arbre. Et cependant, il a été très à l'écoute, a respecté mes exigences (je suis assistante maternelle), aussi bien sur les horaires que sur les passages dans le garage. Au top du top 👍🙏"),
+}
+ACCUEIL = ["audrey", "sac2noeud", "jeanjacques", "pamela", "daniel", "didier"]
+PAR_PAGE = {
+    "elagage-abattage.html": ["sac2noeud", "jeanjacques", "pamela", "audrey", "daniel", "faustine"],
+    "entretien-jardin.html": ["nono", "audrey", "daniel"],
+    "plantations-massifs-haies.html": ["didier", "daniel"],
+    "gazon-engazonnement.html": [],
+}
 TUNNELS = {"devis-cloture-portail.html", "devis-entretien-jardin.html"}
 
 E = lambda s: html.escape(s, quote=True)
@@ -94,9 +116,8 @@ def section(cles, accueil):
     <div class="avis-tete">
       <p class="kicker">{G} Avis Google</p>
       <h2 class="t">Ce que disent ses clients</h2>
-      <p class="avis-note">{NOTE}<small>/5</small></p>
-      {etoiles("et et-gros")}
-      <p class="avis-nb">{NB} avis Google · note relevée en {RELEVE}</p>
+      {f'<p class="avis-note">{NOTE}<small>/5</small></p>' + etoiles("et et-gros") if NOTE else ""}
+      <p class="avis-nb">{NB} avis Google · relevé en {RELEVE}</p>
       <p class="avis-qui">Les avis Google de <b>{NOM}</b>, à {VILLE} : l'entreprise qui intervient chez vous.</p>
     </div>
     <div class="avis-car" data-carrousel><div class="avis-liste piste">{cartes}</div>{fleches}</div>
@@ -177,6 +198,7 @@ a.pastille:hover{background:#fff}
 .avis-liste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .avis-liste::-webkit-scrollbar{display:none}
 .avis-liste>.avis-c{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+.avis-liste{align-items:flex-start}
 .avis-fl{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
 .avis-fl button{width:44px;height:44px;border-radius:50%;border:1.5px solid #D9D3C4;background:#fff;color:var(--sauge-n);font-size:18px;cursor:pointer;transition:background .3s ease}
 .avis-fl button:hover{background:#F2F6F1}
