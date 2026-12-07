@@ -107,7 +107,7 @@ PAR_PAGE = {
     "plantations-massifs-haies.html": ["korian", "didier", "daniel"],
     "gazon-engazonnement.html": [],
 }
-TUNNELS = {"devis-cloture-portail.html", "devis-entretien-jardin.html"}
+TUNNELS = {"devis-entretien-jardin.html"}  # seulement les travaux de Reyes élagage
 
 E = lambda s: html.escape(s, quote=True)
 G = ('<svg class="g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">'
