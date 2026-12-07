@@ -15,7 +15,7 @@ NOTE, NB, RELEVE = "5,0", "+130",  "décembre 2026"  # NOTE à remplir avec la n
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
 HERO, HERO_POS = "hero-taille-haie-reyes-elagage", "38% center"
 POINTS = [
-    ("Depuis 2009", "Plus de 17 ans d'expérience à Lens : élagage, abattage et entretien."),
+    ("Depuis 2009", "Plus de 17 ans d'expertise à Lens : élagage, abattage et entretien."),
     ("Élagage à la nacelle", "Le bon outil pour les arbres hauts, sans abîmer le jardin."),
     ("Abattage en démontage", "Arbre découpé par morceaux, même tout près d'une maison."),
 ]
@@ -38,16 +38,19 @@ PH = {
     "taille-haie-cypres-echelle-reyes-elagage": "Taille d'une haie de cyprès en bord de rue, déchets sur bâche",
     "elagueur-grimpeur-saule-maison-reyes-elagage": "Élagueur grimpeur dans un saule à côté d'une maison",
     "elagueur-grimpeur-cime-epicea-reyes-elagage": "Élagueur grimpeur à la cime d'un grand épicéa",
+    "equipe-reyes-elagage": "L'équipe de Reyes élagage, tronçonneuse et casques",
+    "equipe-reyes-elagage-chantier-abattage": "L'équipe de Reyes élagage sur un chantier d'abattage",
     "taille-haie-thuyas-jardin-avant-apres-reyes-elagage": "Taille d'une haie de thuyas le long d'un jardin, déchets sur bâche : avant et après",
 }
-PHOTOS = ["elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
+PHOTOS = ["equipe-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
           "abattage-sapin-jardin-avant-apres-reyes-elagage", "taille-haie-cypres-echelle-reyes-elagage",
           "abattage-saule-pleureur-avant-apres-reyes-elagage", "elagage-alignement-peupliers-avant-apres-reyes-elagage",
           "dessouchage-rogneuse-souche-reyes-elagage", "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"]
 PHOTOS_PAGE = {
     "elagage-abattage.html": ["elagueur-grimpeur-pin-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage",
                               "elagage-chene-carvin-avant-apres-reyes-elagage", "elagueur-grimpeur-saule-maison-reyes-elagage",
-                              "abattage-sapin-jardin-avant-apres-reyes-elagage", "elagueur-grimpeur-cime-epicea-reyes-elagage",
+                              "abattage-sapin-jardin-avant-apres-reyes-elagage", "equipe-reyes-elagage-chantier-abattage",
+                              "elagueur-grimpeur-cime-epicea-reyes-elagage",
                               "abattage-saule-pleureur-avant-apres-reyes-elagage", "abattage-sapin-bleu-avant-apres-reyes-elagage",
                               "elagage-alignement-peupliers-avant-apres-reyes-elagage", "taille-arbres-tetard-avant-apres-reyes-elagage",
                               "dessouchage-rogneuse-souche-reyes-elagage", "dessouchage-rogneuse-souche-jardin-reyes-elagage",
