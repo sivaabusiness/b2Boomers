@@ -7,15 +7,17 @@ CHANGEMENTS = {  # groupe -> {ancien titre: (nouveau titre, épinglé en positio
     "Aménagement & création": {
         "Partout En Artois": ("Aménagement Extérieur {LOCATION(City):Artois}", True),
         "Terrain Nu À Aménager": ("Du Terrain Nu Au Jardin Fini", False),
-        "Entreprise Assurée": ("Devant De Maison Refait", False),
+        "Entreprise Assurée": ("Devant De Maison Transformé", False),
         "Prix Clair Avant Travaux": ("Jardin En Pente ? On Aménage", False),
     },
     "Élagage, abattage & haies": {  # même texte de secours que les autres groupes
         "Élagueur {LOCATION(City):Lens}": ("Élagueur {LOCATION(City):Artois}", True),
         "Élagage Arbre {LOCATION(City):Lens}": ("Élagage Arbre {LOCATION(City):Artois}", True),
+        "Artisans Du Pas-De-Calais": ("Élagueur Dans Le 62", False),
     },
     "Clôture & portail": {
         "Contactez-Nous": ("Pose De Clôture Rigide", False),
+        "Grillage Abîmé, Remplacé": ("Remplacement De Grillage", False),
         "Remplissez Le Formulaire": ("Obtenez Un Prix Aujourd'hui", False),
         "Devis Gratuit Sous 24 h": ("On Vous Rappelle Sous 24 h", False),
         "Entreprise Assurée": ("Poseur De Clôture Local", False),
