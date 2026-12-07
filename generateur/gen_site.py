@@ -691,7 +691,7 @@ def accueil():
         ("Mon jardin est difficile d'accès, c'est possible ?",
          "Le plus souvent, oui : passage étroit, jardin à l'arrière, pas d'accès camion… On regarde tout ça lors de la visite et on adapte le matériel."),
         ("Qui réalise les travaux ?",
-         "Des professionnels du métier, du secteur, assurés. La même équipe vous rappelle, passe voir votre jardin, fait le devis et réalise les travaux."),
+         "Des professionnels du métier, installés dans le secteur et assurés. On vous rappelle pour préciser votre projet, puis l'artisan passe voir votre jardin, fait le devis et réalise les travaux."),
     ]
     faq_html = "\n".join(f"<details name=\"faq\"><summary>{q}</summary><p>{r}</p></details>" for q, r in faq)
     prest_footer = liens_detail()

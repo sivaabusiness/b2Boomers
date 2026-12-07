@@ -138,6 +138,11 @@ def etoiles(cls="et"):
     return f'<span class="{cls}" aria-hidden="true">★★★★★</span>'
 
 
+QUI_GEN = "Des professionnels du métier, installés dans le secteur et assurés. On vous rappelle pour préciser votre projet, puis l'artisan passe voir votre jardin, fait le devis et réalise les travaux."
+QUI = ("Reyes élagage, entreprise de Lens depuis 2009, pour l'élagage, l'abattage, les haies et l'entretien. "
+       "On vous rappelle pour préciser votre projet, puis l'artisan passe voir votre jardin, fait le devis et réalise les travaux.")
+
+
 def pastille(lien):
     if not NOTE:
         return ""
@@ -169,7 +174,7 @@ def section(cles, accueil):
       <p class="avis-qui">Les avis Google de <b>{NOM}</b>, à {VILLE} : l'entreprise qui intervient chez vous.</p>
     </div>
     <div class="avis-car" data-carrousel><div class="avis-liste piste">{cartes}</div>{fleches}</div>
-    <p class="avis-mention">Sélection d'avis publiés sur Google par les clients de {NOM}. Ils ne sont ni rédigés ni modifiés par nous ; retrouvez-les tous sur <a href="{FICHE}" target="_blank" rel="noopener">sa fiche Google</a>.</p>
+    <p class="avis-mention">Sélection d'avis publiés sur Google par les clients de {NOM} · <a href="{FICHE}" target="_blank" rel="noopener">voir tous les avis</a></p>
   </div>
 </section>
 """
@@ -293,6 +298,9 @@ def appliquer(nom, h):
     """Ajoute pastille, avis et bloc entreprise à une page déjà générée (si ACTIF)."""
     if not ACTIF:
         return h
+    # FAQ « Qui réalise les travaux ? » : sur l'accueil et les pages des travaux de l'artisan
+    if nom == "index.html" or nom in PAR_PAGE:
+        h = h.replace(QUI_GEN, QUI)
     # pied de page de toutes les pages : qui réalise les travaux
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
                   f"Élagage, abattage et entretien réalisés par {NOM}, à {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
