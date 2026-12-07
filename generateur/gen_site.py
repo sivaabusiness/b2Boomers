@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
 import artisan
 PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
+HERO = artisan.HERO if artisan.ACTIF else "action-amenagement-jardin"  # photo du haut de l'accueil
 CARTE_ZONE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "carte_zone.svg"), encoding="utf-8").read().replace('class="carte-zone"', 'class="carte-zone pc"')
 BASE = "https://allopaysagisteartois.fr"
 
@@ -244,7 +245,7 @@ header.top .wrap .btn+.h-wa{margin-left:-14px}
 .wa-fermer{position:absolute;top:8px;right:12px;border:0;background:none;font-size:28px;line-height:1;color:var(--gris);cursor:pointer}
 header.top .btn{min-height:48px;padding:0 20px;font-size:16px}
 /* HERO */
-.hero{position:relative;background:var(--sauge-f) url("photos/action-amenagement-jardin.webp") center/cover no-repeat;color:#fff}
+.hero{position:relative;background:var(--sauge-f) url("photos/HERO_IMG.webp") HERO_POS/cover no-repeat;color:#fff}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(34,42,36,.92) 0%,rgba(34,42,36,.72) 45%,rgba(34,42,36,.25) 100%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;min-height:640px;padding-top:60px;padding-bottom:60px}
 .hero h1{font-size:clamp(40px,5.6vw,68px)}
@@ -697,7 +698,7 @@ def accueil():
 
     return head("Paysagiste Lens, Béthune, Arras | Allô Paysagiste Artois",
                 "Paysagiste à Lens, Béthune, Arras : aménagement, terrasse, entretien, clôture. On vous rappelle sous 24 h, devis et déplacement gratuits.",
-                "photos/action-amenagement-jardin.webp", css=CSS_ACCUEIL, canon=BASE + "/",
+                f"photos/{HERO}.webp", css=CSS_ACCUEIL.replace("HERO_IMG", HERO).replace("HERO_POS", artisan.HERO_POS if artisan.ACTIF else "center"), canon=BASE + "/",
                 ld={"@context": "https://schema.org", "@graph": [dict(ENTREPRISE_LD, description="Création, aménagement et entretien de jardins, terrasses, allées et clôtures à Lens, Béthune, Arras et alentours. Devis et déplacement gratuits."),
                     {"@type": "WebSite", "name": NOM, "url": BASE + "/"}]}) + f"""<body>
 
@@ -714,7 +715,7 @@ def accueil():
 <section class="hero" data-photo-travaux>
   <div class="wrap">
     <div>
-      <h1><span data-titre-travaux>Paysagiste</span> à {VILLES} et 30 km autour</h1>
+      <h1><span data-titre-travaux>Paysagiste</span> à {VILLES} et 40 km autour</h1>
       <p class="phrase">On vous rappelle : devis et déplacement gratuits sous 24 h.</p>
       <p class="sous pc" id="sous-hero">Pas de formulaire à rallonge ni d'appels à répétition : deux clics pour décrire vos travaux, on vous rappelle pour préciser votre projet, et vous décidez sans pression.</p>
       {tel("btn btn-blanc", TEL_IC + "Appeler le " + TEL_AFF)}
@@ -785,7 +786,7 @@ def accueil():
   <div class="wrap">
     <p class="kicker">Nos prestations</p>
     <h2 class="t">De la création à l'entretien, tout votre extérieur</h2>
-    <p class="intro"><span class="pc">Quatre métiers à Lens, Béthune, Arras et 30 km autour, et un seul contact pour tout votre projet : on vous suit du premier appel à la fin du chantier.</span><span class="mo">Quatre métiers, un seul contact pour tout votre projet.</span></p>
+    <p class="intro"><span class="pc">Quatre métiers à Lens, Béthune, Arras et 40 km autour, et un seul contact pour tout votre projet : on vous suit du premier appel à la fin du chantier.</span><span class="mo">Quatre métiers, un seul contact pour tout votre projet.</span></p>
     <div class="presta">
 {cartes}
     </div>
@@ -911,7 +912,7 @@ def accueil():
     <div class="cols">
       <div>
         <a class="marque" href="index.html">{LOGO}{NOM}</a>
-        <p class="pied-desc">Paysagiste à Lens, Béthune, Arras et 30 km autour : jardins, terrasses, clôtures et entretien. Devis gratuit, rappel sous 24 h.</p>
+        <p class="pied-desc">Paysagiste à Lens, Béthune, Arras et 40 km autour : jardins, terrasses, clôtures et entretien. Devis gratuit, rappel sous 24 h.</p>
         <p class="tel">{tel()}</p>
       </div>
       <div class="pied-presta"><h4>Prestations</h4><ul>{prest_footer}</ul></div>
@@ -1201,7 +1202,7 @@ def pied_site(devis_href):
     <div class="cols">
       <div>
         <a class="marque" href="index.html">{LOGO}{NOM}</a>
-        <p class="pied-desc">Paysagiste à Lens, Béthune, Arras et 30 km autour : jardins, terrasses, clôtures et entretien. Devis gratuit, rappel sous 24 h.</p>
+        <p class="pied-desc">Paysagiste à Lens, Béthune, Arras et 40 km autour : jardins, terrasses, clôtures et entretien. Devis gratuit, rappel sous 24 h.</p>
         <p class="tel">{tel()}</p>
       </div>
       <div class="pied-presta"><h4>Prestations</h4><ul>{liens_detail()}</ul></div>
@@ -1399,7 +1400,7 @@ def _preload(m):
     return (f'<link rel="preload" as="image" href="{mob}" media="(max-width:820px)" fetchpriority="high">\n'
             f'<link rel="preload" as="image" href="photos/{nom}.webp" media="(min-width:821px)" fetchpriority="high">')
 FOND_MOBILE = ("<style>@media(max-width:820px){.bandeau,.sv-hero{background-image:var(--bgm)!important}"
-               ".hero{background-image:url('photos/w/action-amenagement-jardin-600.webp')}"
+               ".hero{background-image:url('photos/w/" + HERO + "-600.webp')}"
                "}</style>")
 TEL_JS = "<script>document.querySelectorAll('input[name=tel]').forEach(function(i){i.addEventListener('input',function(){if(i.selectionStart!==i.value.length)return;var v=i.value,d=v.replace(/\\D/g,''),f;if(/^\\s*\\+/.test(v)){if(d.indexOf('33')!==0)return;var r=d.slice(2).replace(/^0/,'');f='+33'+(r?' '+r.charAt(0):'')+(r.length>1?' '+r.slice(1,9).replace(/(\\d{2})(?=\\d)/g,'$1 '):'');}else if(d.charAt(0)==='0'){f=d.slice(0,10).replace(/(\\d{2})(?=\\d)/g,'$1 ');}else if(d){f=d.charAt(0)+(d.length>1?' '+d.slice(1,9).replace(/(\\d{2})(?=\\d)/g,'$1 '):'');}else return;if(f!==v)i.value=f;});});document.addEventListener('submit',function(e){var i=e.target.querySelector&&e.target.querySelector('input[name=tel]');if(i){var v=i.value,d=v.replace(/\\D/g,''),r=null;if(/^\\s*\\+/.test(v)){if(d.indexOf('33')===0)r=d.slice(2).replace(/^0/,'');}else if(d.length===10&&d.charAt(0)==='0')r=d.slice(1);else if(d.length===9&&d.charAt(0)!=='0')r=d;if(r&&r.length===9)i.value='+33 '+r.charAt(0)+' '+r.slice(1).replace(/(\\d{2})(?=\\d)/g,'$1 ');}},true);</script>"
 # WhatsApp dans l'en-tête (ordinateur), suivi comme un clic sur le numéro (Telegram + /demandes)
@@ -1437,7 +1438,7 @@ WA_MODALE_JS = ("<script>(function(){var m=document.getElementById('wa-modale');
   "if(a&&matchMedia('(hover:hover) and (pointer:fine)').matches){e.preventDefault();m.hidden=false;return;}"
   "if(e.target===m||(e.target.closest&&e.target.closest('.wa-fermer')))fermer();});"
   "document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});})()</script>")
-# Section Zone : carte dessinée (ordinateur) + vérificateur de commune (30 km de Lens, Béthune ou Arras)
+# Section Zone : carte dessinée (ordinateur) + vérificateur de commune (40 km de Lens, Béthune ou Arras)
 VERIF_JS = ("<script>(function(){var f=document.getElementById('verif-form'),o=document.getElementById('verif-res');if(!f)return;"
  "var V=[['Lens',50.4329,2.8317],['Béthune',50.5303,2.6408],['Arras',50.291,2.7775]];"
  "var L={lens:[50.4329,2.8317,'Lens'],bethune:[50.5303,2.6408,'Béthune'],arras:[50.291,2.7775,'Arras'],lievin:[50.42,2.78,'Liévin'],'henin-beaumont':[50.421,2.95,'Hénin-Beaumont'],'bruay-la-buissiere':[50.483,2.55,'Bruay-la-Buissière'],carvin:[50.492,2.958,'Carvin'],avion:[50.41,2.833,'Avion'],'bully-les-mines':[50.443,2.727,'Bully-les-Mines'],harnes:[50.446,2.905,'Harnes'],'noeux-les-mines':[50.48,2.665,'Nœux-les-Mines'],lillers:[50.562,2.482,'Lillers'],beuvry:[50.52,2.68,'Beuvry'],mericourt:[50.402,2.866,'Méricourt'],achicourt:[50.274,2.757,'Achicourt'],beaurains:[50.266,2.793,'Beaurains'],'saint-laurent-blangy':[50.295,2.808,'Saint-Laurent-Blangy'],vimy:[50.372,2.811,'Vimy']};"
@@ -1446,7 +1447,7 @@ VERIF_JS = ("<script>(function(){var f=document.getElementById('verif-form'),o=d
  "var T='" + TEL_LIEN + "',TA='" + TEL_AFF + "';"
  "function aff(cls,html){o.className='verif-res '+cls;o.innerHTML=html;o.hidden=false;}"
  "function res(nom,la,lo){var m=null;V.forEach(function(v){var k=d(la,lo,v[1],v[2]);if(!m||k<m[1])m=[v[0],k];});var km=Math.round(m[1]);"
- "if(m[1]<=30)aff('ok','<b>✓ Oui, on intervient à '+nom+'</b> (environ '+km+' km de '+m[0]+').<a class=\"btn\" href=\"devis.html\">Recevoir mon devis gratuit</a>');"
+ "if(m[1]<=40)aff('ok','<b>✓ Oui, on intervient à '+nom+'</b> (environ '+km+' km de '+m[0]+').<a class=\"btn\" href=\"devis.html\">Recevoir mon devis gratuit</a>');"
  "else aff('loin','<b>'+nom+' est à environ '+km+' km de '+m[0]+'</b> : un peu loin, mais appelez-nous, on regarde ensemble.<a class=\"btn\" href=\"tel:'+T+'\">Appeler le '+TA+'</a>');}"
  "function inconnu(q){aff('loin','<b>On n\\'a pas trouvé « '+q.replace(/[<>&\"]/g,'')+' ».</b> Vérifiez l\\'orthographe, ou appelez-nous : on vous répond tout de suite.<a class=\"btn\" href=\"tel:'+T+'\">Appeler le '+TA+'</a>');}"
  "f.addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('v-commune').value.trim();if(q.length<2)return;"

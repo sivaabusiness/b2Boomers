@@ -6,7 +6,7 @@ PAGES = [
 dict(
   slug="creation-jardin", tunnel="amenagement-jardin", cat="Aménagement",
   nom="Création de jardin", court="Création de jardin",
-  h1="Création et aménagement de jardin à Lens, Béthune, Arras et 30 km autour",
+  h1="Création et aménagement de jardin à Lens, Béthune, Arras et 40 km autour",
   title="Création de jardin à Lens, Béthune, Arras | Devis gratuit",
   desc="Création et aménagement de jardin à Lens, Béthune, Arras : plan, terrassement, plantations, gazon. On vous rappelle sous 24 h, devis gratuit.",
   photo="action-amenagement-jardin",
@@ -38,7 +38,7 @@ dict(
 dict(
   slug="terrasses", tunnel="terrasse-allee", cat="Terrasses et allées",
   nom="Terrasses", court="Terrasse",
-  h1="Pose de terrasse à Lens, Béthune, Arras et 30 km autour",
+  h1="Pose de terrasse à Lens, Béthune, Arras et 40 km autour",
   title="Pose de terrasse à Lens, Béthune, Arras | Devis gratuit",
   desc="Pose de terrasse à Lens, Béthune, Arras : bois, composite, dalles ou pierre, sur une base solide. On vous rappelle sous 24 h, devis gratuit.",
   photo="action-terrasse-allee",
@@ -70,7 +70,7 @@ dict(
 dict(
   slug="elagage-abattage", tunnel="entretien-jardin", cat="Arbres", artisan=True,
   nom="Élagage et abattage", court="Élagage",
-  h1="Élagage et abattage d'arbres à Lens, Béthune, Arras et 30 km autour",
+  h1="Élagage et abattage d'arbres à Lens, Béthune, Arras et 40 km autour",
   title="Élagage et abattage d'arbres à Lens, Béthune, Arras | Devis gratuit",
   desc="Élagage, abattage et démontage d'arbres à Lens, Béthune, Arras : grimpeurs, nacelle, broyage et évacuation. Rappel sous 24 h, devis gratuit.",
   photo="elagage-sapin-nacelle-reyes-elagage", focus="center 35%",
@@ -107,7 +107,7 @@ dict(
 dict(
   slug="entretien-jardin", tunnel="entretien-jardin", cat="Entretien",
   nom="Entretien de jardin", court="Entretien",
-  h1="Entretien de jardin et taille de haies à Lens, Béthune, Arras et 30 km autour",
+  h1="Entretien de jardin et taille de haies à Lens, Béthune, Arras et 40 km autour",
   title="Entretien de jardin à Lens, Béthune, Arras | Devis gratuit",
   desc="Entretien de jardin à Lens, Béthune, Arras : taille de haies, tonte, remise en état, évacuation des déchets verts. Rappel sous 24 h, devis gratuit.",
   photo="action-entretien-jardin", focus="center 8%",
@@ -139,7 +139,7 @@ dict(
 dict(
   slug="allees-cours-pavage", tunnel="terrasse-allee", cat="Terrasses et allées",
   nom="Allées, cours et pavage", court="Allée",
-  h1="Allées, cours et pavage à Lens, Béthune, Arras et 30 km autour",
+  h1="Allées, cours et pavage à Lens, Béthune, Arras et 40 km autour",
   title="Allée et cour pavée à Lens, Béthune, Arras | Devis gratuit",
   desc="Allée, cour, entrée de garage à Lens, Béthune, Arras : pavés, enrobé, gravier stabilisé, bordures. On vous rappelle sous 24 h, devis gratuit.",
   photo="allee-pavee",
@@ -171,7 +171,7 @@ dict(
 dict(
   slug="gazon-engazonnement", tunnel="amenagement-jardin", cat="Aménagement",
   nom="Gazon et engazonnement", court="Gazon",
-  h1="Gazon et engazonnement à Lens, Béthune, Arras et 30 km autour",
+  h1="Gazon et engazonnement à Lens, Béthune, Arras et 40 km autour",
   title="Gazon et pelouse à Lens, Béthune, Arras | Devis gratuit",
   desc="Création ou rénovation de pelouse à Lens, Béthune, Arras : semis ou gazon en rouleau, sol préparé et nivelé. Rappel sous 24 h, devis gratuit.",
   photo="gazon-rouleau",
@@ -203,7 +203,7 @@ dict(
 dict(
   slug="murets-enrochement", tunnel="terrasse-allee", cat="Terrasses et allées",
   nom="Murets, enrochement et talus", court="Muret",
-  h1="Murets, enrochement et talus à Lens, Béthune, Arras et 30 km autour",
+  h1="Murets, enrochement et talus à Lens, Béthune, Arras et 40 km autour",
   title="Murets et enrochement à Lens, Béthune, Arras | Devis gratuit",
   desc="Murets, enrochement, soutènement de talus à Lens, Béthune, Arras : terrain stabilisé et esthétique. On vous rappelle sous 24 h, devis gratuit.",
   photo="muret-soutenement",
@@ -235,7 +235,7 @@ dict(
 dict(
   slug="clotures-portails", tunnel="cloture-portail", cat="Clôtures",
   nom="Clôtures et portails", court="Clôture",
-  h1="Pose de clôtures et portails à Lens, Béthune, Arras et 30 km autour",
+  h1="Pose de clôtures et portails à Lens, Béthune, Arras et 40 km autour",
   title="Clôtures et portails à Lens, Béthune, Arras | Devis gratuit",
   desc="Pose de clôtures et portails à Lens, Béthune, Arras : panneaux rigides, bois, brise-vue, portillon. On vous rappelle sous 24 h, devis gratuit.",
   photo="action-cloture-portail",
@@ -267,7 +267,7 @@ dict(
 dict(
   slug="plantations-massifs-haies", tunnel="amenagement-jardin", cat="Aménagement",
   nom="Plantations, massifs et haies", court="Plantations",
-  h1="Plantations, massifs et haies à Lens, Béthune, Arras et 30 km autour",
+  h1="Plantations, massifs et haies à Lens, Béthune, Arras et 40 km autour",
   title="Plantations et haies à Lens, Béthune, Arras | Devis gratuit",
   desc="Plantation de haies, massifs et arbustes à Lens, Béthune, Arras : végétaux adaptés au Nord, sol préparé, paillage. Rappel sous 24 h, devis gratuit.",
   photo="haie-plantation",
@@ -299,7 +299,7 @@ dict(
 dict(
   slug="arrosage-automatique-bassin", tunnel="amenagement-jardin", cat="Aménagement",
   nom="Arrosage automatique et bassins", court="Arrosage",
-  h1="Arrosage automatique et bassins à Lens, Béthune, Arras et 30 km autour",
+  h1="Arrosage automatique et bassins à Lens, Béthune, Arras et 40 km autour",
   title="Arrosage automatique à Lens, Béthune, Arras | Devis gratuit",
   desc="Arrosage automatique enterré et bassin d'ornement à Lens, Béthune, Arras : installation, programmation, conseils. Rappel sous 24 h, devis gratuit.",
   photo="arrosage-tuyere",

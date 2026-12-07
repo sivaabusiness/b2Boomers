@@ -13,8 +13,9 @@ NOM = "Reyes élagage"
 VILLE = "Lens"
 NOTE, NB, RELEVE = "5,0", "+130",  "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
+HERO, HERO_POS = "hero-taille-haie-reyes-elagage", "38% center"
 POINTS = [
-    ("Depuis 2009", "Entreprise de Lens, créée en 2009 : élagage, abattage et entretien."),
+    ("Depuis 2009", "Plus de 17 ans d'expérience à Lens : élagage, abattage et entretien."),
     ("Élagage à la nacelle", "Le bon outil pour les arbres hauts, sans abîmer le jardin."),
     ("Abattage en démontage", "Arbre découpé par morceaux, même tout près d'une maison."),
 ]
@@ -282,7 +283,14 @@ def appliquer(nom, h):
     """Ajoute pastille, avis et bloc entreprise à une page déjà générée (si ACTIF)."""
     if not ACTIF:
         return h
+    # pied de page de toutes les pages : qui réalise les travaux
+    h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
+                  f"Élagage, abattage et entretien réalisés par {NOM}, à {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
     if nom == "index.html":
+        h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="" width="46" height="46"[^>]*>',
+                   '<img src="photos/tuile-taille-haie-reyes-elagage.webp" alt="" width="46" height="46">', h, count=1)
+        h = h.replace("Mini-pelle, plaque vibrante, taille-haie, broyeur : le bon outil pour chaque chantier.",
+                      "Nacelle, broyeur, rogneuse de souche, taille-haie : le bon outil pour chaque chantier.", 1)
         h = h.replace('<h1><span data-titre-travaux>', pastille(True) + '\n      <h1><span data-titre-travaux>', 1)
         # le bloc « équipe » (présentation) est remplacé par le bloc entreprise
         h = re.sub(r'<section class="s">\s*<div class="wrap pres">.*?</section>\n', lambda m: bloc_entreprise(), h, count=1, flags=re.S)
@@ -316,7 +324,7 @@ def appliquer(nom, h):
     elif nom in TUNNELS:
         h = re.sub(r'(<div class="bandeau"[^>]*>\s*<div class="wrap">)', lambda m: m.group(1) + "\n    " + pastille(False), h, count=1)
     else:
-        return h
+        return h.replace("</style>", CSS + "</style>", 1) if "Certaines photos sont des illustrations" in h and 'class="avis' in h else h
     if 'data-carrousel' in h:
         h = h.replace("</body>", CARROUSEL_JS + "\n</body>", 1)
     return h.replace("</style>", CSS + "</style>", 1)
