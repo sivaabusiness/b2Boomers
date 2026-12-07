@@ -39,6 +39,8 @@ PH = {
     "elagueur-grimpeur-saule-maison-reyes-elagage": "Élagueur grimpeur dans un saule à côté d'une maison",
     "elagueur-grimpeur-cime-epicea-reyes-elagage": "Élagueur grimpeur à la cime d'un grand épicéa",
     "equipe-reyes-elagage": "L'équipe de Reyes élagage, tronçonneuse et casques",
+    "taille-haie-thuyas-rue-avant-apres-reyes-elagage": "Haie de thuyas débordant sur la rue, taillée au-dessus du muret : avant et après",
+    "abattage-pin-jardin-avant-apres-reyes-elagage": "Abattage d'un pin le long d'un mur de clôture : avant et après",
     "equipe-reyes-elagage-chantier-abattage": "L'équipe de Reyes élagage sur un chantier d'abattage",
     "taille-haie-thuyas-jardin-avant-apres-reyes-elagage": "Taille d'une haie de thuyas le long d'un jardin, déchets sur bâche : avant et après",
 }
@@ -49,15 +51,16 @@ PHOTOS = ["equipe-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage", "elague
 PHOTOS_PAGE = {
     "elagage-abattage.html": ["elagueur-grimpeur-pin-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage",
                               "elagage-chene-carvin-avant-apres-reyes-elagage", "elagueur-grimpeur-saule-maison-reyes-elagage",
-                              "abattage-sapin-jardin-avant-apres-reyes-elagage", "equipe-reyes-elagage-chantier-abattage",
+                              "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-pin-jardin-avant-apres-reyes-elagage",
+                              "equipe-reyes-elagage-chantier-abattage",
                               "elagueur-grimpeur-cime-epicea-reyes-elagage",
                               "abattage-saule-pleureur-avant-apres-reyes-elagage", "abattage-sapin-bleu-avant-apres-reyes-elagage",
                               "elagage-alignement-peupliers-avant-apres-reyes-elagage", "taille-arbres-tetard-avant-apres-reyes-elagage",
                               "dessouchage-rogneuse-souche-reyes-elagage", "dessouchage-rogneuse-souche-jardin-reyes-elagage",
                               "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
-    "entretien-jardin.html": ["taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+    "entretien-jardin.html": ["taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
                               "elagage-sapin-nacelle-reyes-elagage"],
-    "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+    "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
                                        "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
     "gazon-engazonnement.html": [],
 }
