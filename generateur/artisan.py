@@ -51,13 +51,20 @@ PHOTOS_PAGE = {
                               "elagage-alignement-peupliers-avant-apres-reyes-elagage", "taille-arbres-tetard-avant-apres-reyes-elagage",
                               "dessouchage-rogneuse-souche-reyes-elagage", "dessouchage-rogneuse-souche-jardin-reyes-elagage",
                               "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
-    "entretien-jardin.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
-                              "remise-en-etat-cour-avant-apres-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage"],
+    "entretien-jardin.html": ["taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+                              "elagage-sapin-nacelle-reyes-elagage"],
     "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
                                        "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
-    "gazon-engazonnement.html": ["pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"],
+    "gazon-engazonnement.html": [],
 }
 LOGO = "logo-reyes-elagage"
+
+# « Nos réalisations types » : photo d'illustration remplacée par un vrai chantier, seulement quand il montre la même chose
+REMPLACE = {
+    "entretien-jardin.html": {"action-entretien-jardin": "taille-haie-cypres-echelle-reyes-elagage",
+                              "avant-entretien-jardin": "remise-en-etat-cour-avant-apres-reyes-elagage"},
+    "gazon-engazonnement.html": {"gazon-rouleau": "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"},
+}
 
 AVIS = {  # avis Google de Reyes élagage, mot pour mot ; nom affiché = prénom + initiale du nom
     "audrey": ("Audrey S.", "Un travail sérieux et soigné. Les arbres et la végétation n'avaient visiblement pas été entretenus depuis longtemps. Le travail a été difficile pour tout élaguer et arracher le lierre, mais le résultat est très satisfaisant ! Je recommande vivement, M. Reyes est disponible, de bon conseil et efficace ! En témoignent les photos avant/après 👍"),
@@ -244,6 +251,8 @@ a.pastille:hover{background:#fff}
 .gal-piste figcaption{font-size:13.5px;color:var(--gris);margin-top:6px}
 .chantiers .gal{margin-top:10px}
 .gal-piste img.entier{object-fit:contain;background:#fff}
+.sv-var .ph{position:relative}.sv-var .ph img.entier{object-fit:contain;background:#fff}
+.sv-var .vrai{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:600;color:var(--sauge-n)}
 @media(max-width:820px){.avis-fl.peu{display:flex}.avis-g{grid-template-columns:1fr}.avis-liste>.avis-c,.avis-liste.deux>.avis-c{flex-basis:86%}.avis-liste.un>.avis-c{flex-basis:100%}
 .ent-points{grid-template-columns:1fr}.gal-piste figure{flex-basis:72%}.entreprise .ent-tete{flex-direction:column;align-items:flex-start}
 .ent-points li{padding:14px 16px}.entreprise .ent-tete{gap:14px}.ent-mono,.ent-logo{width:72px;height:72px;font-size:26px}
@@ -270,7 +279,14 @@ def appliquer(nom, h):
         h = re.sub(r'(<section class="sv-hero"[^>]*>\s*<div class="wrap sv-hero-g">\s*<div>\s*<p class="kicker">[^<]*</p>)',
                    lambda m: m.group(1) + "\n    " + pastille(True), h, count=1)
         sec = "" if not cles else section(cles, False).replace('class="avis-liste piste"', 'class="avis-liste piste' + {1: ' un', 2: ' deux'}.get(len(cles), '') + '"')
-        sec = section_photos(PHOTOS_PAGE.get(nom, [])) + sec if PHOTOS_PAGE.get(nom) else sec
+        if len(PHOTOS_PAGE.get(nom, [])) >= 2:
+            sec = section_photos(PHOTOS_PAGE[nom]) + sec
+        for ancien, nouveau in REMPLACE.get(nom, {}).items():
+            classe = ' class="entier"' if "avant-apres" in nouveau else ""
+            h = re.sub(r'<img src="photos/' + ancien + r'\.webp" alt="[^"]*"',
+                       lambda m: f'<img{classe} src="photos/{nouveau}.webp" alt="{E(PH[nouveau] + " – " + NOM + ", " + VILLE)}"', h, count=1)
+            h = re.sub(r'(<div class="ph"><img[^>]*photos/' + nouveau + r'\.webp[^>]*>)',
+                       lambda m: m.group(1) + f'<span class="vrai">Chantier {E(NOM)}</span>', h, count=1)
         h = h.replace('<section class="s sable" id="faq">', sec + '<section class="s sable" id="faq">', 1)
     elif nom == "mentions-legales.html":
         return h.replace("<h2>Hébergement</h2>", f"<p>Les travaux d'élagage, d'abattage, de dessouchage, de taille de haies, de débroussaillage et de pose de gazon sont réalisés par <b>{NOM}</b> (Manolo Reyes, entrepreneur individuel, SIRET 511 517 419 00012, 17 bis place Jean Jaurès, 62300 Lens).</p>\n\n<h2>Hébergement</h2>", 1)
