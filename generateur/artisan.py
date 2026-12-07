@@ -37,6 +37,7 @@ PH = {
     "taille-haie-cypres-echelle-reyes-elagage": "Taille d'une haie de cyprès en bord de rue, déchets sur bâche",
     "elagueur-grimpeur-saule-maison-reyes-elagage": "Élagueur grimpeur dans un saule à côté d'une maison",
     "elagueur-grimpeur-cime-epicea-reyes-elagage": "Élagueur grimpeur à la cime d'un grand épicéa",
+    "taille-haie-thuyas-jardin-avant-apres-reyes-elagage": "Taille d'une haie de thuyas le long d'un jardin, déchets sur bâche : avant et après",
 }
 PHOTOS = ["elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
           "abattage-sapin-jardin-avant-apres-reyes-elagage", "taille-haie-cypres-echelle-reyes-elagage",
@@ -50,9 +51,9 @@ PHOTOS_PAGE = {
                               "elagage-alignement-peupliers-avant-apres-reyes-elagage", "taille-arbres-tetard-avant-apres-reyes-elagage",
                               "dessouchage-rogneuse-souche-reyes-elagage", "dessouchage-rogneuse-souche-jardin-reyes-elagage",
                               "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
-    "entretien-jardin.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+    "entretien-jardin.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
                               "remise-en-etat-cour-avant-apres-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage"],
-    "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+    "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
                                        "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
     "gazon-engazonnement.html": ["pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"],
 }
