@@ -79,13 +79,17 @@ PAIRES = [
 ]
 
 
-def paires_vraies():
+# Formulaires de devis : leur avant/après généré remplacé par un vrai chantier qui montre la même chose
+PAIRE_TUNNEL = {"devis-entretien-jardin.html": "taille-haie-thuyas", "devis-amenagement-jardin.html": "gazon-sallaumines"}
+
+
+def paires_vraies(seules=None):
     def ph(p, cote, alt, lab):
         return (f'<div class="ph"><img src="photos/{cote}-{p}-reyes-elagage.webp" alt="{E(("Avant : " if cote == "avant" else "Après : ") + alt)} – {E(NOM)}" '
                 f'width="600" height="600" loading="lazy"><span class="badge {"av" if cote == "avant" else "ap"}">{lab}</span></div>')
     return "\n".join(f'<figure class="paire">\n  <div class="photos">\n    {ph(p, "avant", av, "AVANT")}\n    {ph(p, "apres", ap, "APRÈS")}\n  </div>\n'
                      f'  <figcaption><b>{E(leg)}</b><span class="pc"> : chantier réalisé par {E(NOM)}.</span></figcaption>\n</figure>'
-                     for p, av, ap, leg in PAIRES)
+                     for p, av, ap, leg in PAIRES if seules is None or p in seules)
 
 
 AVIS = {  # avis Google de Reyes élagage, mot pour mot ; nom affiché = prénom + initiale du nom
@@ -324,8 +328,12 @@ def appliquer(nom, h):
         h = h.replace('<section class="s sable" id="faq">', sec + '<section class="s sable" id="faq">', 1)
     elif nom == "mentions-legales.html":
         return h.replace("<h2>Hébergement</h2>", f"<p>Les travaux d'élagage, d'abattage, de dessouchage, de taille de haies, de débroussaillage et de pose de gazon sont réalisés par <b>{NOM}</b> (Manolo Reyes, entrepreneur individuel, SIRET 511 517 419 00012, 17 bis place Jean Jaurès, 62300 Lens).</p>\n\n<h2>Hébergement</h2>", 1)
-    elif nom in TUNNELS:
-        h = re.sub(r'(<div class="bandeau"[^>]*>\s*<div class="wrap">)', lambda m: m.group(1) + "\n    " + pastille(False), h, count=1)
+    elif nom in TUNNELS or nom in PAIRE_TUNNEL:
+        if nom in TUNNELS:
+            h = re.sub(r'(<div class="bandeau"[^>]*>\s*<div class="wrap">)', lambda m: m.group(1) + "\n    " + pastille(False), h, count=1)
+        if nom in PAIRE_TUNNEL:
+            h = re.sub(r'<figure class="paire">.*?</figure>', lambda m: paires_vraies([PAIRE_TUNNEL[nom]]), h, count=1, flags=re.S)
+        return h
     else:
         return h.replace("</style>", CSS + "</style>", 1) if "Certaines photos sont des illustrations" in h and 'class="avis' in h else h
     if 'data-carrousel' in h:
