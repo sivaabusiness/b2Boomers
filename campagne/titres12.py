@@ -14,6 +14,8 @@ CHANGEMENTS = {  # groupe -> {ancien titre: (nouveau titre, épinglé en positio
         "Élagueur {LOCATION(City):Lens}": ("Élagueur {LOCATION(City):Artois}", True),
         "Élagage Arbre {LOCATION(City):Lens}": ("Élagage Arbre {LOCATION(City):Artois}", True),
         "Artisans Du Pas-De-Calais": ("Élagueur Dans Le 62", False),
+        "Arbre Dangereux ? Urgent": ("Arbre Dangereux ? On Sécurise", False),
+        "Appelez-Nous Maintenant": ("Élagueur Disponible", False),
     },
     "Clôture & portail": {
         "Contactez-Nous": ("Pose De Clôture Rigide", False),
