@@ -11,7 +11,7 @@ ACTIF = os.environ.get("ARTISAN") == "1"
 
 NOM = "Reyes élagage"
 VILLE = "Lens"
-NOTE, NB, RELEVE = None, 135, "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
+NOTE, NB, RELEVE = "5,0", 135, "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
 POINTS = [
     ("Depuis 2009", "Entreprise de Lens, créée en 2009 : élagage, abattage et entretien."),
@@ -67,12 +67,18 @@ AVIS = {  # avis Google de Reyes élagage, mot pour mot ; nom affiché = prénom
     "jeanjacques": ("Jean-Jacques U.", "Un sapin de 20 mètres de haut en limite de propriété à couper, l’entreprise a fait un super travail, aucun déchets chez le voisin. Merci pour votre professionnalisme."),
     "pamela": ("Pamela M.", "Intervention en urgence sur un arbre menaçant de tomber, et je ne peux que recommander cette entreprise les yeux fermés Une équipe au top: sérieuse, professionnelle, réactive et respectueuse. Le travail a été réalisé rapidement et en toute sécurité Un grand merci Manolo, David, et Nolan pour votre efficacité et votre professionnalisme !"),
     "faustine": ("Faustine P.", "Je ne l'ai pas engagé moi-même, je suis juste une voisine chez qui il avait besoin de venir pour l'élagage d'un arbre. Et cependant, il a été très à l'écoute, a respecté mes exigences (je suis assistante maternelle), aussi bien sur les horaires que sur les passages dans le garage. Au top du top 👍🙏"),
+    "romain": ("Romain L.", "Personne sérieuse et travail de qualité , sur son travail , sur la propreté chantier et ses conseils 👍 vous pouvez y aller les yeux fermés . Merci Reyes Élagage 👍"),
+    "etienne": ("Etienne D.", "Équipe sympathique, efficace. Des professionnels sérieux que je vous conseil si vous avez besoin d'une prestation entrant dans leurs capacités. Le travail est rapide soigné et sans dégâts."),
+    "korian": ("Korian B.", "Disponible , dynamique et très sympathique il a su revenir pour nous aider suite a un mauvais choix de notre part . Je recommande fortement Le travail et de qualité et le chantier bien nettoyé"),
+    "martine": ("Martine V.", "Travaux d'abattage de bouleaux de très grande taille ( plus de 10 mètres voire 15 mètres) Excellente maîtrise de la technique d'abattage et une précision incroyable pour diriger la chute des troncs à l'endroit déterminé. Monsieur REYES est un professionnel affable, qui travaille en sécurité et qui communique très bien avec le client sur le déroulement des travaux. Tout simplement REMARQUABLE !"),
+    "aurore": ("Aurore N.", "Excellente réactivité. Mr Reyes propose un travail de qualité. Il a dû passer les branches par notre maison, il a fait attention à ne rien abîmer et à tout nettoyé ensuite. Très bon contact, partage son expérience pour nous conseiller. Excellent rapport qualité-prix."),
+    "mickael": ("Mickael V.", "M. Reyes est intervenu chez moi pour abattre 5 grands cèdres bleus à proximité immédiate de mon habitation ainsi que pour le rognage des souches. Travail rapide et soigné à un tarif très raisonnable. Chantier nettoyé avant son départ. M Reyes est à l'écoute du client et de bon conseil. N'hésitez pas à lui confier vos travaux !"),
 }
-ACCUEIL = ["audrey", "sac2noeud", "jeanjacques", "pamela", "daniel", "didier"]
+ACCUEIL = ["martine", "audrey", "mickael", "jeanjacques", "pamela", "sac2noeud", "aurore", "didier"]
 PAR_PAGE = {
-    "elagage-abattage.html": ["sac2noeud", "jeanjacques", "pamela", "audrey", "daniel", "faustine"],
-    "entretien-jardin.html": ["nono", "audrey", "daniel"],
-    "plantations-massifs-haies.html": ["didier", "daniel"],
+    "elagage-abattage.html": ["martine", "mickael", "sac2noeud", "jeanjacques", "pamela", "aurore", "romain", "audrey", "daniel", "faustine"],
+    "entretien-jardin.html": ["korian", "nono", "audrey", "etienne"],
+    "plantations-massifs-haies.html": ["korian", "didier", "daniel"],
     "gazon-engazonnement.html": [],
 }
 TUNNELS = {"devis-cloture-portail.html", "devis-entretien-jardin.html"}
