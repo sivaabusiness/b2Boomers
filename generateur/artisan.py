@@ -66,6 +66,24 @@ REMPLACE = {
     "gazon-engazonnement.html": {"gazon-rouleau": "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"},
 }
 
+# « La preuve en images » de l'accueil : vrais avant/après (nom, avant, après, légende)
+PAIRES = [
+    ("abattage-saule", "saule pleureur au milieu de la pelouse", "arbre abattu, pelouse dégagée", "Abattage d'un saule pleureur"),
+    ("elagage-peupliers", "alignement de grands peupliers", "peupliers élagués, allée dégagée", "Élagage d'un alignement de peupliers"),
+    ("taille-haie-thuyas", "haie de thuyas débordante", "haie taillée, pelouse propre", "Taille d'une haie de thuyas"),
+    ("gazon-sallaumines", "terrain nu après débroussaillage", "100 m² de gazon en rouleau posé", "Pose de gazon à Sallaumines"),
+]
+
+
+def paires_vraies():
+    def ph(p, cote, alt, lab):
+        return (f'<div class="ph"><img src="photos/{cote}-{p}-reyes-elagage.webp" alt="{E(("Avant : " if cote == "avant" else "Après : ") + alt)} – {E(NOM)}" '
+                f'width="600" height="600" loading="lazy"><span class="badge {"av" if cote == "avant" else "ap"}">{lab}</span></div>')
+    return "\n".join(f'<figure class="paire">\n  <div class="photos">\n    {ph(p, "avant", av, "AVANT")}\n    {ph(p, "apres", ap, "APRÈS")}\n  </div>\n'
+                     f'  <figcaption><b>{E(leg)}</b><span class="pc"> : chantier réalisé par {E(NOM)}.</span></figcaption>\n</figure>'
+                     for p, av, ap, leg in PAIRES)
+
+
 AVIS = {  # avis Google de Reyes élagage, mot pour mot ; nom affiché = prénom + initiale du nom
     "audrey": ("Audrey S.", "Un travail sérieux et soigné. Les arbres et la végétation n'avaient visiblement pas été entretenus depuis longtemps. Le travail a été difficile pour tout élaguer et arracher le lierre, mais le résultat est très satisfaisant ! Je recommande vivement, M. Reyes est disponible, de bon conseil et efficace ! En témoignent les photos avant/après 👍"),
     "sac2noeud": ("Sac2noeud L.", "Abattage d un arbre sur la commune de Montigny en gohelle\nFait avec une nacelle et avec le sourire\nTravail propre, coup de souffleur avant de repartir\nPersonne pro et sympa\nMerci"),
@@ -268,6 +286,11 @@ def appliquer(nom, h):
         h = h.replace('<h1><span data-titre-travaux>', pastille(True) + '\n      <h1><span data-titre-travaux>', 1)
         # le bloc « équipe » (présentation) est remplacé par le bloc entreprise
         h = re.sub(r'<section class="s">\s*<div class="wrap pres">.*?</section>\n', lambda m: bloc_entreprise(), h, count=1, flags=re.S)
+        if PAIRES:
+            h = re.sub(r'(<div class="aa">).*?(\n    </div>\n    <div class="remonte">)', lambda m: m.group(1) + "\n" + paires_vraies() + m.group(2), h, count=1, flags=re.S)
+            h = h.replace("Un aperçu de ce qu'on fait dans les jardins du secteur : création, terrasse, entretien, clôture.",
+                          f"De vrais chantiers de {E(NOM)}, l'entreprise qui intervient chez vous : élagage, abattage, haies, gazon.", 1)
+            h = h.replace("Création, terrasse, entretien, clôture : le résultat en images.", f"De vrais chantiers de {E(NOM)}, en images.", 1)
         if ACCUEIL:
             h = re.sub(r'(<section class="s sable" id="prestations">.*?</section>\n)', lambda m: m.group(1) + section(ACCUEIL, True), h, count=1, flags=re.S)
     elif nom in PAR_PAGE:
