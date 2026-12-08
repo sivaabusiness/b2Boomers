@@ -128,7 +128,10 @@ G = ('<svg class="g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="tru
      '<path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>')
 CARROUSEL_JS = ("<script>document.querySelectorAll('[data-carrousel]').forEach(function(c){var l=c.querySelector('.piste');"
                 "c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){"
-                "var w=l.firstElementChild.offsetWidth+16;l.scrollBy({left:+b.dataset.dir*w,behavior:'smooth'});});});});"
+                "var w=l.firstElementChild.offsetWidth+16,d=+b.dataset.dir,max=l.scrollWidth-l.clientWidth;"
+                "if(d>0&&l.scrollLeft>=max-w/2)l.scrollTo({left:0,behavior:'smooth'});"
+                "else if(d<0&&l.scrollLeft<=w/2)l.scrollTo({left:max,behavior:'smooth'});"
+                "else l.scrollBy({left:d*w,behavior:'smooth'});});});});"
                 "document.querySelectorAll('.avis-c').forEach(function(c){var q=c.querySelector('blockquote'),b=c.querySelector('.avis-plus');"
                 "if(q.scrollHeight>q.clientHeight+4){b.hidden=false;b.addEventListener('click',function(){var o=c.classList.toggle('ouvert');"
                 "b.textContent=o?'Réduire':'Lire la suite';});}});</script>")
