@@ -134,7 +134,7 @@ dict(
     ("Ma haie déborde chez le voisin, que dois-je faire ?", "Chacun doit tailler les branches qui dépassent sur la propriété voisine. On peut s'en charger, des deux côtés si l'accès est possible."),
     ("Qui réalise les travaux ?", "Des professionnels du métier, installés dans le secteur et assurés. On vous rappelle pour préciser votre projet, puis l'artisan passe voir votre jardin, fait le devis et réalise les travaux."),
   ],
-  liens=["plantations-massifs-haies", "gazon-engazonnement", "creation-jardin", "clotures-portails"],
+  liens=["elagage-abattage", "plantations-massifs-haies", "gazon-engazonnement", "creation-jardin", "clotures-portails"],
 ),
 dict(
   slug="allees-cours-pavage", tunnel="terrasse-allee", cat="Terrasses et allées",
@@ -294,7 +294,7 @@ dict(
     ("Pouvez-vous remplacer une vieille haie de thuyas ?", "Oui : on arrache l'ancienne haie, on évacue les souches et on replante une haie plus variée."),
     ("Qui réalise les travaux ?", "Des professionnels du métier, installés dans le secteur et assurés. On vous rappelle pour préciser votre projet, puis l'artisan passe voir votre jardin, fait le devis et réalise les travaux."),
   ],
-  liens=["creation-jardin", "entretien-jardin", "clotures-portails", "gazon-engazonnement"],
+  liens=["elagage-abattage", "creation-jardin", "entretien-jardin", "clotures-portails", "gazon-engazonnement"],
 ),
 dict(
   slug="arrosage-automatique-bassin", tunnel="amenagement-jardin", cat="Aménagement",

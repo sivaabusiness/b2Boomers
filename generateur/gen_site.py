@@ -1230,7 +1230,7 @@ def page_service(q):
     conseils = "".join(f'<div class="regle"><h3>{t}</h3><p>{d}</p></div>' for t, d in q["conseils"])
     faq = "\n".join(f"<details name=\"faq\"><summary>{a}</summary><p>{b}</p></details>" for a, b in q["faq"])
     par_slug = {x["slug"]: x for x in PAGES}
-    autres = "".join(f'<li><a href="{l}.html">{par_slug[l]["nom"]}</a></li>' for l in q["liens"])
+    autres = "".join(f'<li><a href="{l}.html">{par_slug[l]["nom"]}</a></li>' for l in q["liens"] if l in par_slug)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": q["nom"], "serviceType": q["nom"], "description": q["desc"], "url": url,
          "provider": ENTREPRISE_LD, "areaServed": [{"@type": "City", "name": v} for v in VILLES_LD]},
