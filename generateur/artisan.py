@@ -126,15 +126,7 @@ G = ('<svg class="g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="tru
      '<path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>'
      '<path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>'
      '<path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>')
-CARROUSEL_JS = ("<script>document.querySelectorAll('[data-carrousel]').forEach(function(c){var l=c.querySelector('.piste');"
-                "c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){"
-                "var w=l.firstElementChild.offsetWidth+16,d=+b.dataset.dir,max=l.scrollWidth-l.clientWidth;"
-                "if(d>0&&l.scrollLeft>=max-w/2)l.scrollTo({left:0,behavior:'smooth'});"
-                "else if(d<0&&l.scrollLeft<=w/2)l.scrollTo({left:max,behavior:'smooth'});"
-                "else l.scrollBy({left:d*w,behavior:'smooth'});});});});"
-                "document.querySelectorAll('.avis-c').forEach(function(c){var q=c.querySelector('blockquote'),b=c.querySelector('.avis-plus');"
-                "if(q.scrollHeight>q.clientHeight+4){b.hidden=false;b.addEventListener('click',function(){var o=c.classList.toggle('ouvert');"
-                "b.textContent=o?'Réduire':'Lire la suite';});}});</script>")
+CARROUSEL_JS = "<script>(function(){document.querySelectorAll('[data-carrousel]').forEach(function(c){ var l=c.querySelector('.piste'),items=[].slice.call(l.children);if(items.length<2)return; function clone(el){var k=el.cloneNode(true);k.setAttribute('aria-hidden','true');k.setAttribute('inert','');k.classList.add('copie');return k;} items.forEach(function(el){l.appendChild(clone(el));}); items.slice().reverse().forEach(function(el){l.insertBefore(clone(el),l.firstChild);}); function pas(){return l.children[1].offsetLeft-l.children[0].offsetLeft;} function tour(){return pas()*items.length;} function saute(x){l.style.scrollSnapType='none';l.style.scrollBehavior='auto';l.scrollLeft=x;l.offsetHeight;l.style.scrollSnapType='';l.style.scrollBehavior='';} saute(tour()); var t;function recale(){var T=tour();if(l.scrollLeft<T*0.5)saute(l.scrollLeft+T);else if(l.scrollLeft>T*1.5)saute(l.scrollLeft-T);} l.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(recale,140);},{passive:true}); window.addEventListener('resize',function(){saute(tour()+((l.scrollLeft%tour())||0));}); c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){recale();l.scrollBy({left:+b.dataset.dir*pas(),behavior:'smooth'});});});});document.querySelectorAll('.avis-c').forEach(function(c){var q=c.querySelector('blockquote'),b=c.querySelector('.avis-plus'); if(q&&b&&q.scrollHeight>q.clientHeight+4){b.hidden=false;b.addEventListener('click',function(){var o=c.classList.toggle('ouvert');b.textContent=o?'Réduire':'Lire la suite';});}});})();</script>"
 
 
 def etoiles(cls="et"):
@@ -250,15 +242,17 @@ a.pastille:hover{background:#fff}
 .avis-nb{margin:6px 0 12px;color:var(--gris);font-size:15px}
 .avis-qui{margin:0 0 14px}
 .avis-lien{font-weight:600;color:var(--brique)}
-.avis-car{min-width:0}
+.avis-car{min-width:0;position:relative}
 .avis-liste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .avis-liste::-webkit-scrollbar{display:none}
 .avis-liste>.avis-c{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
 .avis-liste{align-items:stretch}
-.avis-fl{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
-.avis-fl button{width:44px;height:44px;border-radius:50%;border:1.5px solid #D9D3C4;background:#fff;color:var(--sauge-n);font-size:18px;cursor:pointer;transition:background .3s ease}
+.avis-fl{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:center;margin:0}
+[data-carrousel]{touch-action:pan-x pan-y}
+.avis-fl button{pointer-events:auto;touch-action:manipulation;width:52px;height:52px;margin:0 -10px;border-radius:50%;border:1.5px solid #D9D3C4;background:rgba(255,255,255,.96);box-shadow:0 8px 22px -10px rgba(0,0,0,.45);color:var(--sauge-n);font-size:22px;font-weight:700;cursor:pointer;transition:background .3s ease;-webkit-tap-highlight-color:transparent;user-select:none}
 .avis-fl button:hover{background:#F2F6F1}
 .avis-fl.peu{display:none}
+.gal .avis-fl{bottom:28px}
 .g{flex:none;vertical-align:-3px}
 .kicker .g{width:16px;height:16px;margin-right:4px}
 .avis-c figcaption .g{grid-column:3;grid-row:1/3;align-self:center}
@@ -280,7 +274,7 @@ a.pastille:hover{background:#fff}
 .ent-points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ent-points li{padding:18px 20px;border-radius:14px;background:#fff;border:1px solid #E7E2D6;display:flex;flex-direction:column;gap:6px}
 .ent-points b{font-size:18px;color:var(--sauge-n)}
-.gal{margin-top:22px;min-width:0}
+.gal{margin-top:22px;min-width:0;position:relative}
 .gal-piste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .gal-piste::-webkit-scrollbar{display:none}
 .gal-piste figure{margin:0;flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}
@@ -290,7 +284,7 @@ a.pastille:hover{background:#fff}
 .gal-piste img.entier{object-fit:contain;background:#fff}
 .sv-var .ph{position:relative}.sv-var .ph img.entier{object-fit:contain;background:#fff}
 .sv-var .vrai{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:600;color:var(--sauge-n)}
-@media(max-width:820px){.avis-fl.peu{display:flex}.avis-g{grid-template-columns:1fr}.avis-liste>.avis-c,.avis-liste.deux>.avis-c{flex-basis:86%}.avis-liste.un>.avis-c{flex-basis:100%}
+@media(max-width:820px){.avis-fl.peu{display:flex}.avis-car .piste{padding-left:30px;scroll-padding-left:30px}.avis-car .avis-fl button{margin:0 -14px}.avis-g{grid-template-columns:1fr}.avis-liste>.avis-c,.avis-liste.deux>.avis-c{flex-basis:86%}.avis-liste.un>.avis-c{flex-basis:100%}
 .ent-points{grid-template-columns:1fr}.gal-piste figure{flex-basis:72%}.entreprise .ent-tete{flex-direction:column;align-items:flex-start}
 .ent-points li{padding:14px 16px}.entreprise .ent-tete{gap:14px}.ent-mono,.ent-logo{width:72px;height:72px;font-size:26px}
 .avis-note{font-size:52px}.pastille{font-size:14px}}
