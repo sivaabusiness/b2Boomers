@@ -64,7 +64,7 @@ PHOTOS_PAGE = {
                                        "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
     "gazon-engazonnement.html": [],
 }
-LOGO = "logo-reyes-elagage"
+LOGO = None  # logo retiré du site (fichier photos/logo-reyes-elagage.webp gardé)
 
 # « Nos réalisations types » : photo d'illustration remplacée par un vrai chantier, seulement quand il montre la même chose
 REMPLACE = {
@@ -91,7 +91,7 @@ def paires_vraies(seules=None):
         return (f'<div class="ph"><img src="photos/{cote}-{p}-reyes-elagage.webp" alt="{E(("Avant : " if cote == "avant" else "Après : ") + alt)} – {E(NOM)}" '
                 f'width="600" height="600" loading="lazy"><span class="badge {"av" if cote == "avant" else "ap"}">{lab}</span></div>')
     return "\n".join(f'<figure class="paire">\n  <div class="photos">\n    {ph(p, "avant", av, "AVANT")}\n    {ph(p, "apres", ap, "APRÈS")}\n  </div>\n'
-                     f'  <figcaption><b>{E(leg)}</b><span class="pc"> : chantier réalisé par {E(NOM)}.</span></figcaption>\n</figure>'
+                     f'  <figcaption><b>{E(leg)}</b></figcaption>\n</figure>'
                      for p, av, ap, leg in PAIRES if seules is None or p in seules)
 
 
@@ -189,7 +189,7 @@ def galerie(photos):
     if not photos:
         return ""
     figs = "".join(f'<figure><img{ENTIER if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p] + ' – ' + NOM + ', ' + VILLE + ' (Pas-de-Calais)')}" width="800" height="1000" loading="lazy">'
-                   f'<figcaption>Chantier réalisé par {NOM}</figcaption></figure>' for p in photos)
+                   f'</figure>' for p in photos)
     return f'<div class="gal" data-carrousel><div class="gal-piste piste">{figs}</div>{fleches(len(photos), 4)}</div>'
 
 
@@ -214,7 +214,7 @@ def pastille_bloc():
 def bloc_entreprise():
     pts = "".join(f"<li><b>{E(t)}</b><span>{E(d)}</span></li>" for t, d in POINTS)
     marque = (f'<img class="ent-logo" src="photos/{LOGO}.webp" alt="Logo {NOM}" width="120" height="120">' if LOGO
-              else f'<span class="ent-mono" aria-hidden="true">AG</span>')
+              else "")
     visu = galerie(PHOTOS)
     return f"""<section class="s entreprise">
   <div class="wrap">
