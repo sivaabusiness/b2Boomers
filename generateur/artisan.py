@@ -38,10 +38,10 @@ PH = {
     "taille-haie-cypres-echelle-reyes-elagage": "Taille d'une haie de cyprès en bord de rue, déchets sur bâche",
     "elagueur-grimpeur-saule-maison-reyes-elagage": "Élagueur grimpeur dans un saule à côté d'une maison",
     "elagueur-grimpeur-cime-epicea-reyes-elagage": "Élagueur grimpeur à la cime d'un grand épicéa",
-    "equipe-reyes-elagage": "L'équipe de Reyes élagage, tronçonneuse et casques",
+    "equipe-reyes-elagage": "L'équipe d'élagueurs, tronçonneuse et casques",
     "taille-haie-thuyas-rue-avant-apres-reyes-elagage": "Haie de thuyas débordant sur la rue, taillée au-dessus du muret : avant et après",
     "abattage-pin-jardin-avant-apres-reyes-elagage": "Abattage d'un pin le long d'un mur de clôture : avant et après",
-    "equipe-reyes-elagage-chantier-abattage": "L'équipe de Reyes élagage sur un chantier d'abattage",
+    "equipe-reyes-elagage-chantier-abattage": "L'équipe d'élagueurs sur un chantier d'abattage",
     "taille-haie-thuyas-jardin-avant-apres-reyes-elagage": "Taille d'une haie de thuyas le long d'un jardin, déchets sur bâche : avant et après",
 }
 PHOTOS = ["equipe-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
@@ -88,7 +88,7 @@ PAIRE_TUNNEL = {"devis-entretien-jardin.html": "taille-haie-thuyas", "devis-amen
 
 def paires_vraies(seules=None):
     def ph(p, cote, alt, lab):
-        return (f'<div class="ph"><img src="photos/{cote}-{p}-reyes-elagage.webp" alt="{E(("Avant : " if cote == "avant" else "Après : ") + alt)} – {E(NOM)}" '
+        return (f'<div class="ph"><img src="photos/{cote}-{p}-reyes-elagage.webp" alt="{E(("Avant : " if cote == "avant" else "Après : ") + alt)}" '
                 f'width="600" height="600" loading="lazy"><span class="badge {"av" if cote == "avant" else "ap"}">{lab}</span></div>')
     return "\n".join(f'<figure class="paire">\n  <div class="photos">\n    {ph(p, "avant", av, "AVANT")}\n    {ph(p, "apres", ap, "APRÈS")}\n  </div>\n'
                      f'  <figcaption><b>{E(leg)}</b></figcaption>\n</figure>'
@@ -134,7 +134,7 @@ def etoiles(cls="et"):
 
 
 QUI_GEN = "Des professionnels du métier, installés dans le secteur et assurés. On vous rappelle pour préciser votre projet, puis l'artisan passe voir votre jardin, fait le devis et réalise les travaux."
-QUI = ("Reyes élagage, entreprise de Lens depuis 2009, pour l'élagage, l'abattage, les haies et l'entretien. "
+QUI = ("Une entreprise de Lens, installée depuis 2009, pour l'élagage, l'abattage, les haies et l'entretien. "
        "On vous rappelle pour préciser votre projet, puis l'artisan passe voir votre jardin, fait le devis et réalise les travaux.")
 
 
@@ -143,8 +143,8 @@ def pastille(lien):
         return ""
     t = f'{G}{etoiles()}<b>{NOTE}/5</b> · {NB} avis Google'
     if lien:
-        return f'<a class="pastille" href="#avis" aria-label="Note Google de {NOM} : {NOTE} sur 5, plus de 130 avis">{t}</a>'
-    return f'<p class="pastille" aria-label="Note Google de {NOM} : {NOTE} sur 5, plus de 130 avis">{t}</p>'
+        return f'<a class="pastille" href="#avis" aria-label="Note Google : {NOTE} sur 5, plus de 130 avis">{t}</a>'
+    return f'<p class="pastille" aria-label="Note Google : {NOTE} sur 5, plus de 130 avis">{t}</p>'
 
 
 def carte(cle, cls=""):
@@ -166,7 +166,7 @@ def section(cles, accueil):
       <h2 class="t">Ce que disent ses clients</h2>
       {f'<p class="avis-note">{NOTE}<small>/5</small></p>' + etoiles("et et-gros") if NOTE else ""}
       <p class="avis-nb">Plus de 130 avis Google · relevé en {RELEVE}</p>
-      <p class="avis-qui">Les avis Google de <b>{NOM}</b>, à {VILLE} : l'entreprise qui intervient chez vous.</p>
+      <p class="avis-qui">Les avis Google de l'entreprise qui intervient chez vous, à {VILLE}.</p>
     </div>
     <div class="avis-car" data-carrousel><div class="avis-liste piste">{cartes}</div>{fleches}</div>
     <p class="avis-mention">Sélection d'avis publiés sur Google par les clients de {NOM} · <a href="{FICHE}" target="_blank" rel="noopener">voir tous les avis</a></p>
@@ -188,7 +188,7 @@ ENTIER = ' class="entier"'
 def galerie(photos):
     if not photos:
         return ""
-    figs = "".join(f'<figure><img{ENTIER if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p] + ' – ' + NOM + ', ' + VILLE + ' (Pas-de-Calais)')}" width="800" height="1000" loading="lazy">'
+    figs = "".join(f'<figure><img{ENTIER if "avant-apres" in p else ""} src="photos/{p}.webp" alt="{E(PH[p] + ' – ' + VILLE + ' (Pas-de-Calais)')}" width="800" height="1000" loading="lazy">'
                    f'</figure>' for p in photos)
     return f'<div class="gal" data-carrousel><div class="gal-piste piste">{figs}</div>{fleches(len(photos), 4)}</div>'
 
@@ -197,7 +197,7 @@ def section_photos(photos):
     return f"""<section class="s chantiers">
   <div class="wrap">
     <p class="kicker">En images</p>
-    <h2 class="t">Des chantiers réalisés par {NOM}</h2>
+    <h2 class="t">Des chantiers réalisés près de chez vous</h2>
     {galerie(photos)}
   </div>
 </section>
@@ -219,7 +219,7 @@ def bloc_entreprise():
     return f"""<section class="s entreprise">
   <div class="wrap">
     <div class="ent-tete">{marque}<div><p class="kicker">L'entreprise qui intervient chez vous</p>
-      <h2 class="t">{NOM}, à {VILLE}</h2>
+      <h2 class="t">Une entreprise de {VILLE}, depuis 2009</h2>
       {pastille_bloc()}</div></div>
     <ul class="ent-points">{pts}</ul>
     {visu}
@@ -300,11 +300,11 @@ def appliquer(nom, h):
         h = h.replace(QUI_GEN, QUI)
     # pied de page de toutes les pages : qui réalise les travaux
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
-                  f"Élagage, abattage et entretien réalisés par {NOM}, à {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
+                  f"Élagage, abattage et entretien réalisés par une entreprise de {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="[^"]+" width="1600" height="1000"',
-                   f'<img src="photos/taille-haie-cypres-echelle-reyes-elagage.webp" alt="Taille d\'une haie de cyprès par {NOM}" width="1600" height="1000"', h, count=1)
+                   f'<img src="photos/taille-haie-cypres-echelle-reyes-elagage.webp" alt="Taille d\'une haie de cyprès" width="1600" height="1000"', h, count=1)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="" width="46" height="46"[^>]*>',
                    '<img src="photos/tuile-taille-haie-reyes-elagage.webp" alt="" width="46" height="46">', h, count=1)
         h = h.replace("Mini-pelle, plaque vibrante, taille-haie, broyeur : le bon outil pour chaque chantier.",
@@ -315,8 +315,8 @@ def appliquer(nom, h):
         if PAIRES:
             h = re.sub(r'(<div class="aa">).*?(\n    </div>\n    <div class="remonte">)', lambda m: m.group(1) + "\n" + paires_vraies() + m.group(2), h, count=1, flags=re.S)
             h = h.replace("Un aperçu de ce qu'on fait dans les jardins du secteur : création, terrasse, entretien, clôture.",
-                          f"De vrais chantiers de {E(NOM)}, l'entreprise qui intervient chez vous : élagage, abattage, haies, gazon.", 1)
-            h = h.replace("Création, terrasse, entretien, clôture : le résultat en images.", f"De vrais chantiers de {E(NOM)}, en images.", 1)
+                          "De vrais chantiers de l'entreprise qui intervient chez vous : élagage, abattage, haies, gazon.", 1)
+            h = h.replace("Création, terrasse, entretien, clôture : le résultat en images.", "De vrais chantiers, en images.", 1)
         if ACCUEIL:
             h = re.sub(r'(<section class="s sable" id="prestations">.*?</section>\n)', lambda m: m.group(1) + section(ACCUEIL, True), h, count=1, flags=re.S)
     elif nom in PAR_PAGE:
@@ -333,7 +333,7 @@ def appliquer(nom, h):
         for ancien, nouveau in REMPLACE.get(nom, {}).items():
             classe = ' class="entier"' if "avant-apres" in nouveau else ""
             h = re.sub(r'<img src="photos/' + ancien + r'\.webp" alt="[^"]*"',
-                       lambda m: f'<img{classe} src="photos/{nouveau}.webp" alt="{E(PH[nouveau] + " – " + NOM + ", " + VILLE)}"', h, count=1)
+                       lambda m: f'<img{classe} src="photos/{nouveau}.webp" alt="{E(PH[nouveau] + " – " + VILLE)}"', h, count=1)
         h = h.replace('<section class="s sable" id="faq">', sec + '<section class="s sable" id="faq">', 1)
     elif nom == "mentions-legales.html":
         return h.replace("<h2>Hébergement</h2>", f"<p>Les travaux d'élagage, d'abattage, de dessouchage, de taille de haies, de débroussaillage et de pose de gazon sont réalisés par <b>{NOM}</b> (Manolo Reyes, entrepreneur individuel, SIRET 511 517 419 00012, 17 bis place Jean Jaurès, 62300 Lens).</p>\n\n<h2>Hébergement</h2>", 1)
