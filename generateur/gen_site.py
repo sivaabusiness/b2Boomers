@@ -1360,8 +1360,12 @@ for s in SERVICES:
 def ab_prestation(h):
     """Test « etape1-prestations » : A = formulaire à l'étape 2 (service déjà choisi), B = formulaire à l'étape 1."""
     import re as _r
-    if not AB_TEST:
-        return h.replace(" AB_A>", ">", 1)
+    if not AB_TEST:   # décision du 09/12 : la version B (étape 1 visible) devient la version de tous
+        m = _r.search(r'<form id="devis"[^>]*AB_A>.*?</form>', h, _r.S)
+        f = m.group(0).replace(" AB_A>", ">", 1)
+        f = _r.sub(r' data-service="[^"]*"( novalidate)', r'\1', f, count=1)
+        f = f.replace('<div data-etape="1" hidden>', '<div data-etape="1">', 1).replace('<div data-etape="2">', '<div data-etape="2" hidden>', 1)
+        return h.replace(m.group(0), f, 1)
     m = _r.search(r'<form id="devis"[^>]*AB_A>.*?</form>', h, _r.S)
     a = m.group(0).replace(" AB_A>", ' data-ab="A">', 1)
     b = a.replace(' data-ab="A">', ' data-ab="B">', 1)
