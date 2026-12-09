@@ -4,6 +4,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
 import artisan
 PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
+# Test A/B en cours sur les pages de prestations (None = pas de test). Allumé avec AB=1.
+AB_TEST = "etape1-prestations" if os.environ.get("AB", "0") == "1" else None
+AB_HEAD = ("<!-- TEST A/B : début — à retirer en fin de test (prompt M4) -->\n"
+           '<meta name="ab-test" content="{t}">\n'
+           "<script>(function(){{var t='{t}',cible='',pageB='',d=document.documentElement,q=location.search,v=(q.match(/[?&]ab=([AB])(&|$)/)||[])[1];if(cible&&(q.match(/[?&]travaux=([\\w-]+)/)||[])[1]!==cible)return;try{{var s=JSON.parse(localStorage.getItem('ab-'+t)||'null');if(!v)v=s&&s.v&&Date.now()-s.d<42*864e5?s.v:(Math.random()<.5?'A':'B');localStorage.setItem('ab-'+t,JSON.stringify({{v:v,d:s&&s.v===v?s.d:Date.now()}}));sessionStorage.setItem('ab',JSON.stringify({{t:t,v:v}}))}}catch(e){{v=v||'A'}}if(v==='B'&&pageB){{location.replace(pageB+q);return}}d.setAttribute('data-variante',v)}})()</script>\n"
+           '<style>html:not([data-variante="B"]) [data-ab="B"],[data-variante="B"] [data-ab="A"]{{display:none!important}}</style>\n'
+           "<!-- TEST A/B : fin -->")
 HERO = (artisan.HERO if artisan.ACTIF else None) or "action-amenagement-jardin"  # photo du haut de l'accueil
 CARTE_ZONE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "carte_zone.svg"), encoding="utf-8").read().replace('class="carte-zone"', 'class="carte-zone pc"')
 BASE = "https://allopaysagisteartois.fr"
@@ -1256,7 +1263,7 @@ def page_service(q):
     <aside class="carte-devis">
       <h3>Votre devis gratuit</h3>
       <p>Votre projet dans le Pas-de-Calais : on vous rappelle sous 24 h pour en parler.</p>
-<form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" data-service="{q['nom']}" novalidate>
+<form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" data-service="{q['nom']}" novalidate AB_A>
   <div data-etape="1" hidden>
     <div class="prog" aria-hidden="true"><i></i></div>
     <p class="pas">Étape 1 sur 2</p>
@@ -1347,8 +1354,23 @@ pages = {"index.html": accueil(), "devis.html": devis(),
          "confidentialite.html": legal("confidentialite", "Politique de confidentialité", CONFID)}
 for s in SERVICES:
     pages[f"devis-{s['slug']}.html"] = tunnel(s)
+def ab_prestation(h):
+    """Test « etape1-prestations » : A = formulaire à l'étape 2 (service déjà choisi), B = formulaire à l'étape 1."""
+    import re as _r
+    if not AB_TEST:
+        return h.replace(" AB_A>", ">", 1)
+    m = _r.search(r'<form id="devis"[^>]*AB_A>.*?</form>', h, _r.S)
+    a = m.group(0).replace(" AB_A>", ' data-ab="A">', 1)
+    b = a.replace(' data-ab="A">', ' data-ab="B">', 1)
+    b = _r.sub(r' data-service="[^"]*"( novalidate)', r'\1', b, count=1)          # plus de service imposé : étape 1
+    b = _r.sub(r'\b(id|for)="([^"]+)"', lambda x: f'{x.group(1)}="{x.group(2)}-b"', b)
+    b = b.replace('<div data-etape="1" hidden>', '<div data-etape="1">', 1).replace('<div data-etape="2">', '<div data-etape="2" hidden>', 1)
+    h = h.replace(m.group(0), a + "\n" + b, 1)
+    return h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + AB_HEAD.format(t=AB_TEST), 1)
+
+
 for q in PAGES:
-    pages[f"{q['slug']}.html"] = page_service(q)
+    pages[f"{q['slug']}.html"] = ab_prestation(page_service(q))
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nDisallow: /demandes\nDisallow: /api/\n\nSitemap: {BASE}/sitemap.xml\n")
 urls = [BASE + "/"] + [f"{BASE}/{q['slug']}.html" for q in PAGES]
