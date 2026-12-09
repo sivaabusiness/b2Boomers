@@ -6,7 +6,6 @@ import argparse, datetime, json, os, sys
 NOM = "Paysagiste Artois"
 BAISSE = 0.75
 MOTS = {  # (groupe, mot-clé)
-    ("Aménagement & création", "amenagement exterieur"),
     ("Élagage, abattage & haies", "entreprise de jardinage"),
     ("Élagage, abattage & haies", "entretien haie"),
     ("Élagage, abattage & haies", "entreprise taille haie"),
@@ -15,6 +14,8 @@ MOTS = {  # (groupe, mot-clé)
     ("Élagage, abattage & haies", "tarif taille de haie 3 faces"),
 }
 PLANCHER = 0.70  # jamais en dessous
+PAUSE = {("Aménagement & création", "amenagement exterieur")}  # niveau de qualité 1/10, 22 clics, 0 demande
+BUDGET = 20.0
 
 
 def main():
@@ -34,6 +35,11 @@ def main():
                             f"WHERE campaign.name = '{NOM}' AND ad_group_criterion.type = 'KEYWORD' "
                             "AND ad_group_criterion.negative = FALSE AND ad_group_criterion.status = 'ENABLED'"):
         cle = (r["adGroup"]["name"], r["adGroupCriterion"]["keyword"]["text"])
+        if cle in PAUSE:
+            print(f"   ⏸ {cle[1]} : mis en pause   [{cle[0]}]")
+            journal.append({"resource": r["adGroupCriterion"]["resourceName"], "texte": cle[1], "pause": True})
+            ops.append({"adGroupCriterionOperation": {"update": {"resourceName": r["adGroupCriterion"]["resourceName"],
+                        "status": "PAUSED"}, "updateMask": "status"}}); continue
         if cle not in MOTS:
             continue
         vus.add(cle)
@@ -47,6 +53,14 @@ def main():
                     "cpcBidMicros": str(apres)}, "updateMask": "cpc_bid_micros"}})
     for cle in MOTS - vus:
         print(f"   (introuvable ou en pause : {cle[1]})")
+    b = cl.search(cid, f"SELECT campaign.campaign_budget, campaign_budget.amount_micros FROM campaign WHERE campaign.name = '{NOM}' AND campaign.status != 'REMOVED'")
+    if b:
+        avant = int(b[0].get("campaignBudget", {}).get("amountMicros", 0))
+        if avant < BUDGET * 1e6:
+            print(f"   Budget : {avant / 1e6:.2f} € → {BUDGET:.2f} €/jour")
+            journal.append({"budget_avant_micros": avant})
+            ops.append({"campaignBudgetOperation": {"update": {"resourceName": b[0]["campaign"]["campaignBudget"],
+                        "amountMicros": str(int(BUDGET * 1e6))}, "updateMask": "amount_micros"}})
     if not ops:
         sys.exit("Rien à faire.")
     if a.apply:
