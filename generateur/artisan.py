@@ -83,7 +83,7 @@ PAIRES = [
 
 
 # Formulaires de devis : leur avant/après généré remplacé par un vrai chantier qui montre la même chose
-PAIRE_TUNNEL = {"devis-entretien-jardin.html": "taille-haie-thuyas", "devis-amenagement-jardin.html": "gazon-sallaumines"}
+PAIRE_TUNNEL = {"devis-entretien-jardin.html": ["abattage-saule", "taille-haie-thuyas"], "devis-amenagement-jardin.html": ["gazon-sallaumines"]}
 
 
 def paires_vraies(seules=None):
@@ -234,6 +234,7 @@ CSS = """
 .pastille-clair{background:#fff;border:1px solid #E7E2D6;box-shadow:none;margin-top:6px}
 .et{color:#E0A100;letter-spacing:1px;font-size:15px}
 a.pastille:hover{background:#fff}
+.bandeau .pastille{color:#1f2420;font-weight:400}
 .avis{background:#fff;border-top:1px solid #E7E2D6;border-bottom:1px solid #E7E2D6}
 .avis-g{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:28px 48px;align-items:start}
 .avis-note{font:800 64px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--sauge-n);margin:6px 0 4px}
@@ -341,8 +342,8 @@ def appliquer(nom, h):
         if nom in TUNNELS:
             h = re.sub(r'(<div class="bandeau"[^>]*>\s*<div class="wrap">)', lambda m: m.group(1) + "\n    " + pastille(False), h, count=1)
         if nom in PAIRE_TUNNEL:
-            h = re.sub(r'<figure class="paire">.*?</figure>', lambda m: paires_vraies([PAIRE_TUNNEL[nom]]), h, count=1, flags=re.S)
-        return h
+            h = re.sub(r'<figure class="paire">.*?</figure>', lambda m: paires_vraies(PAIRE_TUNNEL[nom]), h, count=1, flags=re.S)
+        return h.replace("</style>", CSS + "</style>", 1)
     else:
         return h.replace("</style>", CSS + "</style>", 1) if "Certaines photos sont des illustrations" in h and 'class="avis' in h else h
     if 'data-carrousel' in h:

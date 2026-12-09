@@ -542,6 +542,7 @@ CSS_TUNNEL = """
 .bandeau h1{font-size:clamp(27px,4vw,44px);max-width:760px}
 .bandeau p{margin:8px 0 0;font-weight:600;color:rgba(255,255,255,.9)}
 main.t{max-width:720px;margin:-44px auto 0;padding:0 16px;position:relative}
+@media(min-width:960px){main.t{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}.t-preuve{display:grid;gap:18px;margin-top:64px}.t-preuve .paire{margin:0}}
 .carte-form{background:#fff;border-radius:20px;padding:26px;box-shadow:0 26px 60px -24px rgba(34,42,36,.4)}
 .pas{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brique)}
 .choix button:last-child:nth-child(odd),.choix > :last-child:nth-child(odd){grid-column:1/-1}
@@ -997,7 +998,9 @@ def tunnel(s):
 {CONFIANCE}
 </form>
 </div>
+<div class="t-preuve">
 {paire(s)}
+</div>
 </main>
 {mini()}
 </body>
