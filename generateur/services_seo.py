@@ -266,9 +266,9 @@ dict(
 ),
 dict(
   slug="plantations-massifs-haies", tunnel="amenagement-jardin", cat="Aménagement",
-  nom="Plantations, massifs et haies", court="Plantations",
-  h1="Plantations, massifs et haies à Lens, Béthune, Arras et 40 km autour",
-  title="Plantations et haies à Lens, Béthune, Arras | Devis gratuit",
+  nom="Planter une haie, des massifs", court="Haie et massifs",
+  h1="Planter une haie, des massifs à Lens, Béthune, Arras et 40 km autour",
+  title="Planter une haie à Lens, Béthune, Arras | Devis gratuit",
   desc="Plantation de haies, massifs et arbustes à Lens, Béthune, Arras : végétaux adaptés au Nord, sol préparé, paillage. Rappel sous 24 h, devis gratuit.",
   photo="haie-plantation",
   accroche="Haie, massifs, arbustes : des végétaux adaptés à votre sol, plantés pour durer.",

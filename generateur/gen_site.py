@@ -32,7 +32,7 @@ SERVICES = [
               "Arrosage automatique enterré, programmé selon les saisons",
               "Bassin, point d'eau et éclairage du jardin"],
          question="Votre projet ?",
-         reponses=[("jardin", "Créer ou refaire tout le jardin"), ("haie", "Plantations, massifs, haie"),
+         reponses=[("jardin", "Créer ou refaire tout le jardin"), ("haie", "Planter une haie, des massifs"),
                    ("gazon", "Gazon, pelouse"), ("eau", "Arrosage ou bassin")],
          exemple="ex. jardin de 300 m² derrière la maison, pelouse et haie à créer, idéalement au printemps…",
          avant="terrain nu et boueux, aucune plantation", apres="jardin créé : pelouse, massifs, haie plantée"),
