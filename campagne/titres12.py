@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Titres faibles d'Aménagement et de Clôture (prévu le 12/12). --dry : vérifie, --apply : applique."""
+"""Titres faibles d'Aménagement et d'Élagage (12/12 ; Clôture laissé tel quel). --dry : vérifie, --apply : applique."""
 import argparse, datetime, json, os, sys
 
 NOM = "Paysagiste Artois"
@@ -17,17 +17,10 @@ CHANGEMENTS = {  # groupe -> {ancien titre: (nouveau titre, épinglé en positio
         "Arbre Dangereux ? Urgent": ("Arbre Dangereux ? On Sécurise", False),
         "Appelez-Nous Maintenant": ("Élagueur Disponible", False),
     },
-    "Clôture & portail": {
-        "Contactez-Nous": ("Pose De Clôture Rigide", False),
-        "Grillage Abîmé, Remplacé": ("Remplacement De Grillage", False),
-        "Remplissez Le Formulaire": ("Obtenez Un Prix Aujourd'hui", False),
-        "Devis Gratuit Sous 24 h": ("On Vous Rappelle Sous 24 h", False),
-        "Entreprise Assurée": ("Poseur De Clôture Local", False),
-    },
+    # Clôture & portail : retiré le 12/12 (meilleur groupe, 14,50 €/demande : on ne touche pas ce qui marche)
 }
 DESC1 = {  # groupe -> nouvelle description 1 (remplace la 1re description)
     "Aménagement & création": "Terrain nu ou jardin à refaire : gazon, haies, massifs, allées. Un seul contact.",
-    "Clôture & portail": "Clôture rigide, grillage, brise-vue, portail : poteaux alignés et scellés au béton.",
 }
 
 
