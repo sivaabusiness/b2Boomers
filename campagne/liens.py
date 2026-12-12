@@ -33,14 +33,14 @@ def main():
     print(f"Liens · {NOM} · lecture seule")
 
     print("\n== Annonces (adresse finale)")
-    for r in cl.search(cid, "SELECT ad_group.name, ad_group.status, ad_group_ad.status, ad_group_ad.ad.final_urls FROM ad_group_ad "
+    for r in cl.search(cid, "SELECT campaign.name, ad_group.name, ad_group.status, ad_group_ad.status, ad_group_ad.ad.final_urls FROM ad_group_ad "
                             f"WHERE campaign.name = '{NOM}' AND ad_group_ad.status != 'REMOVED'"):
         for u in r["adGroupAd"]["ad"].get("finalUrls", []):
             print(f"   {r['adGroup']['name'][:28]:28} [{r['adGroupAd']['status']}] {u}  {alerte(u)}")
 
     def assets(niveau, table, filtre):
         q = (f"SELECT {table}.field_type, {table}.status, asset.resource_name, asset.type, asset.sitelink_asset.link_text, "
-             f"asset.final_urls{', ad_group.name' if table == 'ad_group_asset' else ''} FROM {table} WHERE {filtre} "
+             f"asset.final_urls{', ad_group.name' if table == 'ad_group_asset' else ''}{', campaign.name' if table != 'customer_asset' else ''} FROM {table} WHERE {filtre} "
              f"AND {table}.status != 'REMOVED'")
         try:
             rows = cl.search(cid, q)
