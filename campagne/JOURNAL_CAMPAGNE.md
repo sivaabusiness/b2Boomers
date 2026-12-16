@@ -64,5 +64,5 @@ On juge sur le coût par demande, pas sur le CTR.
 
 **Notes du 16/12**
 - ArboGrimp n'achète plus de demandes. La seule demande bassin (25/11) a été gérée par lui ; aucune autre reçue depuis.
-- Aménagement : 2 vraies demandes en tout depuis le lancement (1 bassin, 1 entretien), les deux parties chez ArboGrimp. Au 12/12 : 159 € dépensés → ~80 € la demande (au-dessus des 50 € de la règle, mais 2 demandes = pas encore lisible : Léo veut 4-5 demandes).
+- Aménagement : 2 vraies demandes en tout depuis le lancement (1 bassin, 1 entretien). Correction de l'utilisateur : UNE seule est partie chez ArboGrimp (le bassin) ; ArboGrimp n'a été contacté qu'une fois. La demande d'entretien n'a pas été vendue à ArboGrimp (contrairement à ce que laissait penser la note du 04/12). Au 12/12 : 159 € dépensés → ~80 € la demande (au-dessus des 50 € de la règle, mais 2 demandes = pas encore lisible : Léo veut 4-5 demandes).
 - Décision de l'utilisateur : mots-clés bassin GARDÉS (un paysagiste est censé proposer le bassin). À faire : demander à JS s'il fait les bassins ; sinon chercher un artisan qui les fait (Léo : on garde un service peu disputé et on cherche l'artisan).
