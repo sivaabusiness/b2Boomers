@@ -1,0 +1,113 @@
+PROMPT A1 — AUDIT DE MA CAMPAGNE, dans l'ordre de Léo (lecture seule)
+
+Cette procédure est celle du skill, version 2.8.0 : le diagnostic P1 de
+google-ads-locale/references/pilotage-campagne.md (même ordre d'audit, mêmes
+règles de décision). Avec un pack 2.8.0 ou plus, « fais le P1 » donne le
+même audit. Si ce fichier, le PDF « Analyser une campagne » et le skill
+disent des choses différentes, c'est le skill qui gagne.
+
+MES VARIABLES (la seule partie à remplir) :
+- Nom de ma campagne (ou « toutes ») : [ex. Élagage Vendée]
+- Lancée le : [ex. 26/10/2026]
+- Budget par jour : [ex. 12 €]
+- Mes VRAIES demandes depuis le lancement (Telegram, formulaires, appels
+  réels — pas les clics sur le numéro) : [ex. 4, dont 1 doublon]
+- Mon artisan : [pas encore / en test (N demandes gratuites envoyées) /
+  closé, il paie]
+- Dernier changement et sa date : [ex. enchères +20 % le 30/10, ou « aucun »]
+
+CONTEXTE
+Tu travailles dans le dossier du pack B2Boomers : skill google-ads-locale/
+(SKILL.md, references/pilotage-campagne.md), client
+google-ads-locale/scripts/google_ads_client.py, accès dans env.local.txt.
+Vérifie la connexion avec scripts/test_connexion.py, puis lance
+python google-ads-locale/scripts/rapport.py et lis son diagnostic (stade et
+alertes). Tu LIS, tu n'écris RIEN. Aucun chiffre inventé : API ou « n/d ».
+Ce prompt reproduit l'audit que Léo fait en live, dans le même ordre.
+
+LES RÈGLES QUI TRANCHENT (celles du skill)
+- Un seul changement à la fois, puis 72 h. Dernier changement il y a moins
+  de 72 h → « attends », quoi qu'il arrive (les négatifs ne comptent pas).
+- Enchères : +20 à +30 % maximum, jamais ×2, dès que la campagne a des
+  impressions et des clics ; le ×3 est réservé au kickstart d'une campagne
+  qui ne dépense RIEN (P2).
+- Accélérer = le budget, pas les enchères : +5 €/jour, puis encore +5 €
+  tant que ça marche (jamais de 10 à 20 €/jour d'un coup).
+- Volume : 100 clics avant toute décision sur les enchères ; un coût par
+  demande ne se lit qu'à partir de 4-5 demandes ; 10-15 demandes avant
+  d'optimiser les enchères (P5).
+- Couper la zone (sur les VRAIES demandes) : plus de 60 € dépensés sans
+  aucune demande ; 1 demande puis 100-150 € sans la 2e ; plus de 50 € la
+  demande au début ; une semaine sans demande. Couper = pause, jamais de
+  suppression ; une zone relancée plus tard l'est avec une campagne propre,
+  jamais l'ancienne.
+
+LES 8 ÉTAPES, DANS L'ORDRE (depuis le lancement, jour par jour quand c'est
+utile ; commence par la campagne qui a le plus dépensé)
+1. LA DÉPENSE : coût total ; par jour : budget atteint ou non (compte les
+   jours sous 50 % du budget) ; pic du 1er jour (un quart du budget parti
+   d'un coup = surpayé au démarrage) ; jour à 2 × le budget (normal, Google
+   compense sur le mois) ; pauses / relances visibles ; changements de
+   ciblage récents (change_event) → signale une fusion de zones.
+2. LES CONVERSIONS : conversion_action par type (formulaire, appels depuis
+   le site, appels depuis les annonces) et leurs conversions ; compare à mes
+   vraies demandes ; dis si Google sur-compte (doublons, conversions à 0,75)
+   ou sous-compte ; calcule le coût par VRAIE demande. Une conversion « clic
+   sur le numéro » encore principale → à passer en secondaire (P6) : seuls
+   les formulaires et les vrais appels (30 s et plus) comptent.
+3. LES GROUPES : coût, impressions, clics, CTR, conversions, par groupe ;
+   verdict « bien réparti / un groupe mange tout (et est-ce qu'il rapporte)
+   / dilué » ; 3-4 groupes maximum ; groupes sans intention ou sans résultat
+   à mettre en pause (jamais supprimer) ; groupes « opportunité » (bon CTR +
+   taux d'impressions bas + clic pas cher).
+4. LE TAUX D'IMPRESSIONS SUR LE RÉSEAU DE RECHERCHE
+   (metrics.search_impression_share, + search_top_impression_share) par
+   groupe et par mot-clé de tête : « marché » (≥ 85 % : seul levier, le CTR)
+   ou « enchères » (30-45 % avec budget non dépensé) ou « budget » (taux bas
+   MAIS budget dépensé et demandes). 80 % est un plafond, pas un objectif.
+5. LES MOTS-CLÉS, triés par impressions : les 15 premiers avec intention
+   (oui / curieux / sans intention), le rouge « enchère insuffisante pour la
+   1re page » (= BON signe), CPC max vs CPC moyen (pas de rouge + ça sort
+   beaucoup = je surpaie), CTR, conversions, taux d'impressions ; proposition
+   mot par mot : baisser (1,60 → 1,30 €) / garder / monter de +20 % (30 %
+   maxi), seulement au-delà de 100 clics cumulés ; un mot à gros panier sans
+   impression : +20-30 % comme les autres, puis 72 h — une enchère réclamée
+   énorme = un concurrent qui gagne sa vie dessus, on ne le suit pas ;
+   nombre de mots-clés (100-150 pour la campagne, 200 = trop) ; tout mot en
+   requête large = interdit (P4).
+6. LES ANNONCES : par groupe, le score (approval + strength si disponible),
+   les 15 titres avec longueur (insertions comptées avec leur texte de
+   secours) ; pour chaque titre : personnalisateur {LOCATION(City):…} en
+   titre épinglé n°1 ? ville en dur ? mot-clé du groupe répété ? doublon ?
+   titre technique / sans apport (corde, nacelle, étêtage) ? titre interdit
+   (« Un Humain Vous Répond », « Votre Devis Par Téléphone », « mise en
+   relation », « partenaire ») ? plus de 25 caractères (28 maxi) ? titres
+   vides ? une Majuscule À Chaque Mot ? un titre « Obtenez Un Prix » si les
+   mots-clés parlent de « prix / tarif » ? images liées ou non. Verdict par
+   groupe : garder / réécrire (P3).
+7. LES TERMES DE RECHERCHE (tous les groupes, période complète) : le top
+   30 par coût sans conversion, classés (emploi, curieux, matériel, hors
+   zone, hors métier, nom propre, bon terme) → candidats négatifs (P4 ;
+   « prix », « tarif », « combien » ne sont pas des négatifs par défaut) ;
+   les 3-5 bons termes non ciblés ; la part des termes « prix / combien /
+   tarif ».
+8. LA DÉCISION, UNE SEULE, avec la règle qui la justifie :
+   LAISSER (saine : budget dépensé, CTR 10 % ou plus, demandes qui tombent,
+   moins de 50 € la demande → ne rien toucher) / ACCÉLÉRER (plafond tapé
+   tous les jours + demandes, ou artisan closé → +5 €/jour de budget, pas
+   les enchères) / DIFFUSER (budget non dépensé + taux d'impressions bas →
+   P2 : +20 % sur les mots-clés, pas ceux déjà au-dessus de 80 % de taux
+   d'impressions) / RESSERRER (dilué → 3-4 groupes, le reste en pause) /
+   COUPER (un des seuils ci-dessus → pause ; si une autre zone marche, son
+   budget monte de +5 €).
+
+CE QUE TU ME RENDS
+Un tableau par étape (court), puis « MA DÉCISION » en 3 lignes : laquelle,
+pourquoi (le chiffre), et quand je regarde le résultat (72 h plus tard au
+plus tôt). Puis la liste des 3 titres les plus nuls à remplacer et des 5
+termes à exclure. En français simple, chaque mot technique expliqué en 5
+mots.
+
+INTERDITS : aucune écriture, aucune commande --apply, aucune recommandation
+Google, pas de comparaison avec d'autres membres. Termine en me confirmant
+que la remontée de données (rapport.py) est partie.
