@@ -1,7 +1,7 @@
 # Mémoire du projet — Allô Paysagiste Artois (lu à chaque session)
 
 Ce fichier contient ce qui ne change pas souvent. Les chiffres du jour vont dans
-campagne/JOURNAL_CAMPAGNE.md (le lire au début de chaque session, dernières lignes).
+campagne/JOURNAL_CAMPAGNE.md (le lire EN ENTIER au début de chaque session).
 
 ## Avant de répondre à « qu'est-ce que je fais ? » ou à une question Ads / site
 Croiser, dans cet ordre :
@@ -9,7 +9,8 @@ Croiser, dans cet ordre :
    (Ads) et site-paysagiste-artois/CLAUDE.md (site).
 2. Le dossier connaissances/ : ce que l'utilisateur m'a donné en plus (coachings, discussions en live).
    Chaque fichier dit sa source et sa durée de vie. Le plus récent gagne ; le skill gagne sur tout le reste.
-3. Ce fichier (faits du projet) et les dernières lignes du journal (chiffres du moment).
+3. Ce fichier (faits du projet) et TOUT le journal campagne/JOURNAL_CAMPAGNE.md : le tableau (dernière ligne =
+   état actuel) ET les notes en dessous (plus anciennes, elles expliquent les décisions).
 Puis répondre avec la règle appliquée et le chiffre qui la justifie. Si une info manque, le dire.
 
 Fichiers de connaissances :
@@ -28,6 +29,8 @@ Fichiers de connaissances :
   - JS Aménagement (Jonathan Sueur, Avion) : clôtures, portails, terrasses, création, gazon, tonte. Pack de 5 = 935 € (187 €/demande).
     Autorisation photos/logo/avis PAS signée : rien de JS sur le site tant qu'elle ne l'est pas.
   - Prix d'une demande de tonte : à fixer avec eux (elle rapporte moins à l'artisan).
+  - ArboGrimp (Christophe) : semaine d'essai début décembre (bassin, entretien ; demande du 25/11 transmise le 03/12).
+    Avis prêts dans AVIS_ARBOGRIMP.md, autorisation pas signée. Statut actuel à confirmer avec l'utilisateur.
 - Zone d'intervention : 40-50 km autour de Lens.
 - Conversions Google : vérifiées par l'utilisateur le 16/12 (clic sur le numéro pas compté comme demande).
 - Alertes Telegram du rapport quotidien : reçues chaque jour par l'utilisateur (seuils de coupe, clic tél., CTR…).
@@ -51,6 +54,11 @@ Fichiers de connaissances :
 - Titre épinglé n°1 = service + {LOCATION(City):…}, pas de ville en dur, ≤ 25 caractères.
 - Avant de conseiller, vérifier aussi : qui achète ces demandes, et l'accord annonce / page d'arrivée.
 
+## État des groupes (au 16/12)
+- Clôture & portail : actif (le meilleur, ~14,50 €/demande). Élagage, abattage & haies : actif (depuis le 06/12).
+- Terrasse, allées & murets : actif (réactivé le 06/12 sur conseil de Léo). Aménagement & création : EN PAUSE depuis
+  le 16/12 (seuil « > 50 € la demande »), à rallumer vers fin février. Mettre à jour cette liste à chaque pause/reprise.
+
 ## Écarts connus avec le skill (décidés avec l'utilisateur, à garder en tête)
 - Les annonces mènent aux pages de service (le skill dit : accueil ?travaux=). Gardé car la page Clôture
   convertit à ~9 % et l'accueil à 0 sur 13 visites de pub. Les liens annexes vers les tunnels devis-*
@@ -72,7 +80,7 @@ Fichiers de connaissances :
 
 ## Façon de travailler
 - L'utilisateur lance les scripts Google Ads sur son Mac depuis ~/Desktop/b2Boomers-claude-gracious-hypatia-tvrggh
-  (ZIP de la branche, pas un clone git : il faut retélécharger le ZIP après chaque nouveau script ;
+  (ou b2Boomers-main : ZIP de main depuis la fusion du 16/12 ; ZIP de la branche, pas un clone git : il faut retélécharger le ZIP après chaque nouveau script ;
   mettre l'ancien dossier à la corbeille d'abord). Identifiants : ~/Desktop/B2Boomers/Pack_B2Boomers/env.local.txt
   (jamais affiché, jamais commité). Les --apply sont lancés par l'utilisateur, après un --dry.
 - Mise en ligne du site (vercel --prod) seulement après un « oui » de l'utilisateur, captures avant/après d'abord.
