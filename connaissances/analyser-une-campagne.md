@@ -80,3 +80,19 @@ campagne en expression ; 2-3 bons termes non ciblés → mots-clés. Un mauvais 
 - Manips simples (budget +5 €, +20 % sur toutes les enchères, images) : à la main en 2 clics, pas besoin de script.
 - Mode expert dans Google Ads (Paramètres) si des colonnes manquent.
 - Regarder sur PC, dates « depuis le début de la campagne », Telegram ouvert à côté pour compter les vraies demandes.
+
+## Compléments (relecture du même document le 16/12)
+L'utilisateur l'a redonné le 16/12 en le présentant comme « du 2 novembre » : c'est le même PDF (audit en live du 02/11,
+mis à jour par Léo le 07/11), déjà dans sources/. Points qui manquaient dans le résumé ci-dessus :
+- Au lancement : une enchère PAR mot-clé (milieu de sa fourchette dans le kit : taille de haie moins chère qu'abattage)
+  ET les ajustements par commune de la fiche Atlas. Les campagnes « tout au même CPC » surpayaient la haie et le dessouchage.
+  (Confirme l'écart ouvert dans atelier-ads-direct-2026-10-25.md : nos ajustements Atlas ont été repoussés au P5.)
+- DIFFUSER : +20 % seulement sur les mots-clés sous 80 % de taux d'impressions, jamais sur ceux déjà à 90 %.
+- Kickstart d'une campagne qui ne dépense rien au démarrage : +50 % ×2 puis +30 %, un palier par jour plein (ou ×3 puis
+  redescente d'un coup). Jamais après le démarrage.
+- Regrouper : taille de haie, tonte, entretien → un seul groupe « Entretien de jardin », les détails dans les titres.
+  Mettre en veille les groupes sans intention ou sans résultat (taille d'arbre, fruitier, débroussaillage, tonte à 50 €).
+- Un mot principal qui regroupe (« entretien de jardin », 1 500 recherches) vaut mieux que dix mots précis (100 à eux tous).
+- Titres : deux titres presque identiques → en enlever un ; les 15 titres remplis ; les idées de titres de Google passent au même crible.
+- Niveau de qualité souvent vide sur un compte neuf : on le relit plus tard.
+- Une zone « bonne sur le papier » (Atlas) peut être morte : seules les campagnes disent la vérité.

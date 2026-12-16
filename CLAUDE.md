@@ -34,6 +34,8 @@ Fichiers de connaissances :
   - Prix d'une demande de tonte : à fixer avec eux (elle rapporte moins à l'artisan).
   - ArboGrimp (cité dans le journal du 03 au 05/12) : n'achète plus de demandes (confirmé par l'utilisateur le 16/12).
     Ses mentions dans le journal sont de l'historique ; les demandes d'élagage/entretien vont à Reyes.
+  - Bassin : AUCUN acheteur. La seule demande bassin (25/11) a été gérée par ArboGrimp ; aucune autre reçue depuis
+    (utilisateur, 16/12). Les mots-clés bassin du groupe Aménagement paient des demandes invendables.
 - Zone d'intervention : 40-50 km autour de Lens.
 - Conversions Google : vérifiées par l'utilisateur le 16/12 (clic sur le numéro pas compté comme demande).
 - Alertes Telegram du rapport quotidien : reçues chaque jour par l'utilisateur (seuils de coupe, clic tél., CTR…).
