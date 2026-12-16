@@ -26,6 +26,9 @@ Fichiers de connaissances :
   - JS Aménagement (Jonathan Sueur, Avion) : clôtures, portails, terrasses, création, gazon, tonte. Pack de 5 = 935 € (187 €/demande).
     Autorisation photos/logo/avis PAS signée : rien de JS sur le site tant qu'elle ne l'est pas.
   - Prix d'une demande de tonte : à fixer avec eux (elle rapporte moins à l'artisan).
+- Zone d'intervention : 40-50 km autour de Lens.
+- Conversions Google : vérifiées par l'utilisateur le 16/12 (clic sur le numéro pas compté comme demande).
+- Alertes Telegram du rapport quotidien : reçues chaque jour par l'utilisateur (seuils de coupe, clic tél., CTR…).
 
 ## Règles de décision (Ads) — la référence, c'est le skill de Léo
 - LIRE AVANT TOUT CONSEIL Google Ads : B2Boomers/Pack_B2Boomers/google-ads-locale/references/pilotage-campagne.md
@@ -50,6 +53,9 @@ Fichiers de connaissances :
 - Les annonces mènent aux pages de service (le skill dit : accueil ?travaux=). Gardé car la page Clôture
   convertit à ~9 % et l'accueil à 0 sur 13 visites de pub. Les liens annexes vers les tunnels devis-*
   sont contraires au skill (« jamais une page tunnel ») et à 0 demande : à corriger.
+- 1er écran : Léo veut « service + département », mais les artisans couvrent 40-50 km autour de Lens, pas
+  tout le Pas-de-Calais (Calais, Boulogne sont hors zone). On garde « Lens, Béthune, Arras et 40 km autour » :
+  écrire « tout le Pas-de-Calais » serait faux.
 
 ## Règles du site
 - Voir site-paysagiste-artois/CLAUDE.md (règles du kit : moteur api/ lib/ demandes.html intouchable
@@ -59,7 +65,7 @@ Fichiers de connaissances :
   page est impossible (Léo : 10 clics/jour minimum sur le groupe). Léo : un seul changement de site à la fois.
 - Corrections P7 de Léo pas encore faites : bouton « ← Modifier » de l'étape 2 (« tunnel sans bouton retour »),
   « Étape 1 sur 2 · 30 secondes », phrase « Remplissez le formulaire pour obtenir un prix en 2 minutes »,
-  avis juste sous le 1er écran, 1er écran « service + département » (à confirmer : la zone couvre-t-elle tout le 62 ?).
+  avis juste sous le 1er écran.
 - Les pages par service restent : ce sont elles qui convertissent (clôture ≈ 9 %) et elles servent au référencement.
 
 ## Façon de travailler
