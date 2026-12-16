@@ -28,6 +28,10 @@ Fichiers de connaissances :
 - connaissances/coaching-leo-espace-negatifs-decembre.md : coaching de décembre (date à confirmer, après le 06/12) : termes de
   recherche triés par coût, jamais un terme qui a converti ; 10 clics/jour ; entretien = payé une fois ; le nouvel espace de Léo
   (artisans, encaissements, justifier chaque changement) ; vendre le pack avant ; ?moi=1 pour tester sans fausser les stats.
+- connaissances/kit-mesures-tests-ab.md : kit Mesures & Tests A/B (12/11, complété après le 11/12) : lecture des stats du site,
+  règles des tests A/B, pages par service seulement à 10 clics/jour par groupe, NOUVEAU modèle « page unique ». ÉCART OUVERT :
+  Léo dit « ancien modèle + fuite entre service choisi et formulaire commencé → ne rien tester, passer à la page unique » :
+  c'est notre cas, et le test phrase-etape2 du 23/12 va contre. À trancher avec l'utilisateur.
 
 ## Le modèle
 - Site de demandes de devis allopaysagisteartois.fr + campagne Google Ads « Paysagiste Artois »

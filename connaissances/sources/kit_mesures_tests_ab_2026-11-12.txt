@@ -1,0 +1,172 @@
+Guide de Léo « Optimiser son site : mesurer, lire ses stats, tester deux versions » — Kit Mesures & Tests A/B,
+coaching n°8 du 12 novembre 2026, complété ensuite (il cite le modèle de site « une seule page » du 11/12/2026).
+Collé par l'utilisateur dans la conversation Claude le 16/12/2026. Texte issu de captures : coquilles d'OCR laissées,
+tableaux remis en lignes, passages illisibles notés [illisible].
+
+Le CTR, c'est tes annonces. La conversion, c'est ton site. Jusqu'ici tu ne voyais qu'un chiffre : les formulaires envoyés. Tu ne savais pas combien de gens choisissaient un service, où ils s'arrêtaient, sur quels boutons ils appuyaient, quel chemin ils prenaient, ni si une autre version ferait mieux. Ce kit ajoute tout ça à ton site, sans cookie et sans bandeau. Il envoie aussi le rapport à Léo, et te donne une méthode pour tester une version B contre ta version actuelle, 50/50, à partir des mêmes liens d'annonces.
+Avec de très bonnes annonces et un site moyen derrière, tu peux passer à côté des deux tiers de tes demandes sans le savoir. Passer de 5 à 10 % de conversion, c'est deux fois plus de demandes pour le même budget pub : sur six mois de tests propres, c'est atteignable. Et ton avis sur ton site, comme celui de Léo, ne compte pas : ce sont les chiffres qui décident.
+
+AVANT TOUT : EST-CE QUE TON SITE EST VRAIMENT LE PROBLÈME ?
+CTR sous 7 % → ce n'est pas le site : ce sont les annonces. Moins de 5 visites de pub par jour → ta priorité, c'est la campagne (plus de clics) et l'artisan (encaisser). Un petit test peut tourner en fond, mais le site n'est jamais une raison d'attendre.
+- 3 % : le minimum pour être rentable (formulaires envoyés ÷ visites) : 5-10 % visé, 10 % et plus excellent
+- 10 clics/jour : minimum sur le groupe d'annonces pour un test de page
+- 50 : le minimum avant un verdict : 50 visites par version (sans gagnante, jusqu'à 100)
+
+Ce que ton site mesure
+Les mesures sont dans ton site depuis sa mise en ligne (elles viennent avec le pack de l'étape 2). Tout se lit dans ton back-office : ton-site/demandes → onglet Stats du site (ou directement ton-site/demandes#stats). Le site compte, jour par jour, en séparant les visites venues de la pub des autres, le mobile de l'ordinateur, et chaque groupe d'annonces. Il ne sait rien du visiteur : ni qui il est, ni d'où il vient précisément. Pas de cookie, donc pas de bandeau, donc aucune demande perdue.
+Vérifier que ça mesure (une fois, sur chacun de tes sites)
+• Ouvre ton site + /demandes → onglet Stats : le tableau est là, et en bas « • Rapport envoyé à Léo ». Ta campagne tourne et les visites ne remontent pas le lendemain ? Demande à Claude de réparer.
+• Ouvre une fois ton site avec ?moi=1 au bout de l'adresse, sur ton téléphone et ton ordinateur : tes propres visites ne comptent plus.
+• Ton site a été fait avant le pack actuel (pas d'onglet Stats dans /demandes) ? Le prompt M3 te propose de le mettre à jour depuis le pack, sans toucher à tes pages.
+CE N'EST PAS RÉTROACTIF : Les compteurs démarrent à la mise en ligne du site : avant, tu n'as que Google Ads et ta liste de demandes, qui restent là.
+Microsoft Clarity n'est pas nécessaire : son bandeau de cookies coûte plus qu'il ne rapporte.
+
+MESURE — CE QUE ÇA COMPTE — CE QUE ÇA TE DIT
+- Visites — une personne qui arrive, quel que soit le nombre de pages vues — le volume : la base de tous les taux
+- Temps sur le site — le temps total d'une visite, toutes pages, onglet ouvert — sous 15 s : le site ne retient pas, ou le visiteur n'est pas le bon
+- Service choisi — un service choisi : une tuile du formulaire (sur un ancien site : tuile de l'accueil ou lien vers une page devis) ; et LEQUEL (tableau « Les services choisis », avec les demandes envoyées par service) — le haut de page donne-t-il envie d'avancer ? quels services intéressent vraiment ?
+- Formulaire commencé — le premier champ des coordonnées touché ou rempli — la 2e étape (questions, champs) rassure-t-elle ?
+- Téléphone saisi — un numéro complet tapé — donner son numéro fait-il peur ?
+- Envoyé — le formulaire est parti et le site a répondu OK — une demande. Le seul chiffre qui paie
+- Info manquante — « Envoyer » appuyé avec un champ vide — beaucoup = un champ qui pose problème (souvent le code postal ou la commune)
+- Clic sur le numéro — appui sur ton numéro (déjà notifié sur Telegram) — une intention d'appeler, pas un appel : jamais compté comme une demande
+- Boutons cliqués — chaque appui sur un bouton d'action : barre du bas, boutons des sections, tuiles des services — quels boutons servent, lesquels ne servent à rien (sous 1 % des vues)
+- Lu en bas — part des vues qui descendent aux 3/4 de la page — est-ce qu'on lit tes preuves (avant-après, avis, FAQ) ?
+- Groupe d'annonces — le mot après ?travaux= dans l'adresse de l'annonce — quel groupe amène des visites, et lequel convertit
+- Chemin des visiteurs — les pages d'une visite, de l'arrivée jusqu'à l'envoi (ou pas) — où partent ceux qui n'envoient pas
+- Tests A/B — tout ce qui précède, par version A et B — quelle version donne le plus de contacts : chaque demande porte sa version
+
+DEPUIS LE 11 DÉCEMBRE : LE SITE EN UNE SEULE PAGE
+Le modèle de site a changé : une seule page, le devis tout en haut, en deux temps dans la même page (le service en tuiles, puis une ou deux questions, le téléphone et le code postal). Tout ce guide vaut pour les deux modèles. Ce qui change dans la lecture : « service choisi » = une tuile du formulaire touchée, et le tableau « Page par page » n'a plus qu'une ligne. Ton site est encore sur l'ancien modèle (un accueil + des pages devis-…) et la plupart de tes visiteurs s'arrêtent entre « service choisi » et « formulaire commencé » ? Ne teste rien : passe d'abord à la page unique (dernier pack de l'étape 2, prompt A), en dehors de tout test en cours.
+
+TES PROPRES VISITES NE DOIVENT PAS COMPTER : Ouvre une fois ton site avec ?moi=1 au bout de l'adresse (ton-site.fr/?moi=1), sur ton téléphone ET ton ordinateur. Ce navigateur n'est plus compté. ?moi=0 pour annuler.
+LE RAPPORT PART AUSSI CHEZ LÉO : Une fois par jour, à l'ouverture de l'onglet Stats (ou avec le bouton « Envoyer mon rapport à Léo »), les compteurs partent vers ton espace. Léo voit exactement le même écran que toi. Rien sur tes visiteurs ni sur tes demandes. Il faut la variable B2B_CODE_MEMBRE sur ton site : tu l'as posée à sa mise en ligne (guide du site, étape 4). Le rapport part aussi tout seul chaque matin : Léo le suit dans Ma route, onglet « Optimisation du site » de ta [illisible]
+
+Lire ses stats en 5 minutes, dans cet ordre
+Filtre Pub Google. Tu juges sur les visites qui te coûtent de l'argent. Pas besoin d'attendre 14 jours : dès 50 clics de pub, on peut lire (souvent, on coupe une campagne avant).
+LA VARIANCE : NE LIS PAS TES STATS TOUS LES MATINS. Avec 10 visites par jour, comparer le jour 1 au jour 2 ne veut rien dire. Celui qui relit chaque matin finit par ré-optimiser chaque jour, et casse ce qui marchait. Rien avant une cinquantaine de visites. Ensuite, tu cherches la marche du tunnel où tu perds le plus de monde, et c'est elle que tu travailles. Exemple : 15 personnes ont commencé le formulaire sans l'envoyer → c'est le formulaire, et ce sont des demandes perdues.
+1 • Le volume, par groupe d'annonces (tableau « Par groupe d'annonces ») : il décide de ce que tu peux tester : un petit test à tout moment ; un test de page seulement pour un groupe d'annonces qui fait au moins 10 clics par jour (le chiffre passe en vert).
+2 • Le taux de conversion (formulaires envoyés ÷ visites) : 3 % : le minimum pour être rentable. En dessous, il y a une fuite : on la cherche, c'est la priorité. 5 à 10 % : l'objectif. 10 % et plus : excellent (ne casse rien).
+3 • Le haut de page (« ne choisissent jamais de service », boutons, temps) : si 70 % ne choisissent aucun service et que le temps sur le site est sous 15 s : c'est le titre, la photo, la preuve ou le premier bouton. Ou des visiteurs qui ne sont pas les bons : regarde tes termes de recherche.
+4 • Le tunnel et les chemins (service → commencé → téléphone → envoyé) : la page affiche la plus grosse perte dans le formulaire. Perte entre « service choisi » et « commencé » : la 2e étape s'ouvre et ne rassure pas (trop de questions, trop de champs). Perte avant « téléphone saisi » : donner son numéro fait peur. Beaucoup d'« info manquante » : un champ mal compris. Les chemins montrent où finissent ceux qui n'envoient pas.
+5 • Mobile contre ordinateur (filtre Appareil) : un taux deux fois plus bas sur l'un des deux = un problème d'affichage. Relis ton site sur ton téléphone, en vrai.
+Puis tu télécharges le fichier « Mes stats pour Claude » et tu le glisses dans Claude avec le prompt M2 : il fait cette lecture pour toi, compare avec tes vraies demandes, et te donne un seul test à lancer, adapté à ton volume.
+
+CE QUE TU VOIS — CE QUE ÇA VEUT DIRE — CE QUE TU FAIS
+- Beaucoup de clics, peu de services choisis — le haut de page ne parle pas au visiteur, ou mauvais trafic — termes de recherche d'abord (négatifs), puis petit test du titre ou de la photo
+- Un service est choisi, mais le formulaire n'est pas envoyé — la page du formulaire bloque — petit test de la phrase du formulaire
+- Un bouton sous 1 % des vues — il ne sert presque à rien — petit test : un autre texte, ou le déplacer
+- Mobile très en dessous de l'ordinateur — affichage téléphone — relecture en vue mobile, pas un test
+- Formulaires envoyés ≠ vraies demandes — [illisible : tes tests / tes demandes] — ?moi=1 sur tes appareils, et tu comptes sur Telegram
+- Un groupe fait l'essentiel des clics et des demandes, à 10 clics par jour — ce service mérite peut-être sa page — test de page « page service » (M3)
+- Conversion à 10 % et plus — le site est excellent — tu n'y touches pas : le levier, c'est le volume
+
+Le test A/B : comment ça marche
+Changer ton site un jour et regarder le lendemain, c'est de la variance : un jour à 3 demandes, un jour à 0, sans rien changer. Le test A/B règle ça. La moitié des visiteurs voit la version A (l'actuelle), l'autre moitié la version B (la nouvelle), sur la même période, avec la même pub. Si B fait mieux sur assez de visites, ce n'est plus le hasard : c'est la page.
+LE PARTAGE 50/50, DEPUIS LES MÊMES ANNONCES : Les visiteurs arrivent par les liens que tu as déjà dans tes annonces : rien à changer dans Google Ads, pas de deuxième annonce. À l'arrivée, un petit script du haut de page tire A ou B au sort (pile ou face), et le visiteur garde sa version, même s'il revient le lendemain. Sur 200 visites, ça tombe autour de 100 / 100 : le back-office affiche la répartition et t'alerte si elle est anormale (une version cassée).
+COMMENT ON TRANCHE : Sur les contacts (formulaires + clics sur le numéro) ÷ visites de chaque version. Une version gagne quand elle a 95 % de chances d'être vraiment meilleure. Le minimum : 50 visites par version (le nombre de jours ne compte pas). Pas de gagnant à 100 visites par version : on garde A. Et chaque demande porte sa version (« A titre-prix • version B »), dans /demandes et sur Telegram.
+[Capture d'exemple du back-office : test « titre-prix », 20 jours, répartition A 48 % · B 52 % ; « Le minimum est atteint, mais ce n'est pas encore tranché. B est devant à 72 % — il faut 95 %. Laisse tourner. » Chiffres d'exemple.]
+
+SORTE DE TEST — CE QUI CHANGE — QUAND — COMMENT C'EST FAIT
+- Petit test — UN élément : le titre, le bouton principal, la photo du haut, les tuiles ou la phrase du formulaire, la barre du bas — dès le lancement du site, quel que soit le volume — A et B dans la même page
+- Test de page — la même base, avec des blocs en plus ou en moins : une page plus courte contre la page actuelle, ou une page centrée sur un service contre la page classique — le groupe d'annonces concerné fait 10 clics de pub par jour minimum — page courte : dans la même page ; page service : une page à part, pour les visiteurs de ce groupe seulement
+
+La règle d'or : un seul changement à la fois (le plus gros piège)
+Deux versions qui n'ont plus rien à voir : tu sauras qu'une page marche mieux, mais pas pourquoi. Le but, c'est de comprendre, test après test, ce qui fait convertir ton site.
+• En changeant tout d'un coup, tu peux rater la meilleure combinaison : peut-être que l'ancienne photo avec le bouton passé en jaune était la meilleure. Donc d'abord la photo : mieux, on garde, sinon on laisse. Ensuite le bouton. Ensuite la phrase.
+• Seule tolérance : deux changements très proches peuvent partir ensemble (la couleur de fond et les photos, par exemple).
+• Le seul cas à part : un site pas encore lancé. Lance-le directement avec deux versions totalement différentes (une très détaillée, une ultra courte), comme on lance deux zones : si ta seule version était la moins bonne, tu ne l'aurais jamais su. Puis tu optimises la gagnante, un changement à la fois.
+Combien de temps ça prend (50 visites par version) : 50 visites par version, c'est le strict minimum : le kit ne tranche pas avant. Si aucune version n'est nettement devant, laisse tourner jusqu'à 100 par version ; toujours rien, on garde A. Le premier jour, 2 visites sur A, 2 sur B et une demande sur B, ce n'est pas « B gagne » : c'est de la chance.
+• À 10 € par jour (= 10 clics), 50 visites par version, c'est environ 10 jours ; à 20 € par jour, deux fois plus vite.
+• D'où la règle : quand une zone commence à marcher, on ne s'éparpille pas, on lui met plus de budget. Plus de volume, plus de data, on l'optimise plus vite.
+TEST DE PAGE : LA BASE RESTE LA MÊME. On ne réécrit pas les textes, on ne change pas la charte, on ne touche pas au formulaire. On ajoute ou on enlève des éléments (des sections, une preuve, une FAQ), ou on recentre la même page sur un service (titre, photo, boutons de ce service). Sinon, si B gagne, tu ne sais pas pourquoi : la lecture ne vaut rien. Et un petit test peut finir sans gagnant : on garde A, rien de perdu, il ne coûtait rien.
+
+Mettre la version B en route, et vérifier (prompt M3)
+1. M3 vérifie les garde-fous : aucun test en cours, une seule idée, la même base pour un test de page, 10 clics par jour sur le groupe. Sinon il s'arrête et t'explique.
+2. Il installe le test : le bloc de tête qui tire A ou B, la version B (dans la page, ou la page service à part), sans toucher à A.
+3. Il vérifie en local : ?ab=A doit montrer l'ancienne version à l'identique, ?ab=B la nouvelle ; le formulaire marche dans les deux ; une demande de test porte bien la pastille « version B ».
+4. Il note le test dans CLAUDE.md (le garde-fou) et TESTS-AB.md (le journal), puis met en ligne.
+5. Toi, en ligne, dans une fenêtre privée : ton-site/?ab=A puis ton-site/?ab=B (avec ?travaux=… pour une page service). Puis /demandes#stats : le test apparaît dès les premières visites, avec sa répartition.
+6. Ensuite, tu ne touches plus à rien jusqu'au minimum (50 visites par version), et tu tranches avec M4.
+LES GARDE-FOUS PENDANT UN TEST : Rien ne bouge sur le site tant qu'un test tourne. Le fichier CLAUDE.md de ton site le rappelle à Claude : il refuse toute modification d'une page et toute remise en ligne tant que le test n'est pas tranché (sauf un bug qui empêche d'envoyer une demande). Et si le site est quand même remis en ligne pendant le test, le back-office l'affiche avec la date : les chiffres d'avant et d'après ne se comparent plus. Une idée par test : M3 refuse un petit test qui change plusieurs éléments, et un test de page qui réécrit les textes.
+
+Quoi tester, dans cet ordre (le prompt M2 choisit selon ta fuite principale et ton volume ; voici les idées, chacune avec un A et un B)
+1. Le titre du haut — petit — A : « Élagage à Belfort et alentours » — B : « Élagage dans tout le Territoire de Belfort : obtenez un prix en 2 minutes »
+2. Le bouton principal — petit — A : « Demander un devis » — B : « Recevoir mon devis gratuit »
+3. La photo du haut — petit — A : photo générée — B : vraie photo avant/après de l'artisan, ou un paysage reconnaissable du département
+4. La preuve — petit — A : avis plus bas dans la page — B : la note Google et 2 avis juste sous le formulaire
+5. Les tuiles du formulaire — petit — A : des verbes : « Élaguer un arbre » — B : des noms de service : « Élagage »
+6. La phrase du formulaire — petit — A : « Étape 1/2 · 30 secondes » — B : « Remplissez le formulaire pour obtenir un prix en deux minutes »
+7. Les questions de la 2e étape — petit — A : une ou deux questions à boutons avant le téléphone — B : le téléphone et le code postal tout de suite
+8. La barre du bas (mobile) — petit — A : « Devis gratuit » — B : « Appeler » + « Devis »
+9. La page service — de page — A : la page principale, titre adapté par ?travaux= — B : la même page recentrée sur le service qui a pris le dessus
+10. La longueur — de page — A : la page actuelle — B : les mêmes textes, en plus court : titre, formulaire, preuve, avant-après
+• Petit test dès le lancement ; test de page à 10 clics par jour minimum sur le groupe d'annonces, avec la même base.
+• Verdict au minimum à 50 visites par version ; sans gagnante à 100 visites par version, on garde A.
+• Jamais de pop-up, de bandeau de cookies ajouté, d'outil de mesure externe (Clarity, Hotjar...) : ils coûtent des demandes.
+• Jamais de faux avis, de fausse urgence, de promesse que l'artisan ne tient pas, de « partenaire ».
+• Le site n'est jamais une raison d'attendre : la campagne tourne, l'artisan se close. Le test, c'est en plus.
+[début coupé] … titre d'abord : un seul mot peut faire exploser la conversion, ou la casser. Pour le bouton, la couleur se teste aussi (jaune ou vert, pour qu'il ressorte). Les avis, eux, ne se testent pas : avec de la preuve, c'est toujours mieux. Dès que ton artisan est closé, récupère ses avis et mets-les. Le rythme : un changement, on laisse tourner, on garde ou on jette, on passe au suivant. En boucle : c'est la répétition qui paie. Chaque test fini va dans TESTS-AB.md (le journal du site, tenu par Claude) : ce qu'on a changé, les chiffres, ce qu'on en retient.
+
+DIT EN MARGE DU COACHING, ET QUI COMPTE
+• Zoome par groupe avant de couper. 250 € pour 5 demandes, 50 € la demande : à la limite. Mais un groupe avait mangé 130 € pour une demande ; les quatre autres demandes revenaient à 25-30 € pièce. Une excellente campagne, faussée par un groupe.
+• Une campagne saine, on n'y touche pas (13 % de CTR, 1re demande pour 18 €) : le seul focus, c'est trouver l'artisan.
+• Entraîne-toi sans griller tes cartouches : setting et closing sur des métiers que tu ne cibleras jamais (serruriers, plaquistes : pas des élagueurs d'une autre région, tu gênerais un membre). Enregistre tes appels pour te réécouter.
+• Un artisan débutant ? Pose-lui le calcul d'un gros chantier type (gazole, déplacement, location, plus le prix de la demande). Prêt à rogner un peu sa marge pour se développer : oui. Il rechigne : au suivant.
+
+Écrire et montrer : copywriting, images, cohérence
+Les mots
+• Écris pour la grand-mère perdue avec son téléphone, pas pour un expert marketing. Le titre répond à : quoi, où, en combien de temps.
+• Les mots de la recherche dans le titre : si les gens tapent « prix », la page parle de prix. Si tu cibles un département, le titre dit « dans tout le [département] ».
+• « On se déplace », jamais « un élagueur de votre secteur », « artisans partenaires » ou « mise en relation » : tu es l'entreprise.
+• La promesse au-dessus de la ligne de flottaison : « Déplacement et devis gratuits sous 24 h ».
+• Un verbe sur chaque bouton : « Recevoir mon devis gratuit », pas « Envoyer ».
+• Relis chaque phrase que Claude écrit : ton avis compte moins que tes chiffres, mais une phrase fausse, ça se voit.
+Les images
+• Les vraies photos de l'artisan (avant/après, en action) battent toutes les images générées. Demande-les au closing.
+• La photo du haut = le service cherché : celui qui tape « dessouchage » voit une souche, pas un grimpeur.
+• Le département : un paysage ou une rue reconnaissable rassure (« ils kiffent, les gens de chez eux »).
+• Légères : format webp, la photo du haut chargée en premier, les autres au fil de la page.
+• Jamais de faux avis, de fausse urgence, de prix barrés ou de logo de label inventé.
+LA CHAÎNE DE COHÉRENCE : Mot-clé → titre de l'annonce → titre de la page → photo du haut → boutons du formulaire → message de merci. Chaque maillon reprend le précédent. Plus ça se ressemble, plus Google paie le clic moins cher (niveau de qualité) et plus le visiteur se sent au bon endroit.
+
+Les réflexes de la revue des sites (12 novembre, sur mobile)
+• Le mobile d'abord. Tes visiteurs sont sur téléphone. Un site superbe sur PC peut être cassé sur mobile par une petite modif. Avant chaque mise en ligne : clic droit → Inspecter → icône téléphone → un iPhone.
+• Sans scroller, tout est visible : le titre, la preuve, le début du formulaire. Pas de bandeau qui cache le formulaire.
+• Les bannières qui ne servent à rien, on les vire. Le bandeau de cookies aussi : il se colle sur la barre du bas et la cache.
+• Le test de la grand-mère : la dame de 70 ans, sans ses lunettes, arrive-t-elle à lire ? Sinon, on agrandit.
+• Moins il y a à lire, plus les gens passent à l'action. Les pavés de titre, la liste des villes, un deuxième numéro en haut : autant de tests de suppression.
+• Le bouton principal est l'élément le plus visible (jaune ou vert) ; les autres appels, plus discrets.
+• Une phrase d'appel précise au-dessus des services : « Votre devis commence ici. De quoi avez-vous besoin ? », avec une flèche vers les cases (sinon certains les prennent pour de simples images). Envoie une capture à Claude et demande la phrase adaptée : « mets un call to action » tout court donne un « cliquez ici ».
+• Ce qui intéresse le plus les gens, c'est leur argent : l'info sur le prix ou le devis gratuit, on la remonte.
+• Des photos qui respirent : colorées, le gars au travail, au bon format pour le mobile. Mais la photo « pas ouf » peut rassurer davantage : c'est le test qui tranche. Pour générer : Nano Banana de Google, sur Flow (flow.google), 4 images d'un coup.
+• Le crédit d'impôt de 50 % : seulement si l'artisan est déclaré en services à la personne (attestation à l'appui). Sinon, on l'enlève.
+LE SITE PASSÉ EN REVUE — LES PREMIERS TESTS PROPOSÉS, UN À LA FOIS
+- Paysagiste, tout tient en haut, 1re demande pour 18 € de pub — Une autre photo (un jardin), puis le bouton en jaune, puis la phrase « Remplissez le formulaire pour obtenir un prix en 2 minutes » avec une flèche.
+- Paysagiste à fond noir — Supprimer la bannière du haut. Fond vert et photos plus gaies (proches, testables ensemble). Bouton devis en jaune, sur une ligne.
+- Site avec avis et titre forts — Supprimer la partie du haut pour remonter le formulaire, puis la liste des villes, puis tester sans le numéro.
+- Calvados (l'exemple) — Sa campagne tourne grâce à son site : le jaune guide l'œil. Les tests valent aussi pour les pages intérieures (images au lieu d'icônes, avis Google en haut).
+- Élagage, superbe sur PC — Parcours mobile cassé par une modif vérifiée sur PC seulement. Descendre le numéro du haut, raccourcir le titre en pavé, remonter l'info qui parle d'argent.
+- Élagage, belle photo sur PC — Virer le bandeau cookies, une photo pensée pour le mobile (le gars dans l'arbre), puis le titre, le jaune, le formulaire.
+- Site très complet — Descendre le numéro pour mettre le focus sur le formulaire, afficher la barre d'étapes avant le clic sur un service, tester une version beaucoup plus courte.
+Léo voit les tests A/B de tout le monde : un changement qui gagne chez plusieurs d'entre vous passera dans le modèle de site, pour tous les futurs sites.
+
+Pages par service : seulement avec du volume
+D'ABORD : C'EST QUOI, ?TRAVAUX= ? Ce n'est pas une page de plus. Chaque groupe d'annonces envoie sur la même page, avec un mot au bout de l'adresse : ton-site.fr/?travaux=taille-de-haies. Ce mot fait deux choses : le titre du haut prend le nom du service (« Taille de haies dans tout le ... ») et sa tuile passe en premier ; et le site sait de quel groupe vient la visite (le tableau « Par groupe d'annonces »). Une seule page, qui s'adapte à la recherche.
+Une page par service, c'est autre chose : une page à part, centrée sur un service (taille-de-haies.html). Ça a l'air tentant pour tout le monde. En dessous de 10 clics par jour par groupe d'annonces, ça ne sert à rien : il n'y a pas assez de volume, la lecture serait faussée, et ?travaux= fait déjà l'essentiel. Deux cas seulement :
+CAS 1 : UN GROUPE PREND LE DESSUS. Ta campagne a une seule page d'arrivée, et un groupe d'annonces fait l'essentiel des clics et des demandes (les autres ne rapportent plus), avec au moins 10 clics par jour. On ne crée pas la page « au feeling » : on fait un test de page « page service » (prompt M3). Les visiteurs de ce groupe sont partagés entre ta page actuelle et la même page recentrée sur le service ; les autres ne voient rien. Si la page service gagne, on la garde (M4 te donne la manip pour pointer les annonces du groupe dessus).
+CAS 2 : GROS BUDGET, PLUSIEURS SERVICES. Tu lances une campagne avec plusieurs services et un budget assez gros pour que chaque groupe reçoive au moins 10 clics par jour. Alors chaque groupe a sa page dès le départ (prompt M5), et ses annonces pointent dessus. Les groupes sous 10 clics restent sur la page principale avec ?travaux=. Ensuite, une page nettement sous les autres devient la candidate d'un petit test.
+Pourquoi pas tout de suite : avec 10 clics par jour sur toute la campagne, un groupe en reçoit 1, un autre 3, un autre 4. C'est dilué, et il faut cinq fois plus longtemps pour lire quoi que ce soit. Et jamais de bascule directe (« ce groupe marche, je lui fais sa page ») : la page dédiée peut faire moins bien que l'ancienne. Elle passe toujours par un test contre la page actuelle.
+GROS BUDGETS : PLUSIEURS TESTS EN MÊME TEMPS. Si chaque groupe reçoit au moins 10 visites par jour, on pourrait tester une chose différente par groupe contre la même version A : A/B sur l'élagage (le titre), A/C sur l'abattage (le bouton), A/D sur la taille de haies. Trois tests à la fois au lieu de six semaines. Le kit lance aujourd'hui un test à la fois : pour ça, demande à Léo avant de te lancer.
+
+Les prompts du kit, et les garde-fous
+- M2 • Lire mes stats — dès 50 clics de pub — avec ton fichier de stats : la fuite principale, et LE test à lancer, adapté à ton volume
+- M3 • Lancer un test A/B — quand M2 le dit — vérifie les garde-fous, installe A et B, vérifie les deux, note le test, met en ligne
+- M4 • Le verdict — minimum 50 visites par version — applique les règles, garde la gagnante, enlève l'autre, libère le site, propose le test suivant
+- M5 • Pages par service — gros budget, plusieurs services — une page par groupe à 10 clics par jour minimum, et la manip des URL finales
+Comment on s'en sert : tu ouvres le fichier dans le Bloc-notes, tu remplis MES VARIABLES en haut, tu enregistres, tu ouvres Claude Code dans le dossier de ton site, tu glisses le fichier (et ton fichier de stats pour M2 et M4) et tu écris : « Suis les instructions du fichier joint. »
+LE GARDE-FOU
+• Un seul test à la fois sur tout le site, une idée par test.
+• Pendant un test, on ne touche plus au site (CLAUDE.md le rappelle à Claude, le back-office signale toute remise en ligne), ni aux mots-clés, zones et annonces. Le budget peut bouger : c'est pareil pour A et B.
+
+Kit Mesures & Tests A/B • coaching n°8 du 12 novembre 2026, complété avec les conseils donnés en direct (replays dans l'onglet Replays). Dans le zip : ce guide, les prompts M2 à M5 (.txt) et le LISEZ-MOI. Les mesures et le garde-fou CLAUDE.md sont dans le pack du site (étape 2).
