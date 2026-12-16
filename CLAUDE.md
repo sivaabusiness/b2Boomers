@@ -17,6 +17,10 @@ Fichiers de connaissances :
   annonces, site P7, négatifs, conversions, où cliquer, routine).
 - connaissances/analyser-une-campagne.md : PDF « Analyser une campagne » + prompt A1 (= P1) : l'audit en 8 étapes,
   lecture fine (taux d'impressions, rouge, CPC payé), symptôme → action, artisans. Originaux dans connaissances/sources/.
+- connaissances/atelier-ads-direct-2026-10-25.md : atelier live de Léo du 25/10 (prompts L1-L4, personnalisateurs,
+  enchères par commune de l'Atlas, négatifs « dans le vent », taux d'impressions RR, prospection artisans). Le plus ancien :
+  les documents du 07/11 gagnent. Écart ouvert : ajustements Atlas par commune repoussés au P5 alors que Léo et le skill
+  les veulent dès le lancement.
 
 ## Le modèle
 - Site de demandes de devis allopaysagisteartois.fr + campagne Google Ads « Paysagiste Artois »

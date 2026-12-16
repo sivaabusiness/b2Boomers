@@ -1,0 +1,77 @@
+Ressource de Léo « Atelier Ads en direct » — session du 25 octobre 2026.
+Collée par l'utilisateur dans la conversation Claude le 16/12/2026 (texte issu d'une capture, coquilles d'OCR laissées telles quelles,
+le tableau des 4 prompts est remis en lignes).
+
+Ta campagne ne dépense pas, ou tu vois du rouge « enchère insuffisante » ? C'est ici.
+
+Optimiser sa campagne en direct : personnalisateurs, zones, négatifs, et lire son compte
+Ce qu'on a fait ensemble sur les campagnes, remis dans l'ordre : les 4 prompts de la session (où ils sont, quoi dire à Claude), les personnalisateurs qui mettent la ville de la personne dans le titre, les enchères par zone selon l'Atlas, les négatifs qui évitent de payer dans le vent, puis la lecture des comptes en live : le rouge « enchère insuffisante » qui est un bon signe, la campagne qui ne dépense pas, le taux d'impressions sur le Réseau de Recherche, quand couper une zone. A la fin : le site avant de lancer, les artisans, les devoirs.
+
+LA RÈGLE, AVANT TOUT
+Cette session, on a changé plusieurs choses d'un coup dans le compte. C'est exceptionnel: ce sont des réglages qui ne peuvent qu'apporter du plus, et on les a faits ensemble. Le reste du temps: jamais plusieurs changements à la fois, un changement tous les 3 jours grand maximum, et avec vos petits budgets, plutôt plus que 3 jours. Sur si peu de volume, un jour ne veut rien dire : c'est de la variance. Après les optimisations de la session : 3 jours sans rien toucher.
+
+Les 4 prompts de la session, et comment on les lance
+Dans l'espace → Ressources (pas le parcours) → l'outil rouge « Prompts session optimisation Google Ads » (ce n'est pas « Prompts de campagne P1 à P7 »). Tu dézippes, tu donnes le fichier à Claude dans le dossier où tu travailles d'habitude (celui du pack), et tu lui dis quel prompt lancer. À chaque prompt, il te rend une commande à appliquer dans le terminal (la petite flèche à côté suffit, sinon copier-coller dans PowerShell). Vérifie en bas de ta conversation que tu es en mode automatique (pas manuel), sinon il te redemande la permission à chaque pas et reste bloqué.
+
+L1 — Etat des lieux (lecture seulement). Ce qu'il fait : lit ton compte : tes chiffres, tes titres, tes zones, et la liste des termes de recherche hors sujet sur lesquels tu es sorti, avec ce que ça t'a coûté. Ce que tu lui dis : « Fais le L1. » Puis : « montre-moi combien j'ai dépensé dans le vent. »
+L2 — Personnalisateurs. Ajoute dans tes titres l'insertion de la ville de la personne (et du mot-clé), et peut ajouter des conditions par appareil. « Fais le L2 : ajoute les personnalisateurs de ville, et aussi une condition mobile / PC. »
+L3 — Zones de l'Atlas. Monte les enchères sur les communes recommandées (+15 %, +20 %...), exclut celles qu'il faut exclure. Tu lui colles les recommandations de ta zone (section 3) : « voici les infos, fais le L3. »
+L4 — Négatifs. Trie les termes hors sujet et les ajoute en mots-clés négatifs (lister ne suffit pas). « Fais le L4 : exclus-les en négatifs avant que je relance. Et ne me raconte pas ta vie. »
+Pas lancé ta campagne encore ? Fais quand même L1 à L4 sur ta campagne préparée : tu lanceras avec de meilleurs résultats. Tu arrives en retard ? « Donne le zip à Claude, déroule les prompts un par un ; pour le L3, regarde le replay. »
+
+Les personnalisateurs : la ville de la personne dans ton titre
+Tes titres citent 2-3 villes. Il y en a 60 dans ton département. Avec l'insertion de lieu, Google écrit lui-même, dans le titre, la ville où se trouve la personne qui cherche : quelqu'un dans un village voit son village. Résultat : un meilleur CTR, parce qu'on clique sur ce qui nous ressemble. C'est ce que fait le L2, tout seul.
+On peut aussi mettre des conditions : sur mobile, un titre « Appelez-nous maintenant » ; sur PC, « Remplissez le formulaire ». Des annonces vraiment dynamiques.
+ET LE SITE, DU COUP : Si ton titre de site liste trois villes, il prend de la place pour rien et repousse le formulaire vers le bas. Mets plutôt « dans tout le [département] » et, en petit dessous, les villes. Les annonces, elles, ciblent déjà la ville de la personne grâce aux personnalisateurs.
+Pour voir le résultat : Google Ads → Annonces → ton annonce : les titres marqués « localisation » changent selon l'endroit. Le score d'efficacité « moyen » suffit : on ne se casse pas la tête avec ça.
+
+Les enchères par zone, avec l'Atlas : le réflexe à chaque lancement
+C'est l'étape que presque tout le monde avait zappée (le skill aurait dû la faire seul). Espace → Atlas → ta zone (ou Zones → ta zone → Recommandations, ça t'y ramène). Tu copies tout le bloc de recommandations, du cadre noir « à cibler en priorité » jusqu'aux exclusions (juste avant les courbes), tu le donnes à Claude avec « fais le L3 ». Ou tu télécharges la fiche de la zone, c'est pareil.
+• Ce que ça fait : sur chaque village recommandé, il monte ton enchère (+15 %, +20 %...) ; les quartiers à exclure (HLM pour l'élagage, par exemple) sont exclus. Tes clics sont plus qualifiés, ton argent mieux réparti, tu sors au bon endroit.
+• Pourquoi on le sait avant d'avoir dépensé : les recommandations sont basées sur l'avatar client (maisons, parc ancien...). En Google Ads classique, on met des centaines d'euros à découvrir quelle commune convertit. Ici, c'est déjà là. Et ce n'est pas le même profil selon le métier : pour la couverture, ce sont les villages à 90 % de maisons d'avant 1990, les toitures qui lâchent.
+• Le réflexe : à chaque nouvelle campagne, fiche de zone → L3, avant de lancer.
+SI TU AS DÉJÀ UN ARTISAN CLOSÉ : Tu sais exactement où il se déplace. Dis à Claude : « compare avec mes zones actuelles, n'ajoute pas de communes qui étaient exclues. » Sinon il ajouterait une ville recommandée où ton artisan ne va pas, et tu paierais des demandes pour rien.
+Petite zone (2 000 recherches par mois, un coin à 500) : pas grand-chose à en faire au-delà d'un forfait de 3-5 demandes. Grande zone où l'artisan ne couvre qu'une partie : un deuxième abonnement avec un deuxième artisan sur l'autre moitié, il y a de quoi faire.
+
+Lire une campagne qui tourne (le cas vu en live)
+• Groupes d'annonces sains = aucun ne bouffe tout le budget. Le dessouchage sera toujours plus faible (moins de demandes), mais 45 % de CTR dessus : personne n'enchérit, ce sont des demandes faciles.
+• Conversions par mot-clé (clique sur « Conversions » en haut du tableau) : les deux mots-clés qui ont converti avaient coûté 4 € et 1 €. Ça vaut le coup, mais pas assez dépensé pour décider quoi enlever.
+• 130 € pour 2 demandes là où d'autres font 3 demandes pour 50 € : si ton budget pub est ric-rac, coupe la zone [texte coupé sur la capture]
+
+Lancer, zones, niches, artisans : ce qui s'est dit entre les écrans
+• « Comment je sais si ma campagne est prête ? » Lance-la. Tu ne sauras pas si elle est optimisée sans stats. Au bout de 2 jours elle ne dépense pas → enchères trop basses. 3 jours, 50 € et pas de demande → tu attends encore. Plus vite c'est activé, mieux c'est.
+• Petit volume (budget jamais dépensé malgré des CPC élevés) = pas assez de recherches. Ajoute des services : les artisans font souvent couverture, paysagisme, élagage... Un mix de métiers l'arrange. Avec 10-15 €/jour, par contre, ne dilue pas ton budget sur 6 services : garde les 4 principaux ; ajoute un groupe seulement si tu ne dépenses pas ton budget.
+• Gros chantiers (paysagistes : deux-trois semaines par chantier) : moins de demandes, mieux qualifiées, vendues plus cher ; ou plusieurs artisans qui en prennent moins. Un forfait de 10 par mois en gros chantiers, le gars sera blindé.
+• Un seul compte Google Ads au début, pour toutes tes villes. Plusieurs comptes, c'est quand tu as beaucoup de clients et que tu ne veux pas tous tes œufs dans le même panier.
+• Ciblage : trois villes à 20 km autour laisse des trous au milieu. Prends le département, ou pars du point GPS central. Une heure de route, ça va.
+• Les artisans : Maps est la solution de facilité ; si tu crois avoir séché la zone, il y en a 10-15 de plus sur les Pages Jaunes, les annuaires, Instagram (« élagage + ville » : des petits comptes de jeunes qui accrocheront). Et ne te jette pas sur le premier : appelle plusieurs gars, choisis avec qui tu bosses. On a le luxe de choisir nos clients ; on n'est pas des mendiants.
+• Au téléphone, appuie : ils ne se rendent pas compte de la valeur en 5 minutes, entre deux chantiers. Répète 3-4 fois s'il faut ; l'ampoule s'allume à la quatrième. Un prospect qui ne répond pas : « on avait un rendez-vous, je peux pas me permettre que ça périme, dispo ce soir ? sinon je trouve quelqu'un d'autre » → rappel dans les 5 minutes, closé. « J'ai déjà essayé, on me vendait 20 € la demande » → « pourquoi t'as arrêté avec lui ? » Si c'était vrai et que ça marchait, il n'aurait pas arrêté.
+• Le site avant de lancer : les encadrés « déplacement et devis gratuits sous 24 h » qui sautent aux yeux, oui. Les avis « exemple » et les réseaux sociaux bidons, non : vire-les avant de lancer, tu en auras sans avis. Pas de fausse fiche Maps pour contourner Claude : fais les choses proprement, les vrais avis ne sont pas durs à avoir.
+
+CE QUE LÉO A LANCÉ LE MÊME JOUR, POUR VOIR
+Trois campagnes débarras de maison sur un vieux compte : 22 € dépensés le premier jour, CPC autour de 3 €, Dijon qui prend tout, le Gard qui dort. Titres avec insertion de ville. Un tunnel qui a l'air de 3 questions et en pose dix, avec des messages qui rassurent en chemin (« ce qui se revend est déduit du prix »), et des photos demandées à la fin pour faire baver l'artisan. Une heure la veille à se faire passer pour des clients pour comprendre les prix. Et une demande « syndrome de Diogène » (5 000 € minimum, payé par l'assurance bailleur) compte double dans le forfait : certaines niches se vendent avec des valeurs par type de demande, pas au compte-gouttes.
+
+Les négatifs : l'argent parti dans le vent, et l'effet boule de neige
+Tu as 150 mots-clés dans ta campagne et tu crois sortir dessus. Non : Google te sort sur des termes de recherche « proches », et la moitié, c'est de la merde (emploi, marques, matériel...). Un membre : 191 termes sortis en quelques jours. Ce qu'il a coûté : 1,26 € sur 27 € dépensés, soit 5 % du budget. Un autre : 11 € sur 30 € au quatrième jour. Sur deux ans et 10 clients, 10-20 % de budget perdu, c'est le prix d'une voiture.
+C'est exponentiel : un mauvais mot-clé t'en ramène 3 le lendemain et 15 le surlendemain. Plus vite ils sont éliminés, mieux c'est. Sur le compte d'un paysagiste de Léo : 4 000 négatifs accumulés.
+COMMENT, CONCRÈTEMENT
+• Le L1 te sort la liste. Dis bien à Claude de les AJOUTER en négatifs (L4) : sinon ils sont juste listés et ça ne sert à rien.
+• Demande-lui aussi « combien j'ai dépensé dans le vent » : ça motive.
+• Tu peux ajouter des négatifs avant même de lancer la campagne, pour partir propre.
+• On ne nettoie pas une fois pour toutes. Une à deux fois par semaine, régulièrement. Une fois par mois, tu crames de la thune.
+• Campagne qui vient de démarrer et « zéro négatif à ajouter » : normal, pas encore de data, laisse 2-3 jours.
+
+Lire son compte en direct : ce qu'on a vu sur les écrans
+Le rouge « enchère insuffisante pour la première page » est un BON signe
+• Mots-clés → colonne État. Si tu n'as pas ce message rouge, Google te fait surpayer tes clics. Il veut te faire payer plus cher ; on peut très bien avoir du clic sans être à « son » prix. Preuve : un membre avec des CTR énormes alors qu'il est largement sous la limite annoncée.
+• Si rouge partout MAIS très peu d'impressions et budget du jour pas dépensé → là, tes enchères sont vraiment trop basses : tu montes (ci-dessous).
+La campagne qui ne dépense pas son budget
+• Symptômes : 10 €/jour, hier 5 € dépensés, aujourd'hui 1 € ; ou 8 impressions en une journée.
+• La manip, à la main : Mots-clés → coche la case en haut pour sélectionner tous les mots-clés (attention si tu as deux campagnes : va d'abord dans la bonne) → barre bleue « Modifier » → « Modifier les enchères au CPC max » → 1,80 (une virgule, pas un point) → Appliquer. Demain tu dépenses tes 10 €. Sinon, tu remontes à 2 €. Dans une zone peu chère (la Somme), 1,10 suffit pour commencer.
+• Vérifie la stratégie d'enchères : campagne → roue des paramètres → Stratégie d'enchères = CPC manuel. Google affiche « vous risquez de moins bonnes conversions en définissant les enchères manuellement » : il te dit « laisse-moi faire, je vais juste te faire payer tes clics trois fois plus cher ». Tu fermes.
+• Tu ne vois pas les colonnes CPC ? Tu es en mode artisan : Paramètres (en haut à droite) → mode Expert. Sinon, demande à Claude à combien sont tes enchères et de les monter.
+• Au tout début, Léo met des CPC un peu hauts pour que ça démarre, quitte à griller un ou deux jours de budget, puis il redescend. Une campagne met souvent 2-3 jours à vraiment dépenser (jour 1 presque rien, jour 3 les demandes). Un jour de tempête, Google dépense plus : il a compris que ça demandait.
+Le taux d'impressions sur le Réseau de Recherche : l'indicateur que presque personne ne connaît
+• Mots-clés → Colonnes → cherche « RR » (en anglais : Search impression share) → Appliquer. La colonne arrive tout à droite.
+• Il dit sur quelle part des recherches réelles de ton marché ton annonce s'affiche. À 34 %, tu captes un tiers de la demande : tu pourrais dépenser 3 fois plus, et si tu fais 10 demandes avec un tiers, la zone peut en donner 30. À 85 %, il n'y a plus rien à capter : la zone est petite, pas ta campagne.
+• C'est propre à ta campagne, bien plus précis que le « zone épuisée à partir de X €/jour » de l'Atlas, qui est calculé sur l'enchère de base. À regarder quand tu as vraiment dépensé du budget.
