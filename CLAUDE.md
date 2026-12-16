@@ -14,23 +14,39 @@ campagne/JOURNAL_CAMPAGNE.md (le lire au début de chaque session, dernières li
     Autorisation photos/logo/avis PAS signée : rien de JS sur le site tant qu'elle ne l'est pas.
   - Prix d'une demande de tonte : à fixer avec eux (elle rapporte moins à l'artisan).
 
-## Règles de décision (Ads)
-- Coût par demande maximum = la moitié de ce que paie l'artisan (élagage 63 €, JS ~93 €).
-- Un seul changement à la fois par groupe ; 72 h sans toucher après un changement de titres/enchères
-  (les négatifs et les corrections de liens cassés restent permis).
-- Groupe qui convertit mais un peu trop cher → baisser les enchères (−15 à −20 %).
-  Groupe qui ne convertit presque pas alors que d'autres convertissent et manquent de budget → pause.
-- Juger un groupe sur le coût par demande (appels compris), pas sur le CTR ni le CPC.
-- Seuil pour juger : dépense ≈ 2 × coût par demande maximum (élagage : 120 €).
-- Avant de conseiller, vérifier : qui achète ces demandes, le coût par demande, les recherches tapées
-  (termes.py), l'accord annonce / page d'arrivée.
+## Règles de décision (Ads) — la référence, c'est le skill de Léo
+- LIRE AVANT TOUT CONSEIL Google Ads : B2Boomers/Pack_B2Boomers/google-ads-locale/references/pilotage-campagne.md
+  (pack 2.8.0, coachings de Léo). En cas de différence avec ce fichier ou avec mes habitudes, LE SKILL GAGNE.
+  Si les chiffres du compte contredisent une règle du skill, le dire à l'utilisateur, ne pas trancher seul.
+- L'essentiel : un changement puis 72 h (négatifs exceptés) ; enchères +20-30 % maxi, jamais ×2 ;
+  accélérer = +5 €/jour de budget (plafond tapé tous les jours ou artisan closé), jamais +10 € d'un coup ;
+  100 clics avant toute décision d'enchère, 10-15 VRAIES demandes avant P5 ; 3-4 groupes maxi.
+- Couper (pause, jamais supprimer) : > 60 € sans demande ; 1 demande puis 100-150 € sans la 2e ;
+  > 50 € la demande ; une semaine sans demande. L'argent libéré va dans ce qui marche (+5 €).
+- Repères : CTR < 7 % mauvais, < 10 % = titres à retravailler (P3), 15-25 % très bon ;
+  conversion 2-3 % correct, 10 %+ très bien ; coût par demande 20-40 € normal, > 50 € on coupe.
+- Vraies demandes = formulaires + appels reçus (Telegram, /demandes). Un clic sur le numéro n'est PAS
+  une demande ; la conversion « clic sur le numéro » doit être secondaire (P6).
+- Négatifs (P4) 2 fois par semaine, avec ET sans accents. « prix », « tarif », « combien », « devis gratuit »
+  ne sont PAS des négatifs.
+- Ne jamais comparer la campagne à d'autres (autres membres, « prix du marché »). Jamais une recommandation Google.
+- Titre épinglé n°1 = service + {LOCATION(City):…}, pas de ville en dur, ≤ 25 caractères.
+- Avant de conseiller, vérifier aussi : qui achète ces demandes, et l'accord annonce / page d'arrivée.
+
+## Écarts connus avec le skill (décidés avec l'utilisateur, à garder en tête)
+- Les annonces mènent aux pages de service (le skill dit : accueil ?travaux=). Gardé car la page Clôture
+  convertit à ~9 % et l'accueil à 0 sur 13 visites de pub. Les liens annexes vers les tunnels devis-*
+  sont contraires au skill (« jamais une page tunnel ») et à 0 demande : à corriger.
 
 ## Règles du site
 - Voir site-paysagiste-artois/CLAUDE.md (règles du kit : moteur api/ lib/ demandes.html intouchable
   sans prompt du kit, un seul test A/B, pas de faux avis ni fausse urgence, pas de pop-up ni d'outil externe).
 - Champ « nom » obligatoire pour le moteur : un test qui le retire demande un prompt du kit.
 - Trafic ≈ 12-15 visites de pub/jour : un test A/B ne peut viser que tout le site ; un test d'une seule
-  page est impossible (Léo : 10 clics/jour minimum sur le groupe). Les changements évidents s'appliquent sans test.
+  page est impossible (Léo : 10 clics/jour minimum sur le groupe). Léo : un seul changement de site à la fois.
+- Corrections P7 de Léo pas encore faites : bouton « ← Modifier » de l'étape 2 (« tunnel sans bouton retour »),
+  « Étape 1 sur 2 · 30 secondes », phrase « Remplissez le formulaire pour obtenir un prix en 2 minutes »,
+  avis juste sous le 1er écran, 1er écran « service + département » (à confirmer : la zone couvre-t-elle tout le 62 ?).
 - Les pages par service restent : ce sont elles qui convertissent (clôture ≈ 9 %) et elles servent au référencement.
 
 ## Façon de travailler
