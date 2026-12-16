@@ -15,6 +15,8 @@ Puis répondre avec la règle appliquée et le chiffre qui la justifie. Si une i
 Fichiers de connaissances :
 - connaissances/coaching-leo-google-ads.md : le document de Léo « lire, réagir, optimiser » (stades, seuils,
   annonces, site P7, négatifs, conversions, où cliquer, routine).
+- connaissances/analyser-une-campagne.md : PDF « Analyser une campagne » + prompt A1 (= P1) : l'audit en 8 étapes,
+  lecture fine (taux d'impressions, rouge, CPC payé), symptôme → action, artisans. Originaux dans connaissances/sources/.
 
 ## Le modèle
 - Site de demandes de devis allopaysagisteartois.fr + campagne Google Ads « Paysagiste Artois »
