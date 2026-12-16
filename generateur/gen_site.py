@@ -4,10 +4,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
 import artisan
 PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
-# Test A/B (None = pas de test). Allumé avec AB=1. Prévu : « phrase-etape2 » (tout le site, lancement le 23/12).
-AB_TEST = "phrase-etape2" if os.environ.get("AB", "0") == "1" else None
+# Test A/B en cours : « phrase-etape2 » (tout le site, lancé le 16/12/2026). AB=0 l'éteint (seulement pour le trancher, prompt M4).
+AB_TEST = "phrase-etape2" if os.environ.get("AB", "1") == "1" else None
 PAS_A = "<p class=\"pas\">Étape 2 sur 2 · c'est presque fini</p>"
-PAS_B = "<p class=\"pas\">Étape 2 sur 2 · 30 secondes, sans engagement</p>"
+PAS_B = "<p class=\"pas\">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>"
 AB_HEAD = ("<!-- TEST A/B : début — à retirer en fin de test (prompt M4) -->\n"
            '<meta name="ab-test" content="{t}">\n'
            "<script>(function(){{var t='{t}',cible='',pageB='',d=document.documentElement,q=location.search,v=(q.match(/[?&]ab=([AB])(&|$)/)||[])[1];if(cible&&(q.match(/[?&]travaux=([\\w-]+)/)||[])[1]!==cible)return;try{{var s=JSON.parse(localStorage.getItem('ab-'+t)||'null');if(!v)v=s&&s.v&&Date.now()-s.d<42*864e5?s.v:(Math.random()<.5?'A':'B');localStorage.setItem('ab-'+t,JSON.stringify({{v:v,d:s&&s.v===v?s.d:Date.now()}}));sessionStorage.setItem('ab',JSON.stringify({{t:t,v:v}}))}}catch(e){{v=v||'A'}}if(v==='B'&&pageB){{location.replace(pageB+q);return}}d.setAttribute('data-variante',v)}})()</script>\n"
@@ -1378,7 +1378,7 @@ def ab_prestation(h):
 
 
 def ab_phrase(h):
-    """Test « phrase-etape2 » : A = « c'est presque fini », B = « 30 secondes, sans engagement » (toutes les pages à formulaire)."""
+    """Test « phrase-etape2 » : A = « c'est presque fini », B = « 30 secondes pour obtenir votre prix » (toutes les pages à formulaire)."""
     if not AB_TEST or PAS_A not in h:
         return h
     h = h.replace(PAS_A, PAS_A.replace('<p class="pas"', '<p class="pas" data-ab="A"', 1) + PAS_B.replace('<p class="pas"', '<p class="pas" data-ab="B"', 1))

@@ -16,10 +16,11 @@
 - Mise en ligne : AB=1 python3 -I generateur/gen_site.py site-paysagiste-artois, puis vercel --prod.
 - Fin du test (prompt M4) : regénérer sans AB=1 et, si B gagne, passer la version B dans le générateur.
 
-## phrase-etape2 (prêt, désactivé — lancement prévu le 23/12/2026)
+## phrase-etape2 (EN COURS — lancé le 16/12/2026)
 - Idée n°6 / IDEES_TESTS_AB.md n°4. Fuite visée (stats du 16/12) : 29 services choisis → 6 formulaires commencés (79 % s'arrêtent à l'étape 2).
-- A : « Étape 2 sur 2 · c'est presque fini » · B : « Étape 2 sur 2 · 30 secondes, sans engagement ». Rien d'autre ne change.
+- A : « Étape 2 sur 2 · c'est presque fini » · B : « Étape 2 sur 2 · 30 secondes pour obtenir votre prix » (formulation de Léo : « 30 secondes » + promesse de prix, cohérente avec les recherches « prix »). Rien d'autre ne change.
 - Où : les 15 pages à formulaire (prestations, devis-*, devis.html), mobile et ordinateur.
-- Lancement : `AB=1 python3 -I generateur/gen_site.py site-paysagiste-artois`, mise en ligne, et « Test A/B en cours » à remplir dans CLAUDE.md du site.
+- Lancé le 16/12 (mise en ligne avec le moteur 2). Le générateur l'allume par défaut ; AB=0 pour l'éteindre (fin du test, M4).
+- 1re lecture : 23/12. Verdict au plus tôt : 50 visites par version ET 7 jours ; au plus tard le 27/01/2027 (42 jours), puis on garde A.
 - Verdict : contacts (formulaires + clics). Minimum 50 visites par version et 7 jours ; 42 jours maximum, puis on garde A.
 - À savoir : avec ~13 visites de pub par jour, seul un très gros écart sera détectable ; un résultat « pas de gagnant » est probable.

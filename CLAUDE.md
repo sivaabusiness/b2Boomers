@@ -68,6 +68,8 @@ Fichiers de connaissances :
   écrire « tout le Pas-de-Calais » serait faux.
 
 ## Règles du site
+- TEST A/B EN COURS : « phrase-etape2 » depuis le 16/12 (voir site-paysagiste-artois/TESTS-AB.md). Pendant le test :
+  AUCUN changement visible sur AUCUNE page du site (règle du kit), sauf bug qui empêche d'envoyer une demande.
 - Voir site-paysagiste-artois/CLAUDE.md (règles du kit : moteur api/ lib/ demandes.html intouchable
   sans prompt du kit, un seul test A/B, pas de faux avis ni fausse urgence, pas de pop-up ni d'outil externe).
 - Champ « nom » obligatoire pour le moteur : un test qui le retire demande un prompt du kit.
