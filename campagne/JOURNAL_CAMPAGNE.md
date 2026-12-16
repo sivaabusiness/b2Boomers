@@ -74,8 +74,7 @@ On juge sur le coût par demande, pas sur le CTR.
   creation-jardin a reçu ~un tiers des entrées de pub (47 sur 145 au 16/12) pour 2 services choisis et 0 formulaire commencé, alors que
   la même mise en page convertit sur clotures-portails (9,4 %). Groupe en pause depuis le 16/12 → test gratuit : si le taux mobile
   « service choisi » monte nettement entre le 17 et le 23/12, c'était le trafic. À lire avec les stats par page (/demandes) le 23/12.
-- Site : moteur passé à la version 2 du pack « Mets à jour mon espace » (étape 3) dans le dépôt, PAS ENCORE EN LIGNE.
-  6 fichiers du moteur (api/moteur.js nouveau, stats.js, suivi.js, lib/echo.js, lib/store.js, stats-vue.js) + vercel.json
-  (envoi des stats chaque matin). Aucune page changée, aucun réglage maison perdu (vérifié). Testé en local : formulaire OK,
-  /api/moteur = 2, onglet Stats OK. À trancher avant la mise en ligne : la v2 envoie le NOM du particulier à l'espace de Léo
-  (contraire à CLAUDE.md sans accord de l'utilisateur).
+- Site : moteur version 2 déjà préparé ET MIS EN LIGNE le 16/12 vers 19 h 45 dans une autre session (branche
+  claude/gracious-hypatia-tvrggh, ligne « Pack Mets à jour mon espace (étape 3) »). Refait ici en double : fichiers identiques.
+  Point ouvert : la v2 envoie le NOM du particulier à l'espace de Léo (si B2B_CODE_MEMBRE est posé sur Vercel), alors que
+  CLAUDE.md dit « jamais de nom de client dans un service externe » : à trancher par l'utilisateur.
