@@ -178,7 +178,9 @@ export async function lireStats(jours = 62) {
   for (let i = 0; i < jours; i++) dates.push(jourParis(new Date(Date.now() - i * 864e5)));
   const out = {};
   if (useRest) {
-    const r = await pipeline(dates.map(d => ['HGETALL', 'stats:' + d]));
+    // par paquets de 100 jours : le rapport envoyé à l'espace en lit jusqu'à 400 (api/stats.js)
+    const r = [];
+    for (let i = 0; i < dates.length; i += 100) r.push(...await pipeline(dates.slice(i, i + 100).map(d => ['HGETALL', 'stats:' + d])));
     dates.forEach((d, i) => {
       const v = r[i];
       if (!v) return;

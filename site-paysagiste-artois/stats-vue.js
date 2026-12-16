@@ -15,7 +15,8 @@
    ============================================================ */
 (function(){
   'use strict';
-  var REGLES = { visites: 50, jours: 7, confiance: 0.95, max: 42, clicsJour: 10 };
+  // (15/11, Léo : « c'est en fonction des visites ») : 50 visites par version au minimum ; sans gagnante, jusqu'à 100, puis on garde A
+  var REGLES = { visites: 50, confiance: 0.95, max: 100, clicsJour: 10 };
   var BASE = ['entree', 'vue', 'expo', 'bas', 'tel', 'f1', 'f2', 'f3', 'f4', 'ferr', 'duree', 'fin'];
 
   var CSS = [
@@ -148,28 +149,23 @@
   function verdictAB(t){
     var A = t.A, B = t.B, nA = A.expo, nB = B.expo, cA = contacts(A), cB = contacts(B);
     var jours = Object.keys(t.jours).length, pB = confiance(cA, nA, cB, nB), pF = confiance(A.f2, nA, B.f2, nB);
-    var assez = jours >= REGLES.jours && nA >= REGLES.visites && nB >= REGLES.visites;
+    var assez = nA >= REGLES.visites && nB >= REGLES.visites, bout = nA >= REGLES.max && nB >= REGLES.max;
     var v = { jours: jours, nA: nA, nB: nB, cA: cA, cB: cB, pB: pB, pF: pF, gagnant: '', texte: '' };
     var chance = Math.round(Math.max(pB, 1 - pB) * 100), devant = pB >= 0.5 ? 'B' : 'A';
     var net = pB >= REGLES.confiance || pB <= 1 - REGLES.confiance;
-    if (jours >= REGLES.max && (!assez || !net)) {
-      v.texte = '<b>' + jours + ' jours : on arrête et on garde A (l’original).</b> ' + (assez
-        ? 'Pas de différence nette : le changement n’a pas bougé tes demandes.'
-        : 'Pas assez de visites pour trancher en ' + REGLES.max + ' jours.') + ' Enlève la version B (prompt M4), puis lance le test suivant.';
+    if (bout && !net) {
+      v.texte = '<b>' + REGLES.max + ' visites par version sans gagnante : on arrête et on garde A (l’original).</b> Le changement n’a pas bougé tes demandes. Enlève la version B (prompt M4), puis lance le test suivant.';
     } else if (!assez) {
-      var reste = [];
-      if (jours < REGLES.jours) reste.push((REGLES.jours - jours) + ' jour' + (REGLES.jours - jours > 1 ? 's' : ''));
       var manque = Math.max(REGLES.visites - nA, REGLES.visites - nB, 0);
-      if (manque) reste.push(manque + ' visites par version');
-      v.texte = '<b>Test en cours — ne touche à rien.</b> Il manque encore ' + reste.join(' et ') + ' (le minimum : plus tu laisses tourner, plus la lecture est sûre). ' +
+      v.texte = '<b>Test en cours — ne touche à rien.</b> Il manque encore ' + manque + ' visite' + (manque > 1 ? 's' : '') + ' sur ' + (REGLES.visites - nA >= REGLES.visites - nB ? 'A' : 'B') + ' (le minimum : ' + REGLES.visites + ' par version). ' +
         'Pour l’instant ' + devant + ' est devant (' + chance + ' % de chances), mais à ce stade ça ne veut rien dire.';
     } else if (net) {
       v.gagnant = devant;
       v.texte = '<b>' + devant + ' gagne.</b> ' + chance + ' % de chances que ce soit vraiment mieux (contacts : A ' + pctTxt(cA, nA) +
         ', B ' + pctTxt(cB, nB) + '). Garde ' + devant + ' seule, enlève l’autre (prompt M4), puis lance le test suivant.';
     } else {
-      v.texte = '<b>Le minimum est atteint, mais ce n’est pas encore tranché.</b> ' + devant + ' est devant à ' + chance + ' % — il faut 95 %. Laisse tourner (au plus ' +
-        REGLES.max + ' jours en tout, encore ' + (REGLES.max - jours) + ').';
+      v.texte = '<b>Le minimum est atteint, mais ce n’est pas encore tranché.</b> ' + devant + ' est devant à ' + chance + ' % — il faut 95 %. Laisse tourner jusqu’à ' +
+        REGLES.max + ' visites par version (encore ' + Math.max(REGLES.max - nA, REGLES.max - nB, 0) + ').';
     }
     return v;
   }
@@ -221,7 +217,7 @@
       '<section class="bloc"><h2>👆 Les boutons cliqués</h2><p class="hint">Chaque appui sur un bouton d’action (barre du bas, boutons des sections, services de l’accueil, ton numéro), page par page. En dessous de 1 % des vues, un bouton ne sert presque à rien.</p><div class="scroll" data-z="ctas"></div></section>' +
       '<section class="bloc"><h2>🛤 Le chemin des visiteurs</h2><p class="hint">Les parcours les plus fréquents, de la page d’arrivée à la fin de la visite. Les chemins qui finissent sur ✅, ce sont tes demandes.</p><div data-z="chemins"></div></section>' +
       '<section class="bloc"><h2>📄 Page par page</h2><p class="hint">Temps sur la page = temps passé sur cette page, onglet ouvert. « Lu en bas » = la part des vues qui descendent aux 3/4 de la page. Conversion = formulaires envoyés ÷ vues de la page (les clics sur le numéro sont à part : un clic n’est pas un appel).</p><div class="scroll" data-z="pages"></div></section>' +
-      '<section class="bloc"><h2>🆎 Tests A/B</h2><p class="hint">Un test compare deux versions, 50/50, sur la durée du test (pas seulement la période choisie). Le minimum avant de trancher : ' + REGLES.visites + ' visites par version et ' + REGLES.jours + ' jours. Plus tu laisses tourner, plus c’est sûr.</p><div data-z="ab"></div></section>' +
+      '<section class="bloc"><h2>🆎 Tests A/B</h2><p class="hint">Un test compare deux versions, 50/50, sur la durée du test (pas seulement la période choisie). Le minimum avant de trancher : ' + REGLES.visites + ' visites par version. Sans gagnante, on laisse tourner jusqu’à ' + REGLES.max + ' par version, puis on garde A.</p><div data-z="ab"></div></section>' +
       '<section class="bloc"><h2>📅 Jour par jour</h2><div class="scroll" data-z="jours"></div></section>' +
       '<section class="bloc"><div class="actions">' +
         (opts.exporter ? '<button data-a="export">⬇ Télécharger mes stats pour Claude (.txt)</button>' : '') +
@@ -320,7 +316,7 @@
         noms.map(function(nom){
           var t = tous.tests[nom], v = verdictAB(t), g = gardeFous(t);
           var ligne = function(lab, fa, fb){ return '<tr><td>' + lab + '</td><td>' + fa + '</td><td>' + fb + '</td></tr>'; };
-          var av = Math.min(100, Math.round(Math.min(v.jours / REGLES.jours, v.nA / REGLES.visites, v.nB / REGLES.visites) * 100));
+          var av = Math.min(100, Math.round(Math.min(v.nA, v.nB) / REGLES.visites * 100));
           return '<div class="ab"><h3>Test « ' + esc(nom) + ' » · ' + v.jours + ' jour' + (v.jours > 1 ? 's' : '') + '</h3>' +
             '<table class="tab"><tr><th>Mesure</th><th>A (original)</th><th>B (nouvelle)</th></tr>' +
             ligne('Visites qui ont vu le test', t.A.expo, t.B.expo) +
@@ -407,7 +403,7 @@
         L.push('  Verdict de la page : ' + v.texte.replace(/<[^>]+>/g, ''));
         g.lignes.concat(g.alertes.map(function(a){ return 'ALERTE : ' + a; })).forEach(function(l){ L.push('  ' + l); });
       });
-      L.push('', 'Règles des tests : minimum ' + REGLES.visites + ' visites par version et ' + REGLES.jours + ' jours avant de trancher (plus, c’est mieux) ; verdict sur les contacts (formulaires + clics) à 95 % de chances ; ' + REGLES.max + ' jours maximum, puis on garde A.');
+      L.push('', 'Règles des tests : minimum ' + REGLES.visites + ' visites par version avant de trancher ; verdict sur les contacts (formulaires + clics) à 95 % de chances ; sans gagnante, on laisse tourner jusqu’à ' + REGLES.max + ' visites par version, puis on garde A.');
       L.push('Repères de Léo : taux de conversion (formulaires ÷ visites) 3 % = le minimum pour être rentable (en dessous, il y a une fuite à chercher), 5 à 10 % = l’objectif, 10 % et plus = excellent. Test de page : ' + REGLES.clicsJour + ' clics par jour minimum sur le groupe d’annonces.');
       return L.join('\n');
     }
@@ -433,5 +429,6 @@
     return { rendre: rendre, texte: texteExport, message: function(t){ var m = z('envoi'); if (m) m.textContent = t; } };
   }
 
-  window.StatsVue = { monter: monter, REGLES: REGLES };
+  // (15/11) les calculs servent aussi à l'onglet « Optimisation du site » de Ma route, dans l'espace B2Boomers
+  window.StatsVue = { monter: monter, REGLES: REGLES, agreger: agreger, verdictAB: verdictAB, gardeFous: gardeFous, datesDepuis: datesDepuis, contacts: contacts, pct: pct };
 })();

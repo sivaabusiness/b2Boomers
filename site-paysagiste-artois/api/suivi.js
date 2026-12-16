@@ -269,7 +269,49 @@ export function script(cfg) {
       var c = f.querySelector('[data-choisi]'); if (c) c.textContent = libelle || service;
       if (e1) e1.hidden = true;
       if (e2) e2.hidden = false;
+      f.setAttribute('data-pas', '2');   // la barre d'avancement se règle en CSS : form[data-pas="2"]
     }
+    // ── La page unique (12/2026) : tout le devis dans la carte du haut de l'accueil. Rien de tout ça ne
+    //    change les anciens formulaires : chaque point ne s'active que si la page le demande.
+    //    · prénom facultatif : le champ nom SANS « required » (la demande part alors avec « Non précisé ») ;
+    //    · [data-erreur] : le message d'erreur s'écrit là, sous les champs, au lieu d'une fenêtre ;
+    //    · [data-pour="service1 service2"] : un bloc de l'étape 2 montré seulement pour ces services
+    //      (le data-travaux du bouton choisi) ; dedans, [data-question="Libellé"] = des réponses à toucher,
+    //      et une case à cocher (data-mot="URGENT") : tout part dans la description de la demande ;
+    //    · data-unique sur le formulaire : le retour arrière du téléphone ramène à l'étape 1.
+    var nomFacultatif = !rappel && !!el.nom && !el.nom.required, zerr = f.querySelector('[data-erreur]');
+    var unique = f.hasAttribute('data-unique') && !!e1 && !!e2 && !fixe && !rappel, reponses = {};
+    function dire(m, champ){
+      if (!zerr) { alert(m); return; }
+      zerr.textContent = m; zerr.hidden = false;
+      if (champ && champ.focus) champ.focus();
+    }
+    function questions(b){
+      reponses = {};
+      var t = (b && b.getAttribute('data-travaux')) || '';
+      f.querySelectorAll('[data-pour]').forEach(function(z){
+        z.hidden = !t || (' ' + z.getAttribute('data-pour') + ' ').indexOf(' ' + t + ' ') < 0;
+        z.querySelectorAll('.on').forEach(function(o){ o.classList.remove('on'); });
+        z.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = false; });
+      });
+      if (zerr) zerr.hidden = true;
+    }
+    f.querySelectorAll('[data-question] button').forEach(function(p){
+      p.addEventListener('click', function(){
+        var z = p.closest('[data-question]');
+        z.querySelectorAll('button').forEach(function(o){ o.classList.toggle('on', o === p); });
+        reponses[z.getAttribute('data-question')] = p.textContent.trim();
+      });
+    });
+    function details(){
+      var d = [];
+      f.querySelectorAll('[data-pour] input[type=checkbox]').forEach(function(c){
+        var z = c.closest('[data-pour]'); if (c.checked && z && !z.hidden) d.push(c.getAttribute('data-mot') || 'URGENT');
+      });
+      for (var k in reponses) d.push(k + ' : ' + reponses[k]);
+      return d;
+    }
+    f.setAttribute('data-pas', '1');
     if (fixe && !rappel) coordonnees(fixe);
     // mesures : commencé (1er champ touché ou 1er bouton), service connu, téléphone saisi
     // le tunnel, une fois par visite : service choisi (1er bouton, ou service déjà connu), puis commencé (1er champ touché)
@@ -285,27 +327,43 @@ export function script(cfg) {
       if (String(el.tel.value || '').replace(/\\D/g, '').length >= 9) mesure('f3', 0, 'visite');
     });
     f.querySelectorAll('button[data-service]').forEach(function(b){
-      b.addEventListener('click', function(){ mesure('f2', 0, 'visite'); mesure('service', 0, false, { n: nomService(b.getAttribute('data-service')) }); coordonnees(b.getAttribute('data-service'), b.textContent.trim()); voir(); });
+      b.addEventListener('click', function(){
+        mesure('f2', 0, 'visite'); mesure('service', 0, false, { n: nomService(b.getAttribute('data-service')) });
+        questions(b); coordonnees(b.getAttribute('data-service'), b.textContent.trim()); voir();
+        if (unique) { try { if (!(history.state && history.state.b2bEtape2)) history.pushState({ b2bEtape2: 1 }, ''); } catch (e) {} }
+      });
     });
     var r = f.querySelector('[data-retour]');
-    if (r) r.addEventListener('click', function(){ if (e1 && e2) { e1.hidden = false; e2.hidden = true; voir(); } });
+    function revenir(){ if (e1 && e2) { e1.hidden = false; e2.hidden = true; f.setAttribute('data-pas', '1'); voir(); } }
+    if (r) r.addEventListener('click', function(ev){
+      revenir();
+      if (unique && ev && ev.isTrusted && history.state && history.state.b2bEtape2) { try { history.back(); } catch (e) {} }
+    });
+    if (unique) addEventListener('popstate', function(ev){
+      if (!(ev.state && ev.state.b2bEtape2) && f.isConnected && !e2.hidden) revenir();
+    });
     f.addEventListener('submit', function(ev){
       ev.preventDefault();
       var val = function(n){ return el[n] ? String(el[n].value || '').trim() : ''; };
       if (val('site_web')) return;
       var service = rappel ? (fixe || 'Travaux') + ' — rappel demandé' : val('service');
-      if (!val('nom') || !val('tel') || (!rappel && (!val('commune') || !service))) {
+      var nom = val('nom') || (nomFacultatif ? 'Non précisé' : '');
+      if (!nom || !val('tel') || (!rappel && (!val('commune') || !service))) {
         mesure('ferr', 0, true);
-        alert(rappel ? 'Il manque votre prénom ou votre téléphone.'
-          : 'Il manque une information : votre nom, votre téléphone et votre commune suffisent.');
+        dire(rappel ? 'Il manque votre prénom ou votre téléphone.'
+          : nomFacultatif ? (!val('tel') ? 'Indiquez votre numéro de téléphone : c’est lui qui sert à vous rappeler.' : 'Indiquez le code postal du chantier.')
+          : 'Il manque une information : votre nom, votre téléphone et votre commune suffisent.',
+          !val('tel') ? el.tel : el.commune);
         return;
       }
+      if (zerr) zerr.hidden = true;
+      var det = details(); if (val('description')) det.push(val('description'));
       var btn = f.querySelector('button[type=submit]'), texte = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
       fetch('/api/demande', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ nom: val('nom'), tel: val('tel'), email: '', commune: val('commune'), adresse: '',
+        body: new URLSearchParams({ nom: nom, tel: val('tel'), email: '', commune: val('commune'), adresse: '',
           service: service, page: location.pathname, site_web: '', ab: AB,
-          description: val('description') || (rappel ? '(rappel demandé — pas de détail)' : '(pas de détail — à voir par téléphone)') }) })
+          description: det.join(' · ') || (rappel ? '(rappel demandé — pas de détail)' : '(pas de détail — à voir par téléphone)') }) })
         .then(function(res){ return res.json(); })
         .then(function(j){
           if (!j || !j.ok) throw new Error((j && j.error) || 'envoi');
@@ -314,8 +372,8 @@ export function script(cfg) {
         })
         .catch(function(e){
           if (btn) { btn.disabled = false; btn.textContent = texte; }
-          alert(e && e.message === 'tel' ? 'Le numéro de téléphone ne semble pas complet : vérifiez-le.'
-            : 'L’envoi n’a pas fonctionné. Merci de réessayer dans un instant.');
+          dire(e && e.message === 'tel' ? 'Le numéro de téléphone ne semble pas complet : vérifiez-le.'
+            : 'L’envoi n’a pas fonctionné. Merci de réessayer dans un instant.', e && e.message === 'tel' ? el.tel : null);
         });
     });
   }
