@@ -3,6 +3,19 @@
 Ce fichier contient ce qui ne change pas souvent. Les chiffres du jour vont dans
 campagne/JOURNAL_CAMPAGNE.md (le lire au début de chaque session, dernières lignes).
 
+## Avant de répondre à « qu'est-ce que je fais ? » ou à une question Ads / site
+Croiser, dans cet ordre :
+1. Les skills de Léo : B2Boomers/Pack_B2Boomers/google-ads-locale/SKILL.md + references/pilotage-campagne.md
+   (Ads) et site-paysagiste-artois/CLAUDE.md (site).
+2. Le dossier connaissances/ : ce que l'utilisateur m'a donné en plus (coachings, discussions en live).
+   Chaque fichier dit sa source et sa durée de vie. Le plus récent gagne ; le skill gagne sur tout le reste.
+3. Ce fichier (faits du projet) et les dernières lignes du journal (chiffres du moment).
+Puis répondre avec la règle appliquée et le chiffre qui la justifie. Si une info manque, le dire.
+
+Fichiers de connaissances :
+- connaissances/coaching-leo-google-ads.md : le document de Léo « lire, réagir, optimiser » (stades, seuils,
+  annonces, site P7, négatifs, conversions, où cliquer, routine).
+
 ## Le modèle
 - Site de demandes de devis allopaysagisteartois.fr + campagne Google Ads « Paysagiste Artois »
   (compte 2913512599, CPC manuel, budget partagé 20 €/jour). Les demandes sont vendues à des artisans.
