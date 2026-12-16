@@ -66,3 +66,7 @@ On juge sur le coût par demande, pas sur le CTR.
 - ArboGrimp n'achète plus de demandes. La seule demande bassin (25/11) a été gérée par lui ; aucune autre reçue depuis.
 - Aménagement : 2 vraies demandes en tout depuis le lancement (1 bassin, 1 entretien). Correction de l'utilisateur : UNE seule est partie chez ArboGrimp (le bassin) ; ArboGrimp n'a été contacté qu'une fois. La demande d'entretien n'a pas été vendue à ArboGrimp (contrairement à ce que laissait penser la note du 04/12). Au 12/12 : 159 € dépensés → ~80 € la demande (au-dessus des 50 € de la règle, mais 2 demandes = pas encore lisible : Léo veut 4-5 demandes).
 - Mots-clés bassin : pas de suppression (un paysagiste est censé proposer le bassin) ; ils sont en pause avec tout le groupe Aménagement depuis le 16/12 au soir (ligne « Pause » du tableau), à revoir au rallumage fin février. À faire : demander à JS s'il fait les bassins ; sinon chercher un artisan qui les fait (Léo : on garde un service peu disputé et on cherche l'artisan).
+- Décisions (coaching de Léo du 06/12) : pas de +5 €/jour de budget avant janvier, même si le plafond est tapé (saison creuse).
+  Appels : on garde la règle du skill (clic sur le numéro en secondaire), pas de bouton « Appeler » compté en conversion.
+- Site : le test « choix en lignes » (Sacha, 4 → 18 %) n'est pas utile chez nous : sur mobile, les pages de service ont déjà
+  les choix en 1 colonne. Prochain test inchangé : phrase-etape2 le 23/12.

@@ -49,9 +49,10 @@ là où ce coaching contredit le skill, je le dis à l'utilisateur et il tranche
   champs obligatoires inutiles (la commune peut être facultative ; le nom, lui, est obligatoire pour notre moteur).
 - Test de Sacha : choix du formulaire EN LIGNES plutôt qu'en cases → 4 % à 18 % (peu de visites, mais gros écart) ;
   texte du haut allégé et agrandi → 25 % à 30 % de clics sur un service. « Avec leurs lunettes, ils ne voient rien. »
-  Chez nous : les choix de l'étape 1 sont en cases sur 2 colonnes (.choix, grille 2 colonnes), et au 16/12 seulement
-  18,6 % des visiteurs mobiles choisissent un service. Candidat sérieux pour un test (un seul test à la fois :
-  « phrase-etape2 » est déjà prévu le 23/12).
+  Chez nous (vérifié le 16/12, capture en 390 px) : sur MOBILE, les pages de service (là où arrivent les annonces) ont DÉJÀ
+  les choix en lignes (1 colonne). Seuls l'accueil, devis.html et les devis-* sont en 2 colonnes sur mobile, et sur ordinateur
+  tout est en 2 colonnes. Le test « lignes » ne toucherait donc presque pas le trafic de pub : pas de test, phrase-etape2
+  reste le prochain (23/12).
 - Un seul bouton « devis » vaut mieux que deux. Une page par service (on l'a). Formulaire d'une seule étape possible
   pour les métiers simples (élagage).
 - OUI : « Obtenez une estimation du prix » calculée avec les fourchettes des artisans (demandes plus qualifiées).
@@ -79,9 +80,9 @@ là où ce coaching contredit le skill, je le dis à l'utilisateur et il tranche
    SECONDAIRE. Les deux sont de Léo, à un mois d'écart. Chez nous, les appels sont déjà comptés (appels depuis le site et
    depuis l'annonce, + Telegram) et nos numéros sont des liens cliquables (tel:). Le problème que Léo veut régler (les gens
    qui recopient le numéro sans cliquer) existe peut-être chez nous aussi : à mesurer avant de changer quoi que ce soit.
-   Changer le site touche au kit (prompt du kit nécessaire). Par défaut : le skill gagne, on ne change rien.
+   Changer le site touche au kit (prompt du kit nécessaire). DÉCIDÉ le 16/12 : on ne change rien (le skill gagne).
 2. BUDGET. Skill : plafond atteint tous les jours → +5 €/jour. Léo (06/12) : pas de hausse de budget en pleine saison creuse.
-   Proposition : pas de +5 € avant janvier, même si Clôture et Élagage tapent le plafond.
+   DÉCIDÉ par l'utilisateur le 16/12 : pas de +5 € avant janvier, même si Clôture et Élagage tapent le plafond.
 3. COUPER ET RELANCER. Skill : jamais de pause/relance (ça casse l'apprentissage). Léo (06/12) : en décembre, on coupe vers
    le 15 ce qui ne donne rien et on relance en janvier (3 jours pour repartir). Ce n'est pas vraiment contraire : le skill
    vise la pause « en attendant l'artisan » ; ici c'est une pause de saison, décidée sur les chiffres.
