@@ -24,7 +24,10 @@ Fichiers de connaissances :
 - connaissances/coaching-leo-2026-12-06.md : coaching du 06/12, LE PLUS RÉCENT (décembre creux : couper vers le 15 ce qui ne
   donne rien, relancer en janvier, pas de hausse de budget en saison creuse ; 10 clics/jour mini ; âge/appareils ; choix du
   formulaire en lignes 4 → 18 % ; estimation du prix ; artisans). 5 points contraires au skill listés en bas du fichier,
-  dont le bouton « Appeler » compté en conversion (le skill dit secondaire) : à trancher avec l'utilisateur.
+  dont le bouton « Appeler » compté en conversion (le skill dit secondaire) : décidé le 16/12 : on ne change rien.
+- connaissances/coaching-leo-espace-negatifs-decembre.md : coaching de décembre (date à confirmer, après le 06/12) : termes de
+  recherche triés par coût, jamais un terme qui a converti ; 10 clics/jour ; entretien = payé une fois ; le nouvel espace de Léo
+  (artisans, encaissements, justifier chaque changement) ; vendre le pack avant ; ?moi=1 pour tester sans fausser les stats.
 
 ## Le modèle
 - Site de demandes de devis allopaysagisteartois.fr + campagne Google Ads « Paysagiste Artois »

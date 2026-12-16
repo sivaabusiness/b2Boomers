@@ -1,0 +1,92 @@
+Récap de Léo « Nouvel espace + mots-clés négatifs » (coaching de décembre 2026, date exacte non donnée : après le 06/12).
+Collé par l'utilisateur dans la conversation Claude le 16/12/2026 (texte issu d'une capture, coquilles d'OCR laissées ; un passage coupé).
+
+Ce soir, on a fait le tour du nouvel espace, puis on a ouvert vos campagnes en direct. Le sujet qui est revenu le plus : les termes de recherche, ces recherches sur lesquelles Google vous fait payer alors que vous ne les ciblez pas. Ce document reprend ce qu'il faut remplir dans l'espace, et chaque conseil donné sur vos campagnes et vos artisans.
+
+L'IDÉE DE LA SOIRÉE
+L'espace voit tout ce que vous lui donnez : plus besoin d'envoyer de Loom. Mais il ne devine pas vos artisans, vos demandes ni vos encaissements. Remplissez-les cette semaine. Et sur vos campagnes, le réglage qui a le plus d'impact est aussi celui que vous faites le moins : exclure les recherches inutiles, au moins une fois par semaine.
+- 316 € / 700 € dépensés sur des recherches que la campagne ne ciblait pas
+- 1 fois / semaine au minimum pour trier ses termes de recherche
+- 10 clics / jour : à 10 € par jour, pas de clic au-dessus d'1 €
+- +50 % sur tous les mots-clés d'une campagne qui ne dépense rien
+- 1 sur 4 recherches où l'annonce sort : 4 fois plus de volume possible
+- 4 sur 4 demandes signées par l'artisan qui prend son temps avec le client
+
+Le nouvel espace : ce que vous remplissez
+Léo voit désormais les mêmes stats que vous : vos campagnes, vos groupes d'annonces, vos sites, vos demandes. Il reçoit des alertes quand une campagne approche de certaines limites. « Vous n'aurez plus besoin de m'envoyer des Looms. » Mais pour ça, il faut que tout soit à jour.
+Ce que l'espace ne peut pas deviner (cette semaine, après l'appel). Le reste (campagnes, stats) se met à jour tout seul. Ça, c'est à vous.
+• Le budget de départ, au montant exact : c'est lui qui sert de base à votre fonds de roulement.
+• Tous vos artisans, en test ou qui ont déjà payé, avec ce que chacun vous a déjà payé au total, et le lien de votre site.
+• Vos demandes : elles arrivent seules si votre site est à jour. S'il en manque, ajoutez-les à la main. Puis rangez-les : où ça en est avec chaque artisan.
+• La fiche de chaque artisan : demandes envoyées, rendez-vous pris, taille de l'équipe... « Plus vous me donnerez de précisions, plus je pourrai être précis sur mes retours. »
+• Vos encaissements : l'espace calcule combien garder pour la pub, combien mettre de côté (Urssaf compris) et combien vous pouvez vous verser.
+LE BOUTON « ENREGISTRER L'APPEL » : Dans la fiche d'un artisan. Pendant que vous l'appelez, il écoute par le micro du PC et remplit la fiche tout seul. Il faut une clé Gemini, qui coûte quelques euros pour des mois d'utilisation. L'idée : chaque appel avec un artisan est noté.
+VOTRE SITE DOIT ÊTRE À JOUR : Sinon, une phrase en vert vous le rappelle : les stats du site ne remontent pas et les demandes n'arrivent pas toutes seules. Pas de stats du tout ? Retéléchargez le pack, le modèle de l'étape 2, et demandez à Claude de mettre votre site à jour.
+• L'accueil affiche les messages de Léo et des relances automatiques : une demande pas encore donnée à un artisan, un changement de campagne pas expliqué. Vous les recevez aussi sur Telegram.
+• L'onglet Optimisation liste chaque modification de votre campagne. Il faudra la justifier, pour savoir ensuite si c'était mieux ou moins bien.
+• La progression monte avec l'XP : un gros virement fait monter beaucoup. Pas d'onglet Progression ? Sans doute un parcours pas fini : écrivez à Léo.
+• La suite : Léo envoie une checklist à donner à Claude pour tout mettre à jour. Dans quelques jours, il passe sur tous les comptes et fait un compte rendu.
+Petit d'abord, rentable ensuite
+• Le premier paiement, même petit : « Même si c'est petit, c'est bien. Au moins le gars paie. Et si tu lui renvoies de la qualité, il va payer de plus en plus. » Isaac a vendu 200 € TTC une demande déjà signée. Sa campagne avait dépensé environ 250 € : elle est presque remboursée, et « tous les prochains encaissements vont payer la suite ».
+• Ce n'est pas pour le premier mois : « ni le deuxième, ni le troisième ». Ça devient très rentable avec 5 à 10 zones actives depuis au moins deux mois.
+• Le calcul : 5 ou 6 artisans à 1 500 € TTC par mois, 3 000 € de pub, « tu en vis sans problème ». Pour les avoir, il faudra peut-être lancer 15 ou 20 zones, et pendant ce temps, on gagne peu.
+• « Il ne faut pas chercher la rentabilité, il faut chercher à avoir des clients qui te paient tous les mois. » Quatre bonnes zones bien remplies, on peut en vivre. « Il suffit d'un mois où tous tes clients repaient, et boum. »
+
+POUR CETTE SEMAINE
+1. Remplissez votre espace : budget de départ exact, tous vos artisans, ce qu'ils ont payé, vos demandes rangées. Puis passez la checklist de Léo à Claude.
+2. Pas de stats de site ? Retéléchargez le modèle de l'étape 2 et demandez à Claude de mettre votre site à jour.
+3. Triez vos termes de recherche : Claude présélectionne, vous relisez, vous excluez au niveau de la campagne. Puis une fois par semaine.
+4. Vérifiez vos enchères : à 10 € par jour, pas au-dessus d'1 €. Une campagne qui ne dépense rien : +50 %.
+5. Vérification de l'identité de l'annonceur sur Google Ads : si ce n'est pas fait, aujourd'hui.
+
+Les termes de recherche : la moitié du budget
+« C'est un des trucs qui a le plus d'impact et sur lequel vous vous attardez le moins. Vous faites trop confiance à Claude. » Vous donnez des mots-clés à Google, mais il aime sortir du cadre s'il peut vous faire dépenser. Sur une campagne d'élagage, 316 € sur 700 € venaient de recherches qui n'étaient pas dans les mots-clés. Certaines ont converti, mais beaucoup ne servaient à rien.
+Trier ses termes de recherche (au moins une fois par semaine) : Vue d'ensemble → Termes de recherche → petit bouton en bas à gauche. Affichez 200 lignes au lieu de 10 et triez par coût.
+• Une intention forte (quelqu'un qui a vraiment besoin du service) : on garde.
+• Un terme qui a converti : on ne l'enlève jamais.
+• Le nom d'un concurrent : dehors. Rien que là, 6 € dépensés.
+• Quelqu'un qui veut savoir combien ça rapporte, un prix à l'heure, ou qui veut acheter un produit (« résine drainante prix m² ») : dehors.
+• Un doute sur l'intention ? « Si t'es pas certain de l'intention derrière le mot-clé, ça dégage. »
+• Les exclusions se mettent au niveau de la campagne.
+CLAUDE TRIE, VOUS RELISEZ : Sur 600 termes, demandez à Claude de sélectionner ceux qui lui semblent inutiles : il en sort une cinquantaine. Vous relisez et vous décidez. « Ne lui faites pas confiance aveuglément. » Et il ne doit retenir aucun terme qui a eu des conversions.
+POURQUOI PAS UNE SEULE FOIS ? Plus le temps avance, plus la liste se remplit. La correspondance exacte d'il y a cinq ans, qui ne sortait que sur votre mot-clé, n'existe plus. En deux minutes de lecture ce soir, 13 € perdus : « c'est quasiment un jour de pub ».
+• En paysagisme, c'est plus dur, avec beaucoup de services spécialisés. Un terme a coûté quelques euros sans convertir ? Il dégage. « Si tu le fais pas maintenant, ça sera l'enfer plus tard. »
+
+Les enchères : ni trop bas, ni trop haut
+LA RÈGLE DES 10 CLICS PAR JOUR : Votre enchère doit vous permettre d'avoir au moins 10 clics par jour avec votre budget. À 10 € par jour, pas de clic au-dessus d'1 €. Sur un mot-clé où 1 € ne suffit pas, on ne se positionne pas, ou on monte petit à petit.
+Votre campagne ne dépense rien (enchères trop basses) : Tous les mots-clés d'un coup, +50 %, en deux clics. « Ça va encore plus vite que demander à Claude. »
+• Mots-clés → case tout en haut à gauche → sélectionner tous les mots-clés → Modifier → Modifier les enchères au CPC max → Augmenter de 50 % → Appliquer.
+• Puis surveillez un ou deux jours : si elle se met à dépenser fort avec ces enchères, redescendez.
+• Un groupe dépense, les autres non : soit il n'y a pas de recherches, soit les enchères sont trop basses. En maçonnerie à Marseille, « dalle béton » était à 0,66 € : on monte à [x] €. « Mur » à 1 € : on monte à 1,50 €.
+Votre campagne paie ses clics trop cher (le cas du Havre) : Une campagne de paysagisme à 10 € par jour qui dépensait souvent 15 €, avec des clics bien au-dessus d'1 €.
+• Le groupe « entretien » avait tout pris. Mis en veille, sans pitié : l'entretien est rentable pour le paysagiste (c'est régulier), mais vous, vous n'êtes payé qu'une fois. Et les clics y sont chers.
+• Mettre en veille, jamais supprimer : supprimer efface les données.
+• « Allée et pavage » redescendu à 1,50 € (« définir de nouvelles enchères »), aménagement paysager et terrasse à 1,20 €.
+• Si malgré ça elle dépense tout son budget chaque jour, passez à 15 € par jour.
+LA PART D'IMPRESSION : Colonne « taux d'impression », à droite du tableau : à quel point vos annonces sortent sur toutes les recherches. Sur une campagne d'assainissement, une recherche sur quatre : il y a jusqu'à 4 fois plus de volume à aller chercher. Seul frein, l'enchère : +20 % (de 1 € à 1,20 €).
+ÊTRE PREMIER ? PAS TOUT DE SUITE : Le haut de page, c'est le top, mais ça coûte beaucoup plus cher. On ne le vise que quand on sait quels mots-clés ramènent des demandes. « Avant ça, ça n'a absolument aucun sens de vouloir être premier. »
+Une campagne qui marche, on n'y touche pas : en assainissement, 20 € par jour, clics à 1 € maximum, 20 clics pour 20 €. On coupe juste les groupes inutiles (raccordement, mise aux normes) pour tout centrer sur ce qui marche.
+• Les appareils : la tablette convertit bien sur une campagne d'élagage, avec peu de volume → +50 %. L'ordinateur convertit deux fois mieux, mais on attend janvier et plus de données avant de monter.
+• Une demande, de quel groupe ? Demandez à Claude de regarder de quel groupe d'annonces elle vient.
+
+4. Décembre, les zones et le site
+• On ne coupe pas ce qui marche : « tant que ça fonctionne, vous ne coupez rien ». Des campagnes démarrent encore très bien en ce moment (assainissement, élagage à deux demandes pour 10 €) : ça dépend des métiers.
+• Une campagne récente qui ne donne rien : laissez-la tourner un peu. Si elle a dépensé 50 € sans rien, coupez-la et [texte coupé sur la capture]
+• La saison : janvier sera mieux que décembre, « mais ça n'a rien à voir avec ce qui va arriver février, mars, avril, mai » pour les travaux extérieurs.
+• Une campagne en dents de scie : certains jours ont simplement plus de recherches que d'autres. Pas de panique.
+• Une campagne par département, plutôt qu'une sur toute une région : « si tu mets 15 € par jour dans toute l'Île-de-France, il va te falloir des mois avant de savoir quelle zone fonctionne ». Et lancez-les une par une : cinq fois 10 € par jour, ça coûte cher.
+• Vos demandes de test faussent les stats du site : demandez à Claude de les retirer, et utilisez l'ajout en fin d'adresse prévu pour tester sans fausser. Vos stats sont sur votre site, à l'adresse /demande, avec votre mot de passe.
+• Vérification de l'identité de l'annonceur sur Google Ads : si ce n'est pas fait, faites-le tout de suite, la vérification peut prendre du temps. À la question sur la publicité politique dans l'UE, répondez non.
+
+Les artisans : vendre avant, et bien les choisir
+L'artisan qui signe 4 demandes sur 4 (le cas de Sacha) : Il a signé les 3 demandes gratuites, puis a pris directement un pack de 15 à 1 800 € TTC. Ce n'est pas une question de prix.
+• Il prend 20 à 30 minutes avec chaque client, pose des questions, s'intéresse au projet.
+• Il fait de petits cadeaux : pour une haie à tailler, il offre le débroussaillage en dessous.
+• À l'inverse : « ça va prendre trois heures, du coup trois fois 50 € de l'heure » : ça ne donne pas envie de signer. Briefez vos artisans là-dessus, beaucoup sont mauvais en relationnel.
+LE PACK SE VEND AVANT : « Sinon, t'as des demandes qui rentrent pendant un mois et demi, elles sont toutes périmées. » La condition : sur les demandes gratuites, l'artisan doit en avoir signé au moins une.
+LA PÉRIODE DE TEST COMPTE : Un artisan qui a eu un coup de chance mais qui traite mal ses clients ne sera pas rentable sur un pack de 10, et ne reviendra jamais. Rappelez les particuliers pour savoir comment ça s'est passé.
+• Un chantier prévu pour plus tard : « le mec peut quand même y aller, signer le devis et prendre un acompte. Et à ce moment-là, c'est validé. »
+• L'artisan a encaissé un chantier et doute parce qu'il y a peu de demandes : on ne lui envoie rien de plus gratuitement. « Si tu veux qu'on continue ensemble, ça y est, faut passer à la caisse. » Même règle si une demande gratuite lui a ramené un très gros chantier, même signé pour dans trois mois.
+• Une demande floue (un palmier, le client ne sait pas s'il faut l'enlever) : « c'est toujours une demande ». Prévenez l'artisan, il a l'habitude. Demandez une photo au particulier : on peut même vendre la demande sur photo.
+• Deux artisans possibles ? Appelez les deux et prenez le plus carré. Deux par zone, c'est même le mieux s'il y a assez de volume : si l'un part, il en reste un.
+• Un artisan qui fait plusieurs métiers : tant qu'il n'a pas payé, on ne lance pas cinq campagnes « pour ses beaux yeux ». S'il paie et veut se développer, oui, si les chiffres de la zone tiennent. Gardez la relation : un artisan qui veut vraiment grossir, c'est le plus dur à trouver.
