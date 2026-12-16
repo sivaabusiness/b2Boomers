@@ -71,6 +71,6 @@ On juge sur le coût par demande, pas sur le CTR.
 - Site : le test « choix en lignes » (Sacha, 4 → 18 %) n'est pas utile chez nous : sur mobile, les pages de service ont déjà
   les choix en 1 colonne. Prochain test inchangé : phrase-etape2 le 23/12.
 - Fuite de l'étape 1 (mobile, 18,6 % choisissent un service) : cause la plus probable = le TRAFIC d'Aménagement, pas la page.
-  creation-jardin a reçu ~la moitié des entrées de pub (47 au 16/12) pour 2 services choisis et 0 formulaire commencé, alors que
+  creation-jardin a reçu ~un tiers des entrées de pub (47 sur 145 au 16/12) pour 2 services choisis et 0 formulaire commencé, alors que
   la même mise en page convertit sur clotures-portails (9,4 %). Groupe en pause depuis le 16/12 → test gratuit : si le taux mobile
   « service choisi » monte nettement entre le 17 et le 23/12, c'était le trafic. À lire avec les stats par page (/demandes) le 23/12.
