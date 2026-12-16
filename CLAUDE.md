@@ -21,6 +21,10 @@ Fichiers de connaissances :
   enchères par commune de l'Atlas, négatifs « dans le vent », taux d'impressions RR, prospection artisans). Le plus ancien :
   les documents du 07/11 gagnent. Écart ouvert : ajustements Atlas par commune repoussés au P5 alors que Léo et le skill
   les veulent dès le lancement.
+- connaissances/coaching-leo-2026-12-06.md : coaching du 06/12, LE PLUS RÉCENT (décembre creux : couper vers le 15 ce qui ne
+  donne rien, relancer en janvier, pas de hausse de budget en saison creuse ; 10 clics/jour mini ; âge/appareils ; choix du
+  formulaire en lignes 4 → 18 % ; estimation du prix ; artisans). 5 points contraires au skill listés en bas du fichier,
+  dont le bouton « Appeler » compté en conversion (le skill dit secondaire) : à trancher avec l'utilisateur.
 
 ## Le modèle
 - Site de demandes de devis allopaysagisteartois.fr + campagne Google Ads « Paysagiste Artois »
