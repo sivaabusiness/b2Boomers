@@ -67,6 +67,12 @@ Fichiers de connaissances :
   tout le Pas-de-Calais (Calais, Boulogne sont hors zone). On garde « Lens, Béthune, Arras et 40 km autour » :
   écrire « tout le Pas-de-Calais » serait faux.
 
+- Seuils de coupe : Léo les donne par zone (= par campagne). On les applique AUSSI par groupe d'annonces, sur toute
+  la vie du groupe, pour séparer ce qui marche de ce qui ne marche pas (décidé avec l'utilisateur ; Aménagement mis
+  en pause le 16/12 à ~80 €/demande). Possible parce que le budget est limité (part perdue « budget » ~47 % au 12/12) :
+  l'argent du groupe coupé part dans Clôture et Élagage. Si la campagne ne dépensait plus son budget, revoir (Léo, 05/12 :
+  ne pas mettre de groupe en pause pour que la campagne dépense).
+
 ## Règles du site
 - Voir site-paysagiste-artois/CLAUDE.md (règles du kit : moteur api/ lib/ demandes.html intouchable
   sans prompt du kit, un seul test A/B, pas de faux avis ni fausse urgence, pas de pop-up ni d'outil externe).
