@@ -61,3 +61,8 @@ On juge sur le coût par demande, pas sur le CTR.
 - CPC max (identiques sur les 3 secteurs) : abattage/démontage 2,09 € · élagueur 2,02 € · élagage/taille d'arbre 1,56 € · débroussaillage 1,38 € · fruitiers 1,36 € · dessouchage 1,19 € · taille de haie 0,72 € · broyage 0,72 €.
 - Site : service Entretien renommé « Élagage, abattage et haies » (tuile, titre ?travaux=entretien-jardin, formulaire avec Élagage en 1er choix).
 - Prochain changement : groupe Entretien transformé en « Élagage, abattage & haies » (mots-clés élagage aux CPC des fiches, titres élagage, négatifs). Plus tard : haie à 0,72 € (au lieu de ~1,52 €), Arras centre −20 %, Lens Nord-Est 4 −30 %, ajustements +15/+25 % (P5, après 10-15 demandes).
+
+**Notes du 16/12**
+- ArboGrimp n'achète plus de demandes. La seule demande bassin (25/11) a été gérée par lui ; aucune autre reçue depuis.
+- Aménagement : 2 vraies demandes en tout depuis le lancement (1 bassin, 1 entretien), les deux parties chez ArboGrimp. Au 12/12 : 159 € dépensés → ~80 € la demande (au-dessus des 50 € de la règle, mais 2 demandes = pas encore lisible : Léo veut 4-5 demandes).
+- Décision de l'utilisateur : mots-clés bassin GARDÉS (un paysagiste est censé proposer le bassin). À faire : demander à JS s'il fait les bassins ; sinon chercher un artisan qui les fait (Léo : on garde un service peu disputé et on cherche l'artisan).
