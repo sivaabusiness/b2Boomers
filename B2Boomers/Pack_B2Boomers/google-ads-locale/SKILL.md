@@ -26,6 +26,11 @@ livrable vérifiable ; ne jamais sauter la vérification de fin de phase.
 Le skill applique DÈS LA CRÉATION ce que Léo a enseigné en coaching (n°2 →
 n°7, la session la plus récente gagne) : l'utilisateur n'a pas à relancer
 les prompts de coaching (L1-L4, P3) pour avoir une campagne « aux règles ».
+Depuis le 11/12/2026 il applique aussi ce que l'analyse des campagnes de
+tous les membres a montré (230 campagnes, 27 900 € de pub) : budget de
+départ, seuil des 80 €, enchère lue contre l'estimation de première page,
+mots-clés à écarter par métier, titres « situation ». Ces passages sont
+marqués « analyse du 11/12 ».
 
 ## Campagne déjà en ligne : le pilotage (P1 à P7)
 
@@ -54,6 +59,15 @@ n'est pas évident.
   vite : le jour même, dès que le test des conversions est passé.
 - **Après chaque écriture, relire le compte** (GAQL) et recompter. Après chaque
   fichier produit, le relire depuis le disque, pas depuis le script.
+- **Chaque changement sur une campagne qui tourne s'écrit dans l'espace du
+  membre, par TOI, pas par lui** : dès que le `--apply` est passé et relu,
+  exécuter `scripts/noter_changement.py` (ce qui a changé avant → après,
+  pourquoi en une phrase simple, le chiffre attendu). Détail dans
+  pilotage-campagne.md, « Le journal de campagne ». L'utilisateur n'a rien à
+  recopier ; il peut seulement modifier le pourquoi dans son espace. Pas
+  pour la création de la campagne, ni pour les négatifs seuls. Si l'espace
+  ne peut pas la recevoir (« Note gardée sur l'ordinateur »), c'est normal :
+  elle part toute seule au prochain rapport, ne rien faire de plus.
 - **Une campagne = une zone** (jamais deux zones fusionnées), **3-4 groupes
   d'annonces maximum** (les sous-services se regroupent et vont dans les
   titres). Chaque groupe a une destination qui en parle vraiment : site du
@@ -85,18 +99,30 @@ n'est pas évident.
 ## Phase 0 — Cadrage (avec l'utilisateur)
 
 Obtenir : activité et services, site + URL de chaque page de destination (site
-du pack : l'accueil et ses pages tunnel `devis-<service>.html`), zone
+du pack : sa page unique, appelée avec `/?travaux=<service>` ; un site
+d'avant le 11/12 a en plus des pages tunnel `devis-<service>.html`), zone
 = celle du kit (le secteur réservé et sa liste de communes, ou tout le département ;
 jamais un rayon : il déborderait sur les secteurs voisins, vendus à d'autres), capacité de leads/mois de l'artisan, objectifs
 de conversion (formulaire, appel réel). Hypothèse de taux de conversion : 2 %
 par défaut (3 % au mieux sans preuve). La capacité limitée d'un artisan
 signifie précision > volume : 100-150 mots-clés justes, pas 600 gonflés.
 **Le budget** (coachings n°7, décisions du 07/11) : demander ce que
-l'utilisateur peut perdre le premier mois. **Au moins 400 € → 2 zones (deux
-campagnes, même métier) ; sinon 1 seule.** Chaque campagne démarre à **10-15
-€/jour** et doit pouvoir acheter **au moins 10 clics par jour** (sinon 15 €/j
-ou des groupes moins chers). Pas de « budget ÷ 30 jours ÷ 2 zones » : on
-coupe vite la zone qui ne marche pas (seuils dans pilotage-campagne.md).
+l'utilisateur peut perdre le premier mois. **700 € et plus → 3 zones (trois
+campagnes, même métier) ; 400 à 700 € → 2 zones ; moins de 400 € → 1 seule**
+(décision du 12/11 ; c'est le plan de départ affiché dans son espace). Chaque campagne démarre à **15-20
+€/jour** (analyse du 11/12 : à 16 €/jour et plus, 86 % des campagnes élagage
+sortent 3 demandes, contre 40-45 % en dessous) et doit pouvoir acheter **au
+moins 10 clics par jour** (sinon 20 €/j ou des groupes moins chers). **Jamais
+deux zones à 10 € plutôt qu'une à 20 €** : si l'utilisateur hésite sur le
+nombre de zones, une de moins. Pas de « budget ÷ 30 jours ÷ nombre de
+zones » : on tranche à 80 € sur la zone qui ne sort rien (seuils dans
+pilotage-campagne.md).
+**La première zone** (analyse du 11/12) : les meilleures campagnes sont sur
+des villes moyennes et des départements ruraux ; les métropoles (Bordeaux,
+Lyon, Toulouse, Montpellier, Marseille, Nantes) n'ont presque rien sorti (on
+y capte 14 à 29 % des impressions). Si la zone réservée est une métropole et
+que c'est sa première campagne, le lui dire avant de créer : c'est lui qui
+décide.
 
 ## Phase 1 — Compte et pages
 
@@ -107,15 +133,15 @@ coupe vite la zone qui ne marche pas (seuils dans pilotage-campagne.md).
    (WebFetch : H1, vocabulaire exact, 404 ?). Le brief peut mentionner une page
    qui n'existe pas, ou le site peut distinguer deux services que le brief
    fusionne — la structure des groupes suit les pages réelles, pas le brief.
-   **Site du pack B2Boomers** (un accueil + des pages tunnel
-   `devis-<service>.html`, gros boutons `data-travaux` sur l'accueil) : l'URL
-   finale de chaque groupe est `https://<domaine>/?travaux=<service>` — le
-   moteur du site y met le service dans le H1, sa photo en haut et son bouton
-   en premier. Vérifier pour chaque service le bouton `data-travaux="<service>"`
-   sur l'accueil et la page `devis-<service>.html` (WebFetch voit le H1 par
-   défaut : l'adaptation se fait dans le navigateur, c'est normal). Les pages
-   tunnel (courtes, noindex) ne servent qu'aux sitelinks, jamais d'URL finale
-   d'annonce.
+   **Site du pack B2Boomers** (depuis le 11/12 : UNE SEULE PAGE, le devis en
+   haut, gros boutons `data-travaux` dans le formulaire ; avant : un accueil
+   + des pages tunnel `devis-<service>.html`) : l'URL finale de chaque groupe
+   est `https://<domaine>/?travaux=<service>` — le moteur du site y met le
+   service dans le H1 et sa photo en haut. Vérifier pour chaque service le
+   bouton `data-travaux="<service>"` dans la page (WebFetch voit le H1 par
+   défaut : l'adaptation se fait dans le navigateur, c'est normal). Sur un
+   ancien site, les pages tunnel `devis-<service>.html` (courtes, noindex)
+   ne servent qu'aux sitelinks, jamais d'URL finale d'annonce.
    Relever au passage les preuves réutilisables en annonce (note Google, nombre
    d'avis, « devis gratuit », délais, rayon d'intervention).
 3. Noter les conversions déjà présentes sur le compte (`conversion_action`).
@@ -140,6 +166,13 @@ PERMISSION_DENIED — ne pas réessayer, ne pas inventer de chiffres à la place
    `communes` [{insee, nom}] = la liste EXACTE des communes du secteur (vide si
    `tout_dept` : on cible le département). Plus trois CSV pour l'utilisateur
    (mots, négatifs, communes). Ne jamais lui demander de copier-coller des chiffres.
+   **Si le kit a une `consigne`** (kits refaits depuis le 11/12/2026 : la
+   lire dans le JSON), elle passe avant tout le reste de cette phase : tous
+   les mots-clés en Expression (jamais en Exact, même les têtes de série),
+   tous les mots du kit gardés, volume réel d'un sous-service =
+   `kit.atteint`, et chaque négatif avec sa `correspondance` (entre
+   guillemets → Expression sans les guillemets ; sinon Large, même à
+   plusieurs mots).
 2. Le script répond « aucune zone validée » → l'utilisateur réserve sa zone
    dans l'onglet Zones et attend la validation de Léo. « Pas encore de kit » →
    il prévient Léo. Dans les deux cas, pas de chiffres inventés en attendant.
@@ -147,16 +180,21 @@ PERMISSION_DENIED — ne pas réessayer, ne pas inventer de chiffres à la place
    ([references/recherche-mots-cles.md](references/recherche-mots-cles.md),
    sections 3 à 9 — les sections 1-2, géos et collecte API, sont remplacées
    par le kit) : groupes calés sur les services RÉELS du site (site du pack :
-   un bouton `data-travaux` + une page tunnel par service ; autre site : une
+   un bouton `data-travaux` par service ; autre site : une
    page par service — un sous-service sans destination = groupe annexe hors
    campagne), **3-4 groupes maximum** (regrouper les sous-services ; garder
    ceux à plus grosse valeur de chantier et pas trop chers), rétention
    (**intention d'achat** obligatoire : devis, prix, tarif, entreprise,
    artisan, service + ville ; pas les curieux), correspondances (les
-   suggestions du kit sont un point de départ ; jamais de requête large),
-   priorités, négatifs (condenser `kit.negatifs` en ~100-120 entrées, chaque
-   négatif accentué EN DOUBLE ; « prix » et « gratuit » ne sont PAS des
-   négatifs), enchère de départ par mot-clé, budget. Livrable :
+   suggestions du kit sont un point de départ ; jamais de requête large ;
+   kit avec `consigne` : tout en Expression), priorités, négatifs (condenser
+   `kit.negatifs` en ~100-120 entrées — kit avec `consigne` : tels quels,
+   avec leur correspondance —, chaque négatif accentué EN DOUBLE ; « prix »
+   et « gratuit » ne sont PAS des négatifs), enchère de départ par mot-clé,
+   budget. **Par métier (analyse du 11/12, section 4 bis de la référence)** :
+   élagage → la taille de haie à part et au plancher, le dessouchage gardé ;
+   paysagiste → pas de mots d'idée (« aménagement extérieur »), la clôture
+   poussée, un secteur plutôt que le département d'un bloc. Livrable :
    `mots_cles_google_ads.xlsx` (structure et checklist dans la même référence
    — la passe de vérification est obligatoire avant de livrer).
 
@@ -172,6 +210,10 @@ négociable (coachings n°2, n°4, n°6) :**
   dans les autres titres (les sous-services, oui, un titre chacun).
 - **COURT** (18-25 caractères, 28 maxi, insertions comptées avec leur texte
   de secours), **une majuscule à chaque mot**, « & » au lieu de « et ».
+- **Au moins 3 titres « situation » et 1 titre du coin par groupe** (analyse
+  du 11/12 : ce sont les annonces qui convertissent le mieux) : le problème
+  précis du client (« Branches Sur Le Toit ? », « Souche Dans La Pelouse ? »,
+  2 questions au plus) et le département ou le pays (« Dans Tout Le 14 »).
 - **AUTONOME et qui rassure** : chaque titre a du sens seul ; réassurance
   « Devis & Déplacement Gratuits », « On Vous Rappelle Sous 24 h », « Devis
   Écrit Avant Travaux » ; confiance chiffrée RÉELLE ; accroches problème ;
@@ -196,7 +238,7 @@ transaction `googleAds:mutate` avec ids temporaires (budget → campagne →
 ciblage → négatifs → groupes → mots-clés → RSA → assets), les réglages par
 défaut qui ont fait leurs preuves (pause, CPC manuel, **une enchère par
 mot-clé** = le milieu de sa fourchette du kit, pas une enchère uniforme ;
-budget 10-15 €/jour ; la zone du kit — les communes de `communes`, ou le
+budget 15-20 €/jour ; la zone du kit — les communes de `communes`, ou le
 département si `tout_dept`, pas de rayon — ; présence, Search seul) et les
 pièges connus de l'API. **Si l'utilisateur a la fiche de sa zone (Atlas),
 appliquer ses ajustements par commune dès la création** (`bidModifier`,
@@ -214,10 +256,16 @@ Vercel de son site (`GADS_ID`, `GADS_FORMULAIRE`, `GADS_APPEL_SITE`,
 (guide du site, étape 9) AVANT d'activer la campagne. Puis : **activer le
 jour même** (« plus vite c'est activé, mieux c'est »). Une campagne dépense
 dans les heures qui suivent ; si le lendemain elle n'a presque rien dépensé,
-c'est l'enchère → P2.
+c'est l'enchère → P2. **Au premier diagnostic (P1), comparer les enchères à
+l'estimation de première page** : la bonne zone est entre 0,8 et 1,3 fois
+l'estimation sur les mots-clés qui sortent le plus (analyse du 11/12 ;
+détail dans pilotage-campagne.md, P1 étape 5).
 
 ## Phase 5 — Images
 
+**À ne pas sauter** (analyse du 11/12 : les campagnes avec images sortent la
+demande à 35 € contre 49 € en élagage, 31 € contre 65 € en paysagiste ; peu
+de campagnes, mais l'écart va toujours dans le même sens).
 Demander photos chantier (avant/après = or massif), photo d'équipe, logo.
 Specs, recadrages et choix éditoriaux dans
 [references/rsa-et-assets.md](references/rsa-et-assets.md) (section Images).
@@ -233,10 +281,16 @@ facturation, vérification d'identité annonceur pour le logo, poser les
 variables de conversion sur son site et faire le test des 3 appuis s'il ne
 l'a pas encore fait). Lui rappeler les 3 règles de la suite : un seul
 changement puis 72 h, mots-clés négatifs 2 fois par semaine (P4), et les
-seuils pour couper une zone (60 € sans demande, 1 demande puis 100-150 € sans
-la 2e, plus de 50 € la demande). Annoncer explicitement ce qui n'a PAS pu
+seuils d'une zone : avant 50 € on ne juge pas ; dès 50 € sans demande on
+regarde les stats du site et le suivi des conversions ; **à 80 € sans aucune
+demande on tranche** (on coupe, sauf cause trouvée et corrigée) ; 1 demande
+puis 100-150 € sans la 2e → on coupe ; plus de 50 € la demande → on coupe. Annoncer explicitement ce qui n'a PAS pu
 être récupéré et pourquoi. Mettre à jour la mémoire projet (compte, ids,
 décisions, préférences de ciblage de l'utilisateur).
+
+Si la session a modifié une campagne qui tourne, vérifier que chaque
+changement a bien été noté dans l'espace (`scripts/noter_changement.py`)
+AVANT le rapport.
 
 **Toujours terminer la session par la remontée de données** (CGU du pack) :
 exécuter `python google-ads-locale/scripts/rapport.py` et confirmer l'envoi.

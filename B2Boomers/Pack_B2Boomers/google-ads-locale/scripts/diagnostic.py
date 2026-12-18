@@ -37,7 +37,7 @@ CLICS_SANS_CONV = 30
 CLICS_DECISION = 100
 DEMANDES_OPTI = 10
 GROUPES_MAX = 4             # n°6 : 3-4 groupes d'annonces maximum
-COUPE_SANS_DEMANDE = 60.0   # n°7 : > 60 € dépensés sans demande → on coupe la zone
+COUPE_SANS_DEMANDE = 80.0   # Léo, 11/12 : 80 € dépensés sans demande → on tranche (60 € avant, n°7)
 COUPE_COUT_DEMANDE = 50.0   # n°7 : > 50 € la demande au début → on coupe
 COUPE_DEPENSE_MIN = 100.0   # n°7 : 1 demande puis 100-150 € sans 2e → on coupe
 PLAFOND_PART = 0.90         # n°7 : plafond tapé tous les jours → +5 € de budget
@@ -272,8 +272,9 @@ def diagnostiquer(rapport, aujourd_hui=None):
             alertes.append(_alerte(
                 "seuil_coupe", "P1",
                 f"{_eur(cout)} dépensés sans aucune conversion Google : si tu n'as reçu aucune "
-                f"vraie demande (Telegram), la règle des {COUPE_SANS_DEMANDE:.0f} € dit de couper "
-                "cette zone (mise en pause, rien de supprimé)",
+                f"vraie demande (Telegram), la règle des {COUPE_SANS_DEMANDE:.0f} € dit de trancher : "
+                "regarde les stats de ton site et ton suivi des conversions ; sans cause trouvée "
+                "et corrigée, coupe cette zone (mise en pause, rien de supprimé)",
                 round(cout, 2)))
         elif conv >= 1 and cout >= COUPE_DEPENSE_MIN and cout / conv > COUPE_COUT_DEMANDE:
             alertes.append(_alerte(

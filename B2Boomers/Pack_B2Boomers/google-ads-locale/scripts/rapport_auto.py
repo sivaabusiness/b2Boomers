@@ -11,8 +11,9 @@ Options :  --voir     montre ce qui serait installe, sans rien installer
 Windows : tache planifiee « B2Boomers Rapport » (Planificateur de taches).
 Mac     : agent launchd com.b2boomers.rapport (~/Library/LaunchAgents).
 Si l'ordinateur est eteint a 12h30, le rapport part a la prochaine occasion
-(chaque envoi contient de toute facon les 14 derniers jours, jour par jour :
-aucun trou dans les donnees).
+(chaque envoi contient de toute facon les 3 derniers mois, jour par jour, et
+l'historique de chaque campagne depuis son lancement : aucun trou dans les
+donnees).
 """
 import os
 import plistlib

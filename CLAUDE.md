@@ -14,7 +14,7 @@ Croiser, dans cet ordre :
 Puis répondre avec la règle appliquée et le chiffre qui la justifie. Si une info manque, le dire.
 
 Fichiers de connaissances :
-- connaissances/coaching-leo-google-ads.md : le document de Léo « lire, réagir, optimiser » (stades, seuils,
+- connaissances/coaching-leo-google-ads.md (pack 2.8.0 : le skill 2.13.0 passe devant) : le document de Léo « lire, réagir, optimiser » (stades, seuils,
   annonces, site P7, négatifs, conversions, où cliquer, routine).
 - connaissances/analyser-une-campagne.md : PDF « Analyser une campagne » + prompt A1 (= P1) : l'audit en 8 étapes,
   lecture fine (taux d'impressions, rouge, CPC payé), symptôme → action, artisans. Originaux dans connaissances/sources/.
@@ -37,13 +37,20 @@ Fichiers de connaissances :
 
 ## Règles de décision (Ads) — la référence, c'est le skill de Léo
 - LIRE AVANT TOUT CONSEIL Google Ads : B2Boomers/Pack_B2Boomers/google-ads-locale/references/pilotage-campagne.md
-  (pack 2.8.0, coachings de Léo). En cas de différence avec ce fichier ou avec mes habitudes, LE SKILL GAGNE.
+  (pack 2.13.0 depuis le 18/12, coachings de Léo + « analyse du 11/12 » sur 230 campagnes). En cas de différence avec ce fichier ou avec mes habitudes, LE SKILL GAGNE.
   Si les chiffres du compte contredisent une règle du skill, le dire à l'utilisateur, ne pas trancher seul.
 - L'essentiel : un changement puis 72 h (négatifs exceptés) ; enchères +20-30 % maxi, jamais ×2 ;
   accélérer = +5 €/jour de budget (plafond tapé tous les jours ou artisan closé), jamais +10 € d'un coup ;
   100 clics avant toute décision d'enchère, 10-15 VRAIES demandes avant P5 ; 3-4 groupes maxi.
-- Couper (pause, jamais supprimer) : > 60 € sans demande ; 1 demande puis 100-150 € sans la 2e ;
-  > 50 € la demande ; une semaine sans demande. L'argent libéré va dans ce qui marche (+5 €).
+- Couper (pack 2.13.0, Léo 11/12) : avant 50 € dépensés, on ne juge pas ; dès 50 € sans demande, on REGARDE
+  (conversions, stats du site, termes, CTR) sans couper ; 80 € sans aucune VRAIE demande → on TRANCHE (couper par
+  défaut, sauf cause trouvée ET corrigée). Groupe qui mange le budget sans demande (taille de haie en élagage,
+  « aménagement » en paysagiste) → pause après 30 clics sans demande. Pause, jamais suppression.
+- Le clic cher n'est pas un problème : élagage 1,80-2,20 € normal en hiver, paysagiste 1,20-1,50 €. Ce qui tue :
+  haut de page < 15 % ou > 40 % d'impressions perdues à cause du budget (→ +5 €/jour si demandes ; ne pas baisser
+  les enchères pour « faire durer »). Enchère ÷ estimation 1re page sur les 10 mots de tête : 0,8-1,3 = bonne zone.
+- Après chaque --apply relu (P2, P3, P5, P6, budget, pause), noter le changement dans l'espace :
+  scripts/noter_changement.py (sur le Mac de l'utilisateur), pas pour les négatifs seuls.
 - Repères : CTR < 7 % mauvais, < 10 % = titres à retravailler (P3), 15-25 % très bon ;
   conversion 2-3 % correct, 10 %+ très bien ; coût par demande 20-40 € normal, > 50 € on coupe.
 - Vraies demandes = formulaires + appels reçus (Telegram, /demandes). Un clic sur le numéro n'est PAS
@@ -86,6 +93,10 @@ Fichiers de connaissances :
   mettre l'ancien dossier à la corbeille d'abord). Identifiants : ~/Desktop/B2Boomers/Pack_B2Boomers/env.local.txt
   (jamais affiché, jamais commité). Les --apply sont lancés par l'utilisateur, après un --dry.
 - Mise en ligne du site (vercel --prod) seulement après un « oui » de l'utilisateur, captures avant/après d'abord.
+- DANGER (incident 16-18/12) : le projet Vercel est relié à GitHub (branche main, sans dossier racine). Toute fusion
+  vers main publiait la RACINE du dépôt = site vide (404) ; site hors ligne ~46 h. Le fichier vercel.json À LA RACINE
+  (git.deploymentEnabled: false) bloque ces mises en ligne automatiques : ne jamais le supprimer. Seule mise en ligne :
+  vercel --prod depuis site-paysagiste-artois/. Après chaque fusion vers main : vérifier que allopaysagisteartois.fr répond 200.
 - GitHub : l'utilisateur autorise Claude (16/12) à fusionner LUI-MÊME ses demandes de fusion vers main, sans les lui
   faire valider : travailler sur la branche claude/…, ouvrir la demande, la fusionner (gh api …/merge), le dire en une ligne.
   main doit toujours contenir la dernière version (mémoire, journal, site) pour les nouvelles discussions.
