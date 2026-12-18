@@ -106,9 +106,10 @@ def main():
     with open(os.path.join(DOSSIER, f"negatifs_{base}.csv"), "w", newline="",
               encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["Mot-clé à exclure", "Catégorie", "Volume/mois"])
+        # 2.11 : la correspondance de chaque negatif, quand le kit la donne (kits avec une « consigne », depuis le 11/12)
+        w.writerow(["Mot-clé à exclure", "Catégorie", "Volume/mois", "Correspondance"])
         for n in kit["negatifs"]:
-            w.writerow([n["mot_cle"], n["categorie"], n["volume"]])
+            w.writerow([n["mot_cle"], n["categorie"], n["volume"], n.get("correspondance", "")])
     # la zone à cibler : les communes du secteur (ajout groupé de lieux), ou tout le département
     communes, secteur = rep.get("communes") or [], rep.get("secteur") or {}
     if communes:
@@ -129,6 +130,10 @@ def main():
     elif rep.get("tout_dept"):
         print(f"  zone : tout le departement {rep.get('zone', {}).get('dept') or z['dept']} (pas de rayon)")
     print(f"  -> {chemin_json} (+ les CSV pour Excel dans {DOSSIER})")
+    if kit.get("consigne"):
+        # 2.11 : la regle a suivre est dans le JSON (champ « consigne ») ; message en ASCII pour toutes les consoles
+        print("  CONSIGNE DU KIT (a suivre) : tous les mots-cles en Expression, jamais en Exact ; garder tous les mots ;")
+        print("  volume reel d'un sous-service = kit.atteint ; negatifs avec leur correspondance (voir kit.consigne).")
 
 
 if __name__ == "__main__":

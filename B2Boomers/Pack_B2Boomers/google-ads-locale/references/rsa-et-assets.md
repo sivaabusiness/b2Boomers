@@ -11,7 +11,8 @@ DÈS LA CRÉATION de la campagne, pas seulement en correction (P3).
 avant livraison avec `scripts/verif_rsa.py <client>/rsa.json` (il applique
 tout ce fichier : longueurs avec texte de secours, poubelle, villes en dur,
 personnalisateur et épinglage, majuscules, « & », angle prix, mot-clé
-répété, 3-4 groupes — zéro ERREUR avant de montrer les annonces) :
+répété, 3-4 groupes, 2 questions au plus — zéro ERREUR avant de montrer les
+annonces) :
 pas de doublon de titre, pas de « ! » dans un titre (max 1 par
 description), pas de tout-majuscules, pas de numéro de téléphone dans le
 texte (motif regex \d{2}[\s.]?\d{2}…) — le téléphone passe par l'asset
@@ -101,9 +102,18 @@ La promesse, partout où elle a sa place (titres, descriptions, callouts) :
   (pas forcément « pas cher » : « c'est d'avoir un prix qui les intéresse »).
   **Obligatoire si des mots-clés du groupe contiennent « prix » ou « tarif »**
   : au moins un titre avec « Prix » ou « Tarif » (n°6 · P1 @26:35, P3 @12:00).
-- **Accroches problème** (le vrai souci du client, propre au métier) :
-  « Branche Qui Touche La Maison », « Arbre Fragile Face Au Vent », « Bois
-  Mort, Branche Cassée », « Lierre Qui Grimpe » (n°6 · P1 @55:29).
+- **Accroches problème / situation** (le vrai souci du client, propre au
+  métier) : « Branche Qui Touche La Maison », « Arbre Fragile Face Au
+  Vent », « Bois Mort, Branche Cassée », « Lierre Qui Grimpe » (n°6 · P1
+  @55:29). **Au moins 3 par groupe** (analyse du 11/12 : sur les 916
+  annonces des membres, celles qui convertissent le mieux décrivent une
+  situation précise : « Branches Sur Le Toit ? », « Le Chêne Touche Le
+  Toit ? », « Pin Mort Près Du Toit ? », « Souche Dans La Pelouse ? »).
+  **Paysagiste, à refaire en priorité** : les annonces des membres se
+  ressemblent toutes (devis gratuit, rappel sous 24 h) et plafonnent à
+  5-7 % de CTR ; aucune ne parle du problème du client. Partir de ce que
+  l'artisan fait vraiment (à adapter, pas à recopier : « Clôture À
+  Refaire ? », « Jardin En Friche ? », « Haie Trop Haute ? »).
 - **Sous-services** du groupe, un titre chacun : « Abattage D'arbres Morts »
   (« la RSA le sortira à qui tape ça », n°2 · P2 @15:20).
 - **Confiance, avec des chiffres RÉELS seulement** (pris sur le site de
@@ -118,7 +128,11 @@ La promesse, partout où elle a sa place (titres, descriptions, callouts) :
   — sur mobile on pousse l'appel, sur PC le formulaire ; les deux branches
   respectent la règle de longueur. Refusé au `--dry` → deux CTA simples.
 - **La saison**, au bon moment (pic de la zone) : « On Passe Avant L'hiver ».
-- Une question : 1 MAXIMUM, et seulement visuelle et précise.
+- Les questions : **2 MAXIMUM par groupe** (1 avant le 11/12), et
+  seulement visuelles et précises (une situation qu'on voit de sa fenêtre).
+- **Un titre du coin** (analyse du 11/12 : « Élagage En Vendée », « Dans
+  Tout Le 14 », « Pins Maritimes À Abattre ») : le département, son numéro
+  ou ce qui pousse dans le pays. Toujours pas de ville en dur.
 
 ### Le mix des 15 titres
 
@@ -126,10 +140,12 @@ La promesse, partout où elle a sa place (titres, descriptions, callouts) :
 - **3-4 réassurance / promesse** (devis & déplacement gratuits, sous 24 h,
   on vous rappelle, devis écrit avant travaux).
 - **1-2 angle prix** (obligatoire si les mots-clés parlent de prix/tarif).
-- **3-4 sous-services ou accroches problème** (ceux du groupe regroupé).
+- **3-4 sous-services ou accroches problème**, dont **au moins 3 accroches
+  situation** (ceux du groupe regroupé).
 - **2-3 confiance chiffrée réelle** (années, note, avis, chantiers, assuré).
 - **2 CTA** (dont le titre conditionnel appareil).
-- **0-1 zone ou saison** (« Dans Tout Le <Département> », le pic Atlas).
+- **1 titre du coin** (« Dans Tout Le <Département> », le numéro du
+  département, l'arbre du pays), et 0-1 saison (le pic Atlas).
 - Pas de template universel : « ça dépend de ce que les concurrents font »
   (n°6 · P1 @21:40). Demander à l'utilisateur les annonces concurrentes qu'il
   voit en tapant « service + sa ville » (Google ne montre pas les annonces
@@ -162,7 +178,11 @@ regarder l'aperçu PC et mobile dans Google Ads (le crayon de l'annonce) :
 « ne faites pas confiance aveuglément à Claude » (n°6 · P1 @20:15, @23:44).
 Lui montrer 2 combinaisons de 3 titres tirées au hasard pour prouver que ça
 tient. Note Google « moyenne » = très bien ; « médiocre » seulement est un
-mauvais signe (n°6 · P1 @20:00).
+mauvais signe (n°6 · P1 @20:00). Ne jamais réécrire des titres pour faire
+monter cette note (analyse du 11/12 : en élagage, les annonces notées
+« faible » sortent la conversion à 46 €, les « moyennes » à 83 €). Ce qui
+annonce la suite, c'est le CTR : sous 8 %, 49 à 64 € la demande ; à 12 %
+et plus, 31 €.
 
 ### Campagnes déjà en ligne avec d'anciens titres
 
@@ -180,8 +200,11 @@ impressions par annonce.
   conversion (un vrai appel reçu = une vraie demande ; un clic sur le
   numéro n'en est pas une, n°6 · P1 @15:23).
 - **Sitelinks** : 4, un par service (titre ≤ 25, 2 descriptions ≤ 35). Site du
-  pack → sa page tunnel `devis-<service>.html` (titre « Devis dessouchage »…) ;
-  autre site → la page du service. Quatre URL différentes.
+  pack en page unique (depuis le 11/12) → `/?travaux=<service>` (titre « Devis
+  dessouchage »…) ; ancien site du pack → sa page tunnel
+  `devis-<service>.html` ; autre site → la page du service. Quatre URL
+  différentes. Pas une priorité (analyse du 11/12 : aucun effet visible
+  sur les demandes) : les images passent avant.
 - **Callouts** : ~8 (≤ 25, une majuscule à chaque mot) : « Devis Gratuit »,
   « Déplacement Gratuit », « On Vous Rappelle Sous 24 h », « Devis Sans
   Engagement », « Devis Écrit Avant Travaux », « Prix Clair », « Dans Tout Le
@@ -225,7 +248,10 @@ Google refuse les images sur un compte neuf (`UNSUPPORTED_FIELD_TYPE` sur
 visuels et le script, et dire à l'utilisateur de réessayer chaque semaine
 (test rapide : ajouter une image à une annonce dans l'interface ; si Google
 laisse enregistrer, relancer le script sur toutes les campagnes). Les images
-augmentent « carrément » le CTR (n°6 · P1 @25:12, P2 @38:30).
+augmentent « carrément » le CTR (n°6 · P1 @25:12, P2 @38:30), et les
+campagnes des membres qui en ont sortent la demande moins cher (35 € contre
+49 € en élagage, 31 € contre 65 € en paysagiste ; peu de campagnes, analyse
+du 11/12).
 
 ### Liaison
 

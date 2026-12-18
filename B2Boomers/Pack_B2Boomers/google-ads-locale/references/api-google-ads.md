@@ -39,13 +39,19 @@ Règles des coachings de Léo (n°2 → n°7, la plus récente gagne).
   les premières heures (n°7 · P2 ~@29:10) sans surpayer ; un seul des deux
   publié → celui-là ; n/d → la médiane du groupe. Le `cpcBidMicros` du
   groupe = la médiane de ses mots-clés (filet de sécurité). Étiqueter ces
-  enchères « départ, à ajuster » dans le récapitulatif.
-- **Budget quotidien : 10 à 15 €/jour par campagne au départ**, et **au moins
+  enchères « départ, à ajuster » dans le récapitulatif. Exception (analyse
+  du 11/12) : le groupe « taille de haie » d'une campagne élagage démarre
+  au BAS de sa fourchette (`cpc_bas`). Dès que Google publie l'estimation
+  de première page (le lendemain), viser 0,8 à 1,3 fois cette estimation
+  sur les mots-clés qui sortent le plus (pilotage-campagne.md, P1 étape 5).
+- **Budget quotidien : 15 à 20 €/jour par campagne au départ** (analyse du
+  11/12 ; 10-15 € avant), et **au moins
   10 clics par jour** : clics/jour ≈ budget ÷ CPC bas médian des mots-clés
   retenus ; sous 10, le dire (« à 2 € le clic pour 10 €/jour, ça va
-  ramer », n°7 · P1 @56:49) et proposer 15 €/jour ou de garder les groupes
+  ramer », n°7 · P1 @56:49) et proposer 20 €/jour ou de garder les groupes
   les moins chers. Jamais de « budget du mois ÷ 30 » : le budget ne se
-  divise pas entre les zones, on coupe vite celle qui ne marche pas
+  divise pas entre les zones (une zone à 20 € plutôt que deux à 10 €), on
+  tranche à 80 € sur celle qui ne sort rien
   (pilotage-campagne.md, « Couper »).
 - `networkSettings` : Google Search seul (tout le reste false).
 - **Ciblage = la zone du kit** (depuis le 03/11, les zones sont des secteurs de

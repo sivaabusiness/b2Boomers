@@ -4,6 +4,9 @@ Issu des coachings de Léo (n°2 du 18/10, n°4 du 25/10, n°6 du 02/11, n°7 du
 06/11, décisions du 07/11). Quand deux sessions se contredisent, la plus
 récente gagne ; et si un prompt P/L/A donné en coaching dit autre chose que
 ce fichier, c'est CE fichier qui s'applique (il est plus récent).
+Les passages marqués « analyse du 11/12 » viennent de la lecture des
+campagnes de tous les membres (230 campagnes, 17 200 clics, 27 900 € de
+pub) et du seuil décidé par Léo ce jour-là (80 € sans demande).
 S'applique dès que l'utilisateur parle d'une campagne QUI TOURNE : « où j'en
 suis », « ça ne dépense pas », « kickstart », « mes titres », « CTR », « mots-
 clés négatifs », « termes de recherche », « optimiser », « enchères »,
@@ -57,12 +60,25 @@ clair.
    d'enchères automatiques, pas de Display, pas de Performance Max, pas de
    requête large, pas d'élargissement de zone. CPC manuel, exact ou
    expression, toujours.
+   **Le repère chiffré (analyse du 11/12)** : sur les mots-clés qui sortent
+   le plus, l'enchère doit se situer **entre 0,8 et 1,3 fois l'estimation de
+   première page**. Entre 0,8 et 1 : du rouge, et c'est très bien. Sous
+   0,6 : trop bas (moins d'une campagne sur deux y sort 3 demandes, contre
+   78 % entre 1,0 et 1,3). Au-dessus de 1,3 : on surpaye (vu en paysagiste :
+   1,7 fois l'estimation, clic à 4 €, 163 € pour une demande).
 9. **Ne jamais comparer l'utilisateur aux autres membres.**
 10. **Repères** : CTR **7 % = minimum**, **< 10 % = titres à retravailler**,
     15-25 % = très bon (n°2, n°6) ; un excellent CTR obtenu en étant toujours
     premier ne prouve rien (on paye trop cher). Taux de conversion 2-3 % =
     correct, 10 %+ = très bien. Coût par demande 20-40 € normal, > 50 € au
-    début = on coupe. **Taux d'impressions sur le Réseau de Recherche**
+    début = on coupe. **Le clic cher n'est pas un problème en soi** (analyse
+    du 11/12) : en élagage, les campagnes à plus de 2,20 € le clic
+    convertissent le mieux, et 1,80-2,20 € est normal en hiver ; en
+    paysagiste le bon créneau est 1,20-1,50 €. Ce qui tue une campagne,
+    c'est de ne pas être vue : **présence en haut de page sous 15 %**
+    (`metrics.search_top_impression_share`) ou **plus de 40 % d'impressions
+    perdues à cause du budget** (`metrics.search_budget_lost_impression_share`)
+    → presque aucune n'atteint 3 demandes. **Taux d'impressions sur le Réseau de Recherche**
     (`metrics.search_impression_share`, la part du marché captée) : bas
     (30-45 %) + budget non dépensé = enchères trop basses ; ≥ 80-85 % = le
     marché est capté, plus rien à gagner sauf le CTR ; bas + budget dépensé +
@@ -84,11 +100,30 @@ clair.
 | 5 accélérer | rentable et régulier, plafond tapé, ou artisan closé | +5 €/jour de budget, puis +5 € ; une zone de plus seulement à 3 clients qui paient |
 | Couper | voir « Couper une zone » | pause (jamais de suppression), l'argent va dans la zone qui marche |
 
-## Couper une zone (n°7, budget serré — décisions du 07/11)
+## Couper une zone (n°7, budget serré — décisions du 07/11 ; seuil de 80 € : Léo, 11/12)
 
-Au moins 400 € le premier mois → 2 zones (2 campagnes), sinon 1 ; et on
-coupe VITE celle qui ne marche pas. Les seuils, sur les VRAIES demandes :
-- **plus de 60 € dépensés sans aucune demande** → on coupe ;
+700 € et plus le premier mois → 3 zones (3 campagnes) ; 400 à 700 € → 2 ;
+moins de 400 € → 1 (décision du 12/11) ; et on
+tranche VITE sur celle qui ne marche pas. Les seuils, sur les VRAIES demandes :
+- **avant 50 € dépensés : on ne juge pas, on ne coupe pas.** La moitié des
+  campagnes sortent leur première demande avant 30 €, les trois quarts
+  avant 50 € ; 28 campagnes de membres ont été coupées avant 60 € pour rien.
+- **dès 50 € sans aucune demande : on REGARDE, sans couper**, dans cet
+  ordre : (a) le test des conversions est-il passé, et une demande
+  envoyée depuis le site arrive-t-elle bien (P6) ? (b) **les stats du site**
+  (`<site>/demandes` → « Stats du site », filtre Pub Google) : combien de
+  visites, combien choisissent un service, combien commencent le
+  formulaire ? Personne ne choisit de service = c'est le haut de la page ;
+  on choisit mais on n'envoie pas = c'est le formulaire (P7) ; (c) les
+  termes de recherche (P4) et le CTR (P3). On corrige ce qui cloche, une
+  chose à la fois.
+- **80 € dépensés sans aucune demande → on TRANCHE** (9 campagnes sur 10
+  qui ont fini par sortir une demande l'avaient avant 83 €). Par défaut :
+  on coupe. On ne continue QUE si la cause a été trouvée ET corrigée
+  (formulaire ou suivi cassé, site qui ne faisait choisir aucun service,
+  termes hors sujet qui mangeaient le budget), et on le dit clairement à
+  l'utilisateur. Sans cause trouvée, on ne remet pas d'argent : après
+  150 € sans rien, une seule campagne sur dix s'est rattrapée.
 - **1 demande, puis 100-150 € sans la 2e** → on coupe ;
 - **plus de 50 € la demande au début** → on coupe ;
 - **une semaine sans demande** → on coupe.
@@ -96,6 +131,11 @@ Couper = mettre en pause (on ne supprime rien). Couper ≠ remplacer : si
 l'autre zone marche, son budget monte de +5 € (les euros libérés y vont) et
 on attend d'avoir closé avant d'ouvrir une autre zone. Une zone relancée plus
 tard l'est avec une campagne propre, jamais l'ancienne (n°6 · P2 @16:42).
+Rappel (analyse du 11/12) : chez un membre sur trois, Google et le site ne
+comptent pas la même chose (le site reçoit souvent deux fois plus que ce
+que Google affiche, parfois Google affiche zéro). Avant de couper, on
+compte les demandes dans `/demandes` et sur Telegram, jamais dans Google
+seul ; un écart du simple au double → P6 d'abord.
 Le rapport quotidien signale ces seuils sur les conversions Google
 (`seuil_coupe`, `cout_demande_eleve`) : toujours recouper avec les vraies
 demandes avant de couper. Ce qui tranche, c'est l'absence de demande et le
@@ -129,17 +169,30 @@ de Léo, n°6), en commençant par la campagne qui a le plus dépensé :
 4. **Le taux d'impressions** (`metrics.search_impression_share` +
    `search_top_impression_share`) par groupe puis par mot-clé de tête :
    « marché » (≥ 85 %), « enchères » (30-45 % et budget non dépensé),
-   « budget » (bas mais budget dépensé et demandes).
+   « budget » (bas mais budget dépensé et demandes). Lire aussi (analyse
+   du 11/12) la **présence en haut de page** (sous 15 % → enchères trop
+   basses, cas B de P2) et les **impressions perdues à cause du budget**
+   (`metrics.search_budget_lost_impression_share`, plus de 40 % → le budget
+   est trop petit pour ces enchères : +5 €/jour si elle a des demandes,
+   sinon resserrer sur les groupes qui comptent ; ne pas baisser les
+   enchères pour « faire durer » le budget).
 5. **Les mots-clés, triés par impressions** : intention d'achat ou curieux ;
    le rouge « enchère insuffisante » (`ad_group_criterion.position_estimates.
    first_page_cpc_micros` > enchère) est-il là sur ceux qui sortent le plus ?
+   Calculer **enchère ÷ estimation de première page** sur les 10 mots-clés
+   qui sortent le plus (analyse du 11/12) : 0,8 à 1,3 = la bonne zone ;
+   sous 0,6 avec un haut de page sous 15 % = trop bas → +20 % (P2, cas B) ;
+   au-dessus de 1,3 = on surpaye → baisser par phases (P5).
    Pas de rouge + ça sort beaucoup = on surpaye → baisser ce mot-clé ;
    enchère max vs CPC moyen ; enchère réclamée énorme = un concurrent gagne
    sa vie dessus (ne pas le suivre pour autant).
 6. **Les annonces** : titres avec longueur, personnalisateur de ville
    présent, villes en dur, mot-clé répété, bannis, majuscules, angle prix si
    les mots-clés parlent de prix, note Google (« moyenne » = très bien),
-   URL finale = accueil.
+   URL finale = accueil ; au moins 3 titres « situation » et 1 titre du
+   coin par groupe (analyse du 11/12) ; la « force de l'annonce » de Google
+   n'est pas un objectif (les annonces notées « faible » des membres
+   convertissent mieux que les « moyennes »).
 7. **Les termes de recherche** (`search_term_view`, toute la période) : top
    30 par coût sans conversion, classés → candidats négatifs (P4) ; part des
    termes « prix / combien / tarif » (→ angle prix dans les titres).
@@ -147,7 +200,10 @@ de Léo, n°6), en commençant par la campagne qui a le plus dépensé :
    LAISSER (saine : ne rien toucher) / ACCÉLÉRER (plafond tapé + demandes, ou
    artisan closé → +5 €/jour de budget) / DIFFUSER (budget non dépensé +
    taux d'impressions bas → P2, +20 %) / RESSERRER (dilué → 3-4 groupes, les
-   autres en pause) / COUPER (seuils ci-dessus). Ou « n'y touche pas,
+   autres en pause ; un groupe qui mange le budget sans demande, typiquement
+   la taille de haie en élagage ou « aménagement » en paysagiste, se met en
+   pause après 30 clics sans demande) / COUPER (seuils ci-dessus) / REGARDER
+   LE SITE (50 € et plus sans demande : stats du site avant toute décision). Ou « n'y touche pas,
    reviens dans X jours ». Aucune écriture.
 
 ## P2 — La campagne ne dépense pas (kickstart, puis +20 %)
@@ -303,20 +359,56 @@ partenaires », « un élagueur de votre secteur »** : on est l'entreprise,
 « on se déplace » (décision du 07/11) ; près du formulaire : « Remplissez le
 formulaire pour obtenir un prix en 2 minutes » (n°6) ; avis juste sous le
 premier écran (jamais d'avis « exemple ») ; « Pourquoi nous » + avant/après
-avant les listes de services ; pavé du haut réduit à 3 lignes ; tunnel sans
-bouton retour, « Étape 1 sur 2 · 30 secondes » ; photos qui évoquent la
-région ; mentions obligatoires tout en bas. Le CTR dépend des annonces, pas
+avant les listes de services ; pavé du haut réduit à 3 lignes ; « Étape
+1/2 · 30 secondes » ; photos qui évoquent la
+région ; mentions obligatoires tout en bas. **Le modèle actuel du pack est
+la page unique** (11/12 : une seule page, le devis tout en haut, le service
+en tuiles puis téléphone et code postal). Un site encore sur l'ancien modèle
+(accueil + pages `devis-…`) dont les visiteurs choisissent un service puis
+ne commencent pas le formulaire (trois sur quatre lâchaient là, analyse du
+11/12) : le faire passer à la page unique (dernier pack du site, prompt A)
+avant de toucher à la campagne. Repères du site : sous 2 % de formulaires
+envoyés après 100 visites de pub, c'est le site qu'on corrige, pas la
+campagne ; 84 % des visites sont sur téléphone. Le CTR dépend des annonces, pas
 du site ; le site, c'est le taux de conversion. Moteur du site
 (`api/suivi.js`, formulaire, `tel:`) intact et vérifié après chaque
 modification. Se mettre à la place d'une grand-mère perdue sur son téléphone.
 Un seul changement de site à la fois ; pour le juger, un A/B test à nombre
 de clics égal (« on fait un A/B test »), pas « un jour ou deux ».
 
-## Le journal de campagne
+## Le journal de campagne : il s'écrit tout seul dans l'espace
 
-À la fin de chaque procédure qui écrit, dicter la ligne : date, procédure,
-changement (chiffres avant → après), chiffre à suivre, date à laquelle
-regarder (72 h plus tard au plus tôt), résultat. Pas de nouvelle ligne tant
-que la date de la précédente n'est pas passée. L'utilisateur connaît par
-cœur, par zone : dépensé, vraies demandes, coût par demande (n°7 · P1
-@27:30).
+L'utilisateur ne tient plus son journal à la main. **Après chaque procédure
+qui écrit sur le compte** (P2, P3, P5, P6 ; budget, pause ou relance
+compris), dès que son `--apply` est passé ET que ta relecture du compte
+montre le changement, TU exécutes :
+
+`python google-ads-locale/scripts/noter_changement.py --json <client>/changement.json`
+
+après avoir écrit ce fichier (format en tête du script) :
+
+- `campagne` : l'identifiant de la campagne modifiée (une note par campagne) ;
+- `procedure` : P2, P3, P5 ou P6 ;
+- `resume` : une ligne par modification, chiffres avant → après (« CPC max
+  du groupe Abattage : 1,80 € → 1,40 € », « Budget : 10 €/jour → 15 €/jour ») ;
+- `pourquoi` : une ou deux phrases SIMPLES, avec le chiffre qui a déclenché
+  la décision (« 34 clics sans demande sur ce groupe : je baisse l'enchère de
+  22 % »). C'est la décision de l'utilisateur, écrite pour lui : pas de
+  jargon, rien d'inventé ;
+- `attente` + `sens` : LE chiffre qu'on attend de voir bouger (clics, impr,
+  ctr, cpc, conv, cout_conv, cout ; hausse ou baisse). Un seul.
+
+La ligne apparaît dans son espace (Ma route › sa zone › Optimisation), la
+mesure avant / après se fait toute seule à J+3, J+7 et J+14, et Léo la voit.
+Le dire à l'utilisateur en une phrase, et lui rappeler qu'il peut **modifier
+le pourquoi à la main** dans l'espace si la formulation ne lui va pas.
+
+- **Jamais** pour la création de la campagne (c'est son lancement) ni pour
+  les mots-clés négatifs seuls (P4 : ce n'est pas un changement).
+- Si le script répond « ENVOI IMPOSSIBLE », il affiche le texte prêt à
+  coller : le donner tel quel à l'utilisateur, qui le colle dans son espace.
+- Puis `rapport.py`, comme toujours.
+
+Pas de nouveau changement tant que la mesure du précédent n'est pas lisible
+(72 h). L'utilisateur connaît par cœur, par zone : dépensé, vraies demandes,
+coût par demande (n°7 · P1 @27:30).

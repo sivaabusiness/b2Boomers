@@ -21,10 +21,11 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from google_ads_client import GoogleAdsClient, micros_to_eur  # noqa: E402
 import diagnostic  # noqa: E402  — stade + alertes par campagne, lecture seule
+import ads_complet  # noqa: E402  — le compte « comme dans l'interface » pour la fiche membre admin (2.9.0)
 
 ENV_PATH = os.path.join(os.getcwd(), "env.local.txt")
 URL = os.environ.get("B2B_URL", "https://b2boomers-espace.vercel.app") + "/api/rapport"
-VERSION_PACK = "2.8.0"
+VERSION_PACK = "2.13.0"
 FENETRE_JOURS = 92        # 3 mois pleins a chaque envoi
 DEBUT_HISTORIQUE = "2018-01-01"  # premier envoi : tout l'historique du compte
 
@@ -103,12 +104,14 @@ def collecter(client, depuis=None):
         pass
 
     # Chaque campagne jour par jour : le diagnostic lit les 3 derniers jours
+    # (2.13.0) toutes les campagnes, arrêtées et supprimées comprises — le
+    # diagnostic, lui, ne regarde que celles qui tournent (statut ENABLED).
     campagnes_jours = []
     try:
         rows = client.search(cid, (
             "SELECT campaign.id, segments.date, metrics.impressions, "
             "metrics.clicks, metrics.cost_micros, metrics.conversions "
-            f"FROM campaign WHERE {plage} AND campaign.status = 'ENABLED'"))
+            f"FROM campaign WHERE {plage}"))
         for r in rows:
             met = r.get("metrics", {})
             campagnes_jours.append({
@@ -119,6 +122,11 @@ def collecter(client, depuis=None):
                 "cout_eur": micros_to_eur(met.get("costMicros")) or 0,
                 "conversions": float(met.get("conversions", 0) or 0),
             })
+        # le plafond (5000 lignes) ne doit jamais couper une campagne qui
+        # tourne : elles passent devant, et dans chaque lot le plus récent d'abord
+        actives = {c["id"] for c in campagnes if c["statut"] == "ENABLED"}
+        campagnes_jours.sort(key=lambda j: j["date"], reverse=True)
+        campagnes_jours.sort(key=lambda j: j["campagne_id"] not in actives)
     except Exception:
         pass
 
@@ -273,12 +281,16 @@ def collecter(client, depuis=None):
     modifs = []
     try:
         d28 = (datetime.date.today() - datetime.timedelta(days=28)).isoformat()
+        demain = (datetime.date.today() + datetime.timedelta(days=1)).isoformat()
+        # Google exige une plage bornée des deux côtés (sinon « infinite range » : la requête
+        # échouait en silence et l'historique remontait toujours vide — corrigé 08/11)
         rows = client.search(cid, (
             "SELECT change_event.change_date_time, "
             "change_event.change_resource_type, change_event.client_type, "
             "change_event.changed_fields "
             "FROM change_event "
             f"WHERE change_event.change_date_time >= '{d28} 00:00:00' "
+            f"AND change_event.change_date_time <= '{demain} 00:00:00' "
             "ORDER BY change_event.change_date_time DESC LIMIT 50"))
         for r in rows:
             e = r.get("changeEvent") or {}
@@ -316,6 +328,12 @@ def collecter(client, depuis=None):
         rapport["diagnostic"] = diagnostic.diagnostiquer(rapport)
     except Exception as e:
         rapport["diagnostic"] = {"version": 1, "erreur": str(e)[:200], "campagnes": []}
+    # Le compte complet (groupes, mots-clés avec état et CPC max, annonces RSA, images, ciblage, historique
+    # détaillé ; 7 j / 30 j / depuis le lancement) : la fiche membre de l'admin (Léo, 08/11). Lecture seule.
+    try:
+        rapport["ads"] = ads_complet.collecter(client, cid)
+    except Exception as e:
+        rapport["ads"] = {"version": ads_complet.VERSION, "erreur": str(e)[:200]}
     return rapport
 
 
@@ -472,6 +490,14 @@ def main():
             notifier_membre(texte)
         except Exception as e:
             print(f"(notif Telegram non envoyee : {e})")
+    # (2.10.0) les notes d'optimisation qui attendaient sur l'ordinateur (espace pas encore pret) : on les renvoie
+    try:
+        import noter_changement
+        n = noter_changement.vider_attente(client.code_membre)
+        if n:
+            print(f"{n} note(s) d'optimisation en attente envoyee(s) dans ton espace (Ma route).")
+    except Exception as e:
+        print(f"(notes en attente reportees : {e})")
     if reponse.get("premier"):
         # premier envoi : on complete avec l'historique entier du compte
         print("Premier rapport — envoi de l'historique complet du compte…")

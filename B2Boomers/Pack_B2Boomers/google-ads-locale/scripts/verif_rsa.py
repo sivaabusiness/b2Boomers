@@ -101,8 +101,8 @@ def verifier_groupe(g, villes):
     for t in epingles:
         if "{location(" not in str(t.get("texte", "")).lower():
             alertes.append(f"« {t.get('texte')} » épinglé sans la ville de la personne")
-    if sum(1 for t in textes if t.strip().endswith("?")) > 1:
-        erreurs.append("plus d'une question dans les titres")
+    if sum(1 for t in textes if t.strip().endswith("?")) > 2:  # 2 questions au plus (11/12 ; 1 avant)
+        erreurs.append("plus de deux questions dans les titres")
 
     principal = plat(g.get("mot_cle_principal", ""))
     if principal:
