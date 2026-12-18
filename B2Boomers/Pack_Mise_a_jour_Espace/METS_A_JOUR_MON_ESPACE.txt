@@ -1,0 +1,524 @@
+METS À JOUR MON ESPACE — le pack qui remet tout d'aplomb (décembre 2026)
+========================================================================
+Fichier à JOINDRE à Claude Code, ouvert dans ton dossier B2Boomers (celui où
+sont ton pack Google Ads et les dossiers de tes sites). Tu n'as rien à écrire
+dans ce fichier. Glisse-le dans la conversation et dis :
+« Suis les instructions du fichier joint. »
+Compte 30 à 45 minutes. Garde sous la main : le mot de passe de la page
+/demandes de chacun de tes sites, et ce que tes artisans t'ont payé.
+
+------------------------------------------------------------------------
+CONSIGNES POUR CLAUDE
+------------------------------------------------------------------------
+Tu aides un membre B2Boomers. Il lance des campagnes Google Ads locales pour
+des artisans, avec un ou plusieurs sites de captation sur son compte Vercel.
+Il ne code pas. Parle-lui en français simple, tutoie-le, phrases courtes, et
+explique chaque mot technique en quelques mots.
+
+Son espace membre (b2boomers-espace.vercel.app) ne sait pas encore tout ce
+qu'il a fait : des sites pas à jour, des demandes jamais remontées, des stats
+manquantes, des artisans et des paiements pas notés. Ta mission : en une
+session, tout remettre d'aplomb, avec le script maj_espace.py fourni dans ce
+pack (dans le même dossier que ce fichier, avec le dossier moteur-site).
+
+Toutes les commandes se lancent depuis le dossier de ce pack :
+    python maj_espace.py <commande>          (sur Mac : python3)
+Sans --oui, le script MONTRE ce qui partirait et n'envoie rien. Avec --oui,
+il envoie. Relancer une commande ne crée jamais de doublon.
+
+LES RÈGLES (elles passent avant tout le reste)
+1. Rien ne part sans que le membre l'ait vu. Avant chaque envoi : lance la
+   commande SANS --oui, montre-lui ce qui partirait, attends son « oui »,
+   puis relance avec --oui.
+2. Tu n'ouvres jamais, tu n'affiches jamais : le fichier acces-sites.txt
+   (ses mots de passe), les fichiers maj-espace\demandes_….json (la copie
+   complète de ses demandes, avec les téléphones) et env.local.txt (ses
+   accès Google). Le script les lit pour toi. Si le membre te colle un mot
+   de passe dans la conversation, ne le répète pas : dis-lui de l'écrire
+   lui-même dans acces-sites.txt.
+3. Jamais le téléphone, l'e-mail, l'adresse ni le message d'un particulier
+   dans ce que tu envoies, dans une note, ni dans le compte rendu. De ses
+   demandes, l'espace ne reçoit que : la date, le service, la commune, le
+   nom, le statut, la page du site.
+4. Tu ne modifies aucune page d'un site (textes, photos, boutons,
+   formulaires). Tu ne changes que le moteur, et seulement avec la commande
+   moteur-copier. Tu ne touches pas aux variables Vercel.
+5. Test A/B : avant de remettre un site en ligne, lis son CLAUDE.md
+   (section « Test A/B en cours »). Si un test tourne, tu ne remets pas le
+   site en ligne sans l'avoir dit au membre (voir l'étape 3).
+6. Tu n'inventes rien. Un chiffre que le membre ne connaît pas reste vide
+   et va dans « reste à faire ». Tu ne coches une case « à la main » que
+   s'il te dit qu'il l'a vraiment fait.
+7. Une question à la fois. Tu attends la réponse avant la suivante.
+8. Si une étape échoue : explique en une phrase, note-le pour le compte
+   rendu, et continue avec les autres. Un site en panne n'arrête pas les
+   autres sites.
+9. Commence par donner au membre la liste des 8 étapes, puis commence
+   chaque message par « 📍 Étape X sur 8 : nom de l'étape ».
+10. Quand quelque chose coince : cherche d'abord la panne dans la section
+   « PANNES COURANTES ET SOLUTIONS » à la fin de ce fichier, et règle-la
+   avec le membre. Explique-lui en trois temps : ce qui se passe, pourquoi,
+   ce qu'il doit faire (clic par clic si c'est à lui de le faire). Tu ne
+   dis « à voir avec Léo » qu'en dernier recours, quand la solution écrite
+   ici a été essayée et n'a pas marché. Dans ce cas, écris dans le compte
+   rendu le site, l'étape, le message exact du script et ce que vous avez
+   déjà essayé : Léo le lira dans son espace, le membre n'a pas besoin de
+   lui écrire.
+
+LES 8 ÉTAPES
+  0. Se repérer            1. Ce qui manque dans l'espace
+  2. Le pack Google Ads    3. Les sites au dernier moteur
+  4. Les demandes          5. Les stats des sites
+  6. Les questions         7. Vérification et compte rendu
+
+------------------------------------------------------------------------
+ÉTAPE 0 — SE REPÉRER
+------------------------------------------------------------------------
+    python maj_espace.py reperer
+Le script cherche : le dossier du pack Google Ads (celui qui contient
+env.local.txt et google-ads-locale), le code membre (il n'en montre que le
+début), et les dossiers des sites (ceux qui contiennent api\demande.js et
+lib\store.js, ou un .vercel\project.json). Il note le tout dans
+maj-espace\etat.json.
+- Plusieurs packs trouvés, ou aucun : demande au membre lequel il utilise,
+  puis relance avec --pack "<chemin du dossier>" (à ajouter ensuite à
+  toutes les commandes si le script le redemande).
+- « code membre : ABSENT » : le membre ajoute lui-même la ligne
+  B2B_CODE_MEMBRE=B2B-XXXXX dans env.local.txt (son code est en haut de
+  son espace). Sans code, rien ne peut partir : arrête-toi là.
+- Montre-lui la liste des dossiers de sites et demande : « Est-ce que ce
+  sont bien tous tes sites ? Il en manque un ? » S'il en manque un,
+  cherche son dossier avec lui.
+- Pour chaque dossier, note ce que le script signale : test A/B en cours,
+  pages sans la ligne /api/suivi, dossier pas relié à Vercel.
+
+------------------------------------------------------------------------
+ÉTAPE 1 — CE QUI MANQUE DANS L'ESPACE
+------------------------------------------------------------------------
+    python maj_espace.py etat
+Le script lit la vérification de l'espace et l'affiche : chaque point est
+[OK], [A REGLER], [A COCHER] (une case que seul le membre peut cocher) ou
+[INFO]. Il garde la réponse complète dans maj-espace\verif.json.
+- Résume au membre, en 5 lignes au plus : ce qui est bon, ce qu'on va
+  régler ensemble, et dans quel ordre.
+- « pas concerné » : son appel de démarrage n'est pas fait, ou il n'a pas
+  encore de zone. Rien à mettre à jour : dis-le-lui et arrête-toi.
+- « L'espace ne reconnaît pas le code membre » : il vérifie son code dans
+  env.local.txt, puis tu relances.
+Lis maj-espace\verif.json (tu en as le droit) : son bloc "pack" te servira
+à l'étape 6 (zones, sites connus, artisans, demandes à ranger,
+encaissements, changements à expliquer).
+
+------------------------------------------------------------------------
+ÉTAPE 2 — LE PACK GOOGLE ADS
+------------------------------------------------------------------------
+Dis au membre : « Je mets à jour ton pack Google Ads. Il télécharge la
+dernière version depuis ton espace et envoie ton rapport de campagnes.
+Ton fichier env.local.txt n'est pas touché. » Puis, dans le dossier du
+pack Google Ads :
+    python mettre_a_jour.py
+- Cherche dans la sortie la ligne « Rapport envoye ». Si elle y est :
+  c'est bon.
+- mettre_a_jour.py absent du dossier : le membre le télécharge depuis son
+  espace (fenêtre « Mets à jour ton pack ») et le pose dans le dossier du
+  pack.
+- Le script pose une question (plusieurs dossiers du pack) ou s'arrête sur
+  « Erreur inattendue » : demande au membre de double-cliquer lui-même sur
+  mettre_a_jour.py et de te dire ce qui s'affiche.
+- « signature invalide » : n'installe rien à la main. Note-le pour le
+  compte rendu, Léo doit le savoir.
+- Pas de « Rapport envoye » (connexion Google expirée, etc.) : note-le et
+  continue. Ne refais pas la connexion Google dans cette session.
+
+------------------------------------------------------------------------
+ÉTAPE 3 — CHAQUE SITE AU DERNIER MOTEUR
+------------------------------------------------------------------------
+Le « moteur », c'est la partie fixe du site : les dossiers api\ et lib\,
+demandes.html, stats-vue.js. Les pages et les photos n'en font pas partie.
+    python maj_espace.py sites
+dit, pour chaque site connu, si son moteur est à jour. Un site [A JOUR]
+n'a pas besoin de cette étape (fais quand même le point f). Pour chaque
+site [A METTRE A JOUR] ou [ANCIEN MODELE], UN SITE À LA FOIS :
+
+a. Trouve son dossier (liste de l'étape 0). Si tu n'es pas sûr de quel
+   dossier va avec quelle adresse, demande au membre.
+b. Regarde ce qui changerait, sans rien copier :
+       python maj_espace.py moteur-copier --dossier "<dossier du site>"
+   Explique au membre en deux phrases : « Je remplace le moteur de ton
+   site par la dernière version. Tes pages, tes photos, tes demandes et
+   tes stats ne bougent pas, et je garde une copie de l'ancien moteur. »
+c. Les pièges, à regarder AVANT de copier :
+   - FICHIERS RETOUCHÉS (lignes « ! » du résumé) : le site a un réglage
+     maison dans un fichier du moteur (un tri des demandes, un champ en
+     plus, un message différent). Le script ne les remplace pas. Pour
+     chacun : ouvre le fichier du site ET celui du pack (moteur-site/, même
+     chemin), et reporte dans le fichier du site ce que le pack apporte
+     (l'envoi à l'espace, le nom du particulier, les mesures) sans rien
+     retirer du réglage du membre. Montre-lui le changement avant de
+     l'enregistrer. Si tu n'es pas sûr de toi, ne touche pas : note-le
+     dans « reste à faire ». N'utilise --ecraser-maison que si le membre
+     te le demande après que tu lui as dit ce qu'il perd.
+   - TEST A/B EN COURS : le moteur ne change aucune page, mais remettre le
+     site en ligne pendant un test fait apparaître, dans ses stats,
+     l'alerte « site remis en ligne pendant le test ». Dis-le au membre
+     et laisse-le choisir : attendre la fin du test (tu notes « moteur à
+     mettre à jour après le test » et tu passes au site suivant), ou le
+     faire maintenant. S'il choisit maintenant : ajoute --malgre-test à la
+     commande, et écris une ligne dans TESTS-AB.md du site (« moteur mis à
+     jour le …, aucune page changée »).
+   - « Pas de .vercel\project.json » : le dossier n'est pas relié à son
+     site sur Vercel. NE LANCE PAS la mise en ligne : elle créerait un
+     nouveau site vide, sans base ni variables. Demande au membre si
+     c'est bien le bon dossier ; relie-le avec lui (npx vercel link, en
+     choisissant le projet qui existe déjà), ou note-le et passe.
+   - « Pages sans la ligne /api/suivi » ou « ancienne ligne
+     /api/clarity » : ces pages marchent, mais ne remontent ni visite ni
+     clic. Ne les modifie pas (règle 4). Note-le pour le compte rendu :
+     « site X : ajouter la ligne de suivi dans les pages, avec le guide du
+     site ».
+   - « Fichiers de api\ qui ne viennent pas du moteur » : ils restent en
+     place. Si le membre avait fait faire un réglage maison dans un
+     fichier du moteur (une notification en plus, par exemple), il est
+     remplacé : la copie est dans maj-espace\sauvegardes. Dis-le-lui.
+d. Avec son accord, copie :
+       python maj_espace.py moteur-copier --dossier "<dossier du site>" --oui
+   Puis, dans le dossier du site : node --check api/stats.js et
+   node --check api/moteur.js (si Node est installé) : aucune erreur.
+e. Remets le site en ligne. Dis d'abord au membre : « Je remets ton site
+   en ligne, avec le même contenu et le nouveau moteur. » Dans le dossier
+   du site :
+       npx vercel --prod --yes
+   - Seulement si .vercel\project.json existe (voir c).
+   - « not logged in » ou une demande de connexion : c'est le membre qui
+     se connecte (npx vercel login, dans son terminal). Tu ne tapes aucun
+     mot de passe.
+   - La mise en ligne échoue : ne bricole pas le moteur. Remets l'ancien
+     en place depuis maj-espace\sauvegardes si le site en ligne est
+     cassé, note l'erreur pour le compte rendu, passe au site suivant.
+   Puis vérifie :
+       python maj_espace.py sites
+   Le site doit passer [A JOUR]. Tu peux aussi ouvrir
+   https://<le site>/api/moteur : la page affiche {"ok":true,"moteur":2}
+   (ou un numéro plus grand).
+f. Ses propres visites. Demande au membre d'ouvrir chaque site UNE FOIS
+   avec ?moi=1 au bout de l'adresse (exemple : https://son-site.fr/?moi=1),
+   sur son téléphone ET sur son ordinateur. À partir de là, ses visites ne
+   comptent plus dans ses stats. Attends qu'il te dise que c'est fait
+   (tu cocheras la case à l'étape 6).
+
+------------------------------------------------------------------------
+ÉTAPE 4 — LES DEMANDES
+------------------------------------------------------------------------
+But : faire remonter dans l'espace toutes les demandes déjà reçues par ses
+sites, et sortir des compteurs ses propres demandes de test.
+
+a. Le fichier des mots de passe. Dis au membre, mot pour mot :
+   « Dans le dossier du pack, ouvre acces-sites.exemple.txt, enregistre-le
+   sous le nom acces-sites.txt, et écris dedans une ligne par site :
+       ton-site.fr = le mot de passe de ta page /demandes
+   Enregistre, ferme, et dis-moi "c'est fait". Je n'ouvre pas ce fichier :
+   seul le script le lit, et il reste sur ton ordinateur. »
+   Tu ne crées pas ce fichier à sa place et tu ne lui demandes pas ses mots
+   de passe.
+b. Lis les demandes :
+       python maj_espace.py demandes-lire
+   Pour chaque site, le script affiche un tableau numéroté : n°, date,
+   service, commune, nom, statut. Sans téléphone, sans e-mail, sans
+   adresse, sans message. Le même tableau est dans
+   maj-espace\demandes_<site>.txt (celui-là, tu peux le lire).
+   - « refuse le mot de passe » : le membre corrige sa ligne lui-même,
+     puis tu relances. Les autres sites continuent.
+c. UN SITE À LA FOIS : montre le tableau au membre et demande :
+   « Dans cette liste, lesquelles sont tes propres tests (les demandes que
+   tu as envoyées toi-même pour essayer) ? Donne-moi leurs numéros. »
+   Aide-le : un nom comme « test », son propre prénom, une date d'avant le
+   lancement de sa campagne. Mais c'est lui qui décide.
+d. Montre ce qui partirait :
+       python maj_espace.py demandes-envoyer --site <domaine> --tests 3,7,12
+   (sans --tests s'il n'y a aucun test ; 3-6 veut dire de 3 à 6). Le script
+   annonce : « je vais envoyer N demandes (service, commune, statut, nom,
+   date, page) dont K marquées test ». Lis cette phrase au membre. S'il
+   est d'accord :
+       python maj_espace.py demandes-envoyer --site <domaine> --tests 3,7,12 --oui
+   Le script affiche ce que l'espace a reçu et ce qui était nouveau pour
+   lui. Garde ces chiffres pour le compte rendu.
+   - Une erreur dans les tests désignés : relance avec les bons numéros ;
+     --non-tests 7 retire la marque de la demande n° 7.
+e. Un site qui n'a pas de page /demandes (pas le moteur B2Boomers) : ses
+   demandes ne peuvent pas remonter. Note-le.
+
+------------------------------------------------------------------------
+ÉTAPE 5 — LES STATS DES SITES
+------------------------------------------------------------------------
+Dis au membre : « Je demande à chacun de tes sites d'envoyer ses compteurs
+de visites à ton espace. Ce ne sont que des nombres par jour : rien sur
+tes visiteurs. » Puis :
+    python maj_espace.py stats-envoyer
+- [ENVOYE] : c'est bon. Le site renverra son rapport tout seul chaque
+  matin.
+- [ANCIEN] : ce site n'avait pas le moteur de stats. Explique : « Pour les
+  visites, rien n'est rétroactif : ton site ne les comptait pas avant. Ça
+  remonte à partir de maintenant. Tes demandes, elles, sont bien
+  remontées. » Si son moteur vient d'être mis à jour à l'étape 3, relance
+  la commande.
+- [PAS RELIE] : le site n'a pas la variable B2B_CODE_MEMBRE sur Vercel.
+  Sans elle, il n'envoie rien à l'espace (ni stats, ni nouvelles
+  demandes). C'est le membre qui l'ajoute : vercel.com › son projet ›
+  Settings › Environment Variables › nom B2B_CODE_MEMBRE, valeur : son
+  code membre. Puis tu remets le site en ligne (étape 3 e) et tu relances.
+- [REFUSE] : mot de passe à corriger par le membre dans acces-sites.txt.
+- [ECHEC] : le site a essayé, l'espace n'a pas accepté. Voir la panne 7.
+
+------------------------------------------------------------------------
+ÉTAPE 6 — LES QUESTIONS, UNE PAR UNE
+------------------------------------------------------------------------
+Relance d'abord  python maj_espace.py etat  et relis maj-espace\verif.json :
+le bloc "pack" dit ce que l'espace sait déjà. Ne pose une question que si
+la réponse manque. Passe les blocs dont le point est déjà [OK].
+
+Pour chaque bloc ci-dessous : pose les questions une par une, écris les
+réponses dans un fichier JSON du dossier maj-espace (exemple :
+maj-espace\reponses-artisans.json), montre ce qui partirait :
+    python maj_espace.py ecrire maj-espace\reponses-artisans.json
+puis, quand le membre a dit oui :
+    python maj_espace.py ecrire maj-espace\reponses-artisans.json --oui
+Le fichier est une liste d'actions : [ {"action": "...", ...}, ... ].
+Le script n'accepte que les actions décrites ici. Les zones se désignent
+par leur "id" (verif.json › pack › zones).
+
+A. Le budget de départ (si pack.budget.montant est vide ou sous 250)
+   « Quel budget pub exact avais-tu mis de côté pour démarrer, en euros ? »
+       {"action": "budget", "montant": 600}
+   (250 au minimum. Il ne sait plus : le montant le plus proche dont il
+   est sûr, sinon rien.)
+
+B. Ses artisans (pack.artisans : ceux qui existent, avec "manque" = les
+   champs vides). D'abord : « Avec quels artisans travailles-tu ou as-tu
+   travaillé ? Donne-moi juste les noms. » Puis, artisan par artisan, une
+   question à la fois, seulement pour ce qui manque :
+   - sur quelle zone il est ;
+   - il est en test (il reçoit des demandes sans avoir payé) ou client
+     (il a payé) ;
+   - le lien du site fait pour lui ;
+   - ce qu'il fait (q1), jusqu'où il se déplace (q3), son équipe (q6) ;
+   - combien de demandes tu lui as envoyées, combien de rendez-vous,
+     combien de chantiers proposés, combien de devis signés ;
+   - combien il t'a payé en tout (ce total sert à vérifier le bloc D : tu
+     ne l'envoies pas ici).
+       {"action": "artisan", "nom": "Dupont Élagage", "zone": "<id de la zone>",
+        "statut": "client", "site": "elagage-dijon.fr",
+        "setting": {"q1": "élagage, abattage", "q3": "30 km autour de Dijon", "q6": "2 personnes"},
+        "qte": {"envoyees": 8, "rdv": 3, "chantiers": 2, "signes": 1}}
+   Pour un artisan déjà dans l'espace, ajoute "id": "<son id>" (lu dans
+   verif.json) et seulement les champs à compléter. statut : "test" ou
+   "client" ("arrete" s'il a arrêté). Ne mets que ce que le membre a dit.
+   Envoie les artisans AVANT les blocs C et D.
+
+C. Les demandes à ranger (pack.demandes_a_ranger : id, jour, service,
+   commune, nom, site). Pour chacune : sa zone, l'artisan qui l'a reçue,
+   où elle en est. Ne pose pas 100 fois la même question : une question
+   peut porter sur un groupe. Par exemple, site par site : « Toutes les
+   demandes de ce site sont bien pour ta zone … ? », puis montre-les par
+   paquets de 10 (n°, date, service, commune, nom) : « Lesquelles as-tu
+   envoyées à … ? Où en sont-elles ? »
+       {"action": "demande_suivi", "id": "<id de la demande>", "zone": "<id de la zone>",
+        "artisan_nom": "Dupont Élagage", "suivi": "envoyee"}
+   suivi : "nouvelle" (pas encore traitée), "envoyee" (envoyée à
+   l'artisan), "sans_reponse" (le particulier ne répond pas), "rdv"
+   (rendez-vous pris), "devis" (devis fait), "signe" (signé). Une demande
+   pas encore envoyée : seulement la zone. Une demande de test oubliée à
+   l'étape 4 :
+       {"action": "demande_test", "id": "<id de la demande>", "test": true}
+   Une demande arrivée par téléphone, jamais passée par le site :
+       {"action": "demande_ajouter", "service": "Abattage", "commune": "Dijon",
+        "jour": "2026-11-10", "zone": "<id de la zone>", "suivi": "envoyee"}
+
+D. Les encaissements (pack.encaissements : ceux déjà notés). Pour chaque
+   artisan client : « Combien t'a-t-il payé, et quel jour ? » Un paiement
+   par ligne. Montants TTC, comme sur sa facture.
+       {"action": "encaissement", "montant": 1260, "jour": "2026-11-03",
+        "artisan_nom": "Dupont Élagage"}
+   Vérifie avec lui que la somme des lignes fait bien le total qu'il t'a
+   donné au bloc B. S'il ne retrouve que le total : une seule ligne, au
+   jour du dernier paiement, avec "note": "total, détail non retrouvé".
+   Deux paiements du même montant le même jour par le même artisan :
+   ajoute "note" et un "ref" différent à la seconde ligne (par exemple
+   "ref": "enc-dupont-2").
+
+E. Les changements de campagne pas expliqués
+   (pack.changements_a_expliquer : cle, jour, campagne, resume). Pour
+   chacun : « Le …, tu as changé … sur ta campagne … . Pourquoi ? »
+       {"action": "expliquer", "cle": "<cle>", "pourquoi": "sa raison, avec ses mots"}
+   Il ne s'en souvient plus : n'invente pas, laisse-le et note-le.
+
+F. Les deux cases que lui seul peut cocher
+   - « Dans Google Ads, l'identité de l'annonceur est-elle vérifiée ? »
+     (Google Ads › Facturation › Validation de l'identité de l'annonceur :
+     il doit lire « Validée ».) S'il ne sait pas, il va voir. Pas
+     vérifiée : ne coche pas, note-le.
+   - « As-tu bien ouvert chacun de tes sites avec ?moi=1, sur ton
+     téléphone et sur ton ordinateur ? » (étape 3 f)
+       {"action": "verif_main", "cle": "identite", "fait": true}
+       {"action": "verif_main", "cle": "moi", "fait": true}
+
+Si le script répond « l'artisan … n'est pas connu » : envoie d'abord sa
+fiche (bloc B). Si une ligne est refusée par l'espace : corrige-la avec le
+membre ou note-la, et continue.
+
+------------------------------------------------------------------------
+ÉTAPE 7 — VÉRIFICATION ET COMPTE RENDU
+------------------------------------------------------------------------
+    python maj_espace.py etat
+Compare avec l'étape 1. Certains points ne passent au vert que le
+lendemain (le rapport Google Ads et les stats des sites partent chaque
+matin) : dis-le au membre.
+
+Écris maj-espace\compte-rendu.json :
+    {"fait":   ["Pack Google Ads à jour, rapport envoyé",
+                "Site elagage-dijon.fr : moteur 2, 14 demandes remontées dont 2 tests"],
+     "manque": ["Site paysage-beaune.fr : test A/B en cours, moteur à mettre à jour après le test",
+                "Identité de l'annonceur pas encore vérifiée dans Google Ads"]}
+20 lignes au plus de chaque côté, 160 caractères par ligne, en français
+simple. Dans « manque » : tout ce qui a échoué ou reste à faire, avec le
+nom du site ou de l'artisan. Jamais de téléphone, d'e-mail, d'adresse, de
+mot de passe. Le script ajoute lui-même le détail par site.
+    python maj_espace.py compte-rendu maj-espace\compte-rendu.json
+Montre-le au membre, puis :
+    python maj_espace.py compte-rendu maj-espace\compte-rendu.json --oui
+
+Pour finir, dis au membre en quelques lignes :
+- ce qui est fait ;
+- ce qui reste à faire, et qui le fait (lui, ou à voir avec Léo) ;
+- qu'il peut supprimer acces-sites.txt et les fichiers
+  maj-espace\demandes_….json (ils contiennent ses mots de passe et les
+  coordonnées de ses demandes : ils ne sont jamais sortis de son
+  ordinateur) ;
+- qu'il peut ouvrir son espace : le bandeau de vérification montre ce qui
+  est passé au vert.
+
+------------------------------------------------------------------------
+PANNES COURANTES ET SOLUTIONS
+------------------------------------------------------------------------
+À lire dès que quelque chose coince (règle 10). Pour chaque panne : ce que
+tu vois, la cause, quoi faire. Ce qui se passe sur vercel.com ou dans
+Google Ads, c'est le membre qui le fait : guide-le clic par clic.
+
+AVANT DE COMMENCER
+1. « python n'est pas reconnu » (ou « python3: command not found »).
+   Cause : Python n'est pas installé, ou pas sous ce nom.
+   Quoi faire : essaie  py maj_espace.py …  (Windows) ou  python3 …  (Mac).
+   Rien ne marche : le membre installe Python depuis python.org (sur
+   Windows, il coche « Add python.exe to PATH » sur le premier écran),
+   ferme puis rouvre Claude Code, et vous reprenez.
+2. « pack incomplet » ou « moteur-site introuvable ».
+   Cause : le fichier a été sorti du pack, ou le zip n'est pas dézippé.
+   Quoi faire : le membre dézippe tout le pack (clic droit › Extraire
+   tout) dans son dossier B2Boomers. Lance les commandes depuis le dossier
+   Pack_Mise_a_jour_Espace, celui qui contient maj_espace.py ET moteur-site.
+3. Aucun site trouvé, ou il en manque un (étape 0).
+   Cause : le dossier du site est ailleurs sur l'ordinateur (Bureau,
+   Documents, un autre disque), ou sur un autre ordinateur.
+   Quoi faire : demande au membre où il est, puis relance  reperer  avec
+   --racine "<le dossier qui contient ses sites>". Le dossier n'existe
+   plus sur cet ordinateur : le site ne peut pas recevoir le nouveau moteur
+   aujourd'hui. Ses demandes remontent quand même (étape 4). Note-le.
+4. « connexion securisee refusee » ou « pas de reponse a temps ».
+   Cause : un antivirus (souvent Avast ou AVG) filtre les connexions, ou
+   la connexion internet a coupé.
+   Quoi faire : relance une fois. Si ça recommence, le membre coupe
+   « l'analyse HTTPS » de son antivirus (Avast › Menu › Paramètres ›
+   Protection › Agents principaux › Agent Web › décocher « Activer
+   l'analyse HTTPS »), vous finissez, puis il la remet.
+5. Le bandeau ou le script dit « pas concerné ».
+   Cause : pas encore de zone ou appel de démarrage pas fait.
+   Quoi faire : rien. Ce n'est pas une panne, le pack ne le concerne pas
+   encore.
+
+LES SITES
+6. Le membre ne retrouve plus le mot de passe de sa page /demandes.
+   Cause : il l'a choisi à la création du site, c'est la variable
+   ADMIN_PASSWORD du site sur Vercel.
+   Quoi faire : il regarde d'abord dans le dossier du site, fichier
+   .env.local, ligne ADMIN_PASSWORD (il l'ouvre lui-même, pas toi). Sinon :
+   vercel.com › le projet du site › Settings › Environment Variables ›
+   ADMIN_PASSWORD › les trois points › Edit : il lit la valeur, ou il en
+   écrit une nouvelle et clique Save. S'il l'a changée : remets le site en
+   ligne (étape 3 e), sinon l'ancien mot de passe reste actif. Puis il
+   l'écrit dans acces-sites.txt.
+7. [ECHEC] à l'étape 5 : « le site a essayé, l'espace n'a pas accepté ».
+   Cause la plus fréquente : sur Vercel, la variable B2B_CODE_MEMBRE de ce
+   site est mal écrite (une lettre fausse, un espace avant ou après, des
+   guillemets, un autre code). Signe qui confirme : ce site n'a jamais
+   fait remonter de demande dans l'espace.
+   Quoi faire : vercel.com › le projet de CE site › Settings › Environment
+   Variables › B2B_CODE_MEMBRE › Edit. La valeur doit être exactement son
+   code membre (en haut de son espace, forme B2B-XXXXX), sans rien autour,
+   et la case « Production » cochée. Save. Remets le site en ligne (étape
+   3 e) : une variable changée ne compte qu'après une remise en ligne.
+   Relance  stats-envoyer . Si la variable était déjà bonne : relance une
+   fois deux minutes plus tard, puis note-le.
+8. [PAS RELIE] : la variable B2B_CODE_MEMBRE n'existe pas sur ce site.
+   Quoi faire : même chemin que la panne 7, bouton « Add » : nom
+   B2B_CODE_MEMBRE, valeur son code, Production cochée. Remise en ligne,
+   puis  stats-envoyer .
+9. Le site reste [A METTRE A JOUR] après la remise en ligne.
+   Cause : la mise en ligne est partie sur un autre projet Vercel, ou le
+   nom de domaine pointe sur un autre projet.
+   Quoi faire : ouvre https://<le site>/api/moteur . S'il n'affiche pas
+   {"ok":true,"moteur":2}, lis le nom du projet dans .vercel\project.json
+   du dossier et demande au membre de vérifier, sur vercel.com, que son
+   nom de domaine est bien dans CE projet (Settings › Domains). Si le
+   domaine est sur un autre projet : c'est l'autre dossier qu'il faut
+   mettre à jour. Cherche-le avec lui.
+10. « vercel » demande une connexion, ou « not logged in ».
+   Quoi faire : le membre tape lui-même  npx vercel login  dans son
+   terminal et suit le lien. Il choisit le même compte que celui de ses
+   sites. Puis tu relances la mise en ligne.
+11. Le site est cassé après la remise en ligne (page blanche, erreur 500,
+   formulaire qui n'envoie plus).
+   Quoi faire, tout de suite : remets l'ancien moteur depuis
+   maj-espace\sauvegardes\<site-date> (recopie api\, lib\ et les fichiers
+   sauvegardés à leur place), remets en ligne, vérifie que la page
+   s'ouvre. Ensuite seulement, note l'erreur exacte pour le compte rendu.
+   Ne laisse jamais un site cassé en ligne pour passer à la suite.
+12. Un site n'a aucune stat d'avant aujourd'hui.
+   Cause : l'ancien moteur ne comptait pas les visites.
+   Quoi faire : rien, ce n'est pas une panne. Dis-le simplement : « Les
+   visites se comptent à partir d'aujourd'hui. Tes demandes, elles, sont
+   toutes remontées. »
+
+LES DEMANDES ET LES CAMPAGNES
+13. Le bandeau dit que Google compte bien moins de conversions que
+   l'espace n'a de demandes.
+   Cause la plus fréquente : des demandes de test du membre sont encore
+   comptées. Une conversion Google ne se compte qu'après un clic sur une
+   annonce : ses propres essais n'en font pas.
+   Quoi faire : reprends le tableau du site (étape 4 c) et marque ses
+   tests. L'écart reste grand avec de vraies demandes : le suivi des
+   conversions est à régler, avec l'onglet Optimisation de son espace.
+   Note-le, ne touche pas à Google Ads dans cette session.
+14. Le bandeau dit que le site compte bien moins de visites que de clics
+   payés.
+   Cause : l'annonce envoie vers une autre adresse que ce site, ou des
+   pages n'ont pas la ligne /api/suivi (signalé à l'étape 0).
+   Quoi faire : note quel cas c'est pour le compte rendu. Tu ne modifies
+   ni les annonces ni les pages (règle 4).
+15. Pas de « Rapport envoye » à l'étape 2.
+   Cause la plus fréquente : la connexion Google du pack a expiré.
+   Quoi faire : note-le et continue, le reste du pack ne dépend pas de ce
+   rapport. À la fin, dis au membre de relancer son pack Google Ads comme
+   d'habitude : il lui redemandera de se connecter à Google.
+16. « L'espace a eu une panne » ou une erreur 500.
+   Quoi faire : attends une minute et relance la même commande. Rien ne
+   part en double.
+17. Le membre ne sait pas répondre à une question (le rayon d'un artisan,
+   une date de paiement, la raison d'un changement).
+   Quoi faire : n'invente rien, laisse vide et note-le dans « manque ».
+   Le point restera à régler dans son espace : c'est normal, il le
+   complétera quand il aura l'information.
+18. Un point ne passe pas au vert alors que tout est fait.
+   Cause : le rapport Google Ads et les stats des sites n'arrivent qu'une
+   fois par jour.
+   Quoi faire : dis-lui de regarder demain matin. Si c'est toujours rouge
+   demain, il relance juste  python maj_espace.py etat  et tu regardes le
+   détail du point.

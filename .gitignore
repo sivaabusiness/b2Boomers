@@ -12,3 +12,6 @@ node_modules/
 # Caches Python
 __pycache__/
 *.pyc
+# Pack « Mets à jour mon espace » : mots de passe et copies des demandes, jamais sur GitHub
+**/acces-sites.txt
+**/maj-espace/

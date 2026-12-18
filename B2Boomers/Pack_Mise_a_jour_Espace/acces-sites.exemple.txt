@@ -1,0 +1,20 @@
+# ACCES A TES SITES — a remplir TOI-MEME, pas par Claude.
+#
+# 1. Enregistre une copie de ce fichier sous le nom : acces-sites.txt
+#    (dans ce meme dossier).
+# 2. Pour CHACUN de tes sites, ecris une ligne :
+#
+#        domaine = mot de passe de ta page /demandes
+#
+#    Le domaine, c'est l'adresse de ton site sans « https:// » ni « www. ».
+#    Le mot de passe, c'est celui que tu tapes pour ouvrir ton-site/demandes.
+# 3. Enregistre, ferme le fichier, puis dis a Claude « c'est fait ».
+#
+# Ce fichier reste sur ton ordinateur. Le script s'en sert pour lire tes
+# demandes et declencher l'envoi de tes stats ; il ne l'affiche jamais et ne
+# l'envoie nulle part. Claude ne doit pas l'ouvrir. Tu peux le supprimer quand
+# la mise a jour est finie.
+#
+# Les lignes qui commencent par # ne comptent pas. Exemple (a remplacer) :
+
+ton-site-elagage.fr = ton mot de passe

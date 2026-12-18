@@ -1,0 +1,58 @@
+PACK « METS À JOUR MON ESPACE » — mode d'emploi
+===============================================
+
+À quoi il sert
+Ton espace B2Boomers ne sait pas encore tout ce que tu as fait : un site
+pas à jour, des demandes jamais remontées, des stats qui manquent, des
+artisans et des paiements pas notés. Ce pack remet tout d'aplomb en une
+session, avec ton Claude Code. Compte 30 à 45 minutes.
+
+Comment le lancer
+1. Dézippe ce pack dans ton dossier B2Boomers (celui où sont ton pack
+   Google Ads et les dossiers de tes sites).
+2. Ouvre Claude Code dans ton dossier B2Boomers.
+3. Glisse le fichier METS_A_JOUR_MON_ESPACE.txt dans la conversation et
+   écris : « Suis les instructions du fichier joint. »
+4. Claude te guide, étape par étape. Il te montre toujours ce qui va
+   partir avant de l'envoyer, et te pose ses questions une par une.
+
+Ce qu'il te faut sous la main
+- le mot de passe de la page /demandes de chacun de tes sites (c'est toi
+  qui l'écris dans un fichier, Claude ne le voit pas) ;
+- ce que tes artisans t'ont payé, et quand ;
+- ton téléphone, pour ouvrir tes sites une fois avec ?moi=1.
+
+Ce que le pack fait
+- il met à jour ton pack Google Ads et envoie ton rapport de campagnes ;
+- il met le moteur de chaque site à la dernière version (tes pages et tes
+  photos ne changent pas ; une copie de l'ancien moteur est gardée) ;
+- il fait remonter dans ton espace les demandes déjà reçues par tes
+  sites, et sort des compteurs tes propres demandes de test ;
+- il fait envoyer les stats de tes sites ;
+- il note tes réponses : budget de départ, artisans, demandes rangées,
+  encaissements, raisons de tes changements de campagne ;
+- il laisse un compte rendu dans ton espace (Léo le lit).
+
+Ce qu'il envoie à ton espace
+- pour chaque demande : la date, le service, la commune, le nom, le
+  statut, la page du site ;
+- les compteurs de visites de tes sites (des nombres par jour) ;
+- tes réponses aux questions ;
+- le compte rendu.
+
+Ce qu'il n'envoie JAMAIS
+- le téléphone, l'e-mail, l'adresse ou le message d'un particulier ;
+- tes mots de passe ;
+- tes accès Google.
+La copie complète de tes demandes et ton fichier de mots de passe restent
+sur ton ordinateur. Tu peux les supprimer à la fin (Claude te le
+rappelle).
+
+Dans ce pack
+  METS_A_JOUR_MON_ESPACE.txt   les instructions à joindre à Claude Code
+  maj_espace.py                le script que Claude lance
+  acces-sites.exemple.txt      le modèle du fichier de tes mots de passe
+  moteur-site\                 le dernier moteur des sites
+  LISEZ-MOI.txt                ce fichier
+
+Un souci ? Écris à Léo avec ce que Claude t'a répondu.
