@@ -24,13 +24,19 @@ Fichiers de connaissances :
   (compte 2913512599, CPC manuel, budget partagé 20 €/jour). Les demandes sont vendues à des artisans.
 - Une demande n'est transmise qu'à UNE entreprise (mentions légales : « transmise à une entreprise locale »).
   Le site promet « vos coordonnées ne sont jamais revendues » : ne jamais vendre la même demande à deux artisans.
-- Artisans (qui achète quoi, à quel prix) :
-  - Reyes élagage (Manolo Reyes, Lens) : élagage, abattage, haies, tonte. 126 €/demande. Avis et photos autorisés.
-  - JS Aménagement (Jonathan Sueur, Avion) : clôtures, portails, terrasses, création, gazon, tonte. Pack de 5 = 935 € (187 €/demande).
-    Autorisation photos/logo/avis PAS signée : rien de JS sur le site tant qu'elle ne l'est pas.
-  - Prix d'une demande de tonte : à fixer avec eux (elle rapporte moins à l'artisan).
-  - ArboGrimp (Christophe) : semaine d'essai début décembre (bassin, entretien ; demande du 25/11 transmise le 03/12).
-    Avis prêts dans AVIS_ARBOGRIMP.md, autorisation pas signée. Statut actuel à confirmer avec l'utilisateur.
+- Artisans (au 18/12 ; aucun n'a encore PAYÉ : les demandes ne rapportent rien tant qu'un artisan ne paie pas) :
+  - Reyes élagage (Manolo, Lens) : élagage, abattage, haies, tonte. EN TEST. 126 €/demande prévu. 40 km autour de Lens,
+    Manolo + son fils (+ collègues parfois), assuré. Avis et photos autorisés. 1 demande envoyée (14/12) : client n'en avait plus besoin.
+  - JS Aménagement (Jonathan, Avion) : clôtures, portails, terrasses, création, gazon, tonte. EN TEST, rien payé ; pack de 5 = 935 €
+    prévu. 50 km autour de Lens, équipe de 3, prêt à embaucher. FERMÉ du 19/12 au 03/01. 4 demandes envoyées → 4 devis, tous en
+    attente des assurances (réponse en janvier). Autorisation photos/logo/avis PAS signée : rien de JS sur le site.
+  - ArboGrimp (Christophe) : ARRÊTÉ (voulait payer au chantier signé, pas à la demande). 2 demandes reçues (bassin : rdv début janvier).
+  - Cherché : un 3e artisan CLÔTURE (demandes de clôture sans acheteur pendant la fermeture de JS).
+  - Une demande ne va qu'à UNE entreprise ; un 2e devis seulement avec l'accord du client.
+  - Prix d'une demande de tonte : à fixer.
+- Vraies demandes (au 18/12) : 11 = 9 formulaires + 2 appels (Mazingarbe 09/12, Aire-sur-la-Lys 10/12). Clôture : 8 sur 11.
+  L'appel de Loison-sous-Lens du 10/12 = la même personne que le formulaire du 05/12 (ne pas compter deux fois).
+- Pas de hausse de budget tant qu'aucun artisan ne peut acheter les demandes en plus (fêtes : JS fermé).
 - Zone d'intervention : 40-50 km autour de Lens.
 - Conversions Google : vérifiées par l'utilisateur le 16/12 (clic sur le numéro pas compté comme demande).
 - Alertes Telegram du rapport quotidien : reçues chaque jour par l'utilisateur (seuils de coupe, clic tél., CTR…).
