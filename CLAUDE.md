@@ -93,6 +93,10 @@ Fichiers de connaissances :
   mettre l'ancien dossier à la corbeille d'abord). Identifiants : ~/Desktop/B2Boomers/Pack_B2Boomers/env.local.txt
   (jamais affiché, jamais commité). Les --apply sont lancés par l'utilisateur, après un --dry.
 - Mise en ligne du site (vercel --prod) seulement après un « oui » de l'utilisateur, captures avant/après d'abord.
+- DANGER (incident 16-18/12) : le projet Vercel est relié à GitHub (branche main, sans dossier racine). Toute fusion
+  vers main publiait la RACINE du dépôt = site vide (404) ; site hors ligne ~46 h. Le fichier vercel.json À LA RACINE
+  (git.deploymentEnabled: false) bloque ces mises en ligne automatiques : ne jamais le supprimer. Seule mise en ligne :
+  vercel --prod depuis site-paysagiste-artois/. Après chaque fusion vers main : vérifier que allopaysagisteartois.fr répond 200.
 - GitHub : l'utilisateur autorise Claude (16/12) à fusionner LUI-MÊME ses demandes de fusion vers main, sans les lui
   faire valider : travailler sur la branche claude/…, ouvrir la demande, la fusionner (gh api …/merge), le dire en une ligne.
   main doit toujours contenir la dernière version (mémoire, journal, site) pour les nouvelles discussions.
