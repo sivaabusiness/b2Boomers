@@ -16,6 +16,7 @@ Puis répondre avec la règle appliquée et le chiffre qui la justifie. Si une i
 Fichiers de connaissances :
 - connaissances/coaching-leo-google-ads.md (pack 2.8.0 : le skill 2.13.0 passe devant) : le document de Léo « lire, réagir, optimiser » (stades, seuils,
   annonces, site P7, négatifs, conversions, où cliquer, routine).
+- connaissances/live-leo-2026-12.md : remarques de Léo en live rapportées par l'utilisateur (« On vous rappelle » → à tester).
 - connaissances/analyser-une-campagne.md : PDF « Analyser une campagne » + prompt A1 (= P1) : l'audit en 8 étapes,
   lecture fine (taux d'impressions, rouge, CPC payé), symptôme → action, artisans. Originaux dans connaissances/sources/.
 
@@ -91,7 +92,7 @@ Fichiers de connaissances :
   page est impossible (Léo : 10 clics/jour minimum sur le groupe). Léo : un seul changement de site à la fois.
 - Corrections P7 de Léo : « Étape 1 sur 2 · 30 secondes » et « Remplissez le formulaire pour obtenir un prix en
   2 minutes » faites le 19/12 (avec le formulaire entier dans le 1er écran mobile) ; « ← Modifier » existe déjà.
-  Reste : avis juste sous le 1er écran. Refusé (skill) : enlever « On vous rappelle », « Appeler votre artisan ».
+  Reste : avis juste sous le 1er écran. « On vous rappelle » / « Appeler votre artisan » : à tester en A/B (IDEES_TESTS_AB.md n°6), pas en direct.
 - Les pages par service restent : ce sont elles qui convertissent (clôture ≈ 9 %) et elles servent au référencement.
 
 ## Façon de travailler
