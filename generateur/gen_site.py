@@ -611,7 +611,43 @@ html{scroll-behavior:smooth}
 @media(hover:hover){.btn:hover,form button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(110,45,25,.9)}
 .btn-blanc:hover,.btn-appel:hover{box-shadow:0 14px 24px -12px rgba(0,0,0,.4)}}
 .btn:active,form button[type=submit]:active{transform:translateY(0);box-shadow:0 4px 10px -8px rgba(110,45,25,.9)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,form button[type=submit]{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}"""
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,form button[type=submit]{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* 19/12 : le formulaire (tous les choix, « je ne sais pas » compris) tient dans le 1er écran du téléphone */
+.question{line-height:1.15}
+.choix a,.choix button{font-weight:700}
+.choix [data-ic]::after,.form-card .choix .tuile::after{content:"›";margin-left:auto;padding-left:6px;font-size:24px;line-height:1;font-weight:700;color:var(--brique)}
+.form-card .choix .tuile:has(img)::after{display:none}
+@media(max-width:820px){
+ .ariane,.sv-hero .kicker{display:none}
+ .sv-hero .pastille{margin:0 0 8px;padding:5px 12px;font-size:14px}
+ .sv-hero .wrap{padding-top:34px;padding-bottom:16px}
+ .sv-hero::before{background:linear-gradient(to bottom,rgba(34,42,36,.35) 0,rgba(34,42,36,.88) 34px,var(--sauge-f) 90px)}
+ .sv-hero h1{font-size:22px;line-height:1.15}.sv-hero .phrase{font-size:15.5px;margin:6px 0 0}
+ .sv-hero .act{margin-top:10px}.sv-hero .act .btn{min-height:44px}
+ .sv-hero-g{gap:10px}.sv-hero .carte-devis{padding:14px 14px 12px}.sv-hero .carte-devis h3{display:none}
+ .prog{margin-bottom:8px}.pas{font-size:13px;margin-bottom:4px}
+ .question,.carte-devis .question,.form-card .question{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:19px;color:var(--texte);letter-spacing:-.01em;margin:0 0 10px}
+ .sv-hero .carte-devis .choix{grid-template-columns:1fr 1fr;gap:8px}
+ .choix a,.choix button{min-height:50px;padding:5px 8px;gap:7px;font-size:15.5px;line-height:1.18}
+ [data-ic]::before{width:20px;height:20px}
+ .choix [data-ic]::after{font-size:18px;padding-left:0}
+ .hero .wrap{padding-top:96px;gap:14px}
+ .hero .phrase{margin:8px 0 12px}
+ .hero .btn-blanc{min-height:48px}
+ .form-card .pas{color:var(--brique);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+ .form-card .choix a:has(img){flex-direction:row;align-items:center;padding:0 8px 0 0;gap:8px;min-height:56px}
+ .form-card .choix a:has(img) img{width:52px;height:56px;border-radius:0}
+ .form-card .choix a:has(img) span{padding:4px 0;font-size:15px}
+ .hero .wrap{padding-top:70px}
+ .hero h1{font-size:25px}
+ .choix .tuile:last-child{min-height:46px}
+ .carte-form{padding:14px}.local{display:none}
+ .bandeau{height:215px}.bandeau .wrap{padding-bottom:52px}.bandeau h1{font-size:22px}
+}
+@media(max-width:820px){.choix > :last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:380px){.hero .btn-blanc,.sv-hero .act .btn{font-size:16px;padding-left:10px;padding-right:10px}
+ .question,.carte-devis .question,.form-card .question{font-size:17.5px}
+ .choix [data-ic]::after{display:none}.choix a,.choix button{font-size:15px;padding:6px 8px}}"""
 
 def head(title, desc, preload, noindex=False, css="", canon=None, ld=None):
     return f"""<!DOCTYPE html>
@@ -733,7 +769,9 @@ def accueil():
     </div>
 <div class="form-card" id="devis-bloc" data-cacher-barre>
   <h2>Recevez votre devis gratuit</h2>
-  <p class="question">Quels travaux ?</p>
+  <div class="prog" aria-hidden="true"><i></i></div>
+  <p class="pas">Étape 1 sur 2 · 30 secondes</p>
+  <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
   <div class="choix">
 {tuiles}
     <a class="tuile" href="devis.html">Autre / je ne sais pas</a>
@@ -988,9 +1026,9 @@ def tunnel(s):
 <form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" novalidate>
   <div data-etape="1">
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 1 sur 2</p>
+    <p class="pas">Étape 1 sur 2 · 30 secondes</p>
     <p class="local">Votre projet dans le Pas-de-Calais : Lens, Béthune, Arras et alentours.</p>
-    <p class="question">{s['question']}</p>
+    <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
     <div class="choix">
 {rep}
       <button type="button" data-service="{s['nom']}" data-ic="autre">{s.get('autre', 'Autre / je ne sais pas')}</button>
@@ -1027,9 +1065,9 @@ def devis():
 <form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" novalidate>
   <div data-etape="1">
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 1 sur 2</p>
+    <p class="pas">Étape 1 sur 2 · 30 secondes</p>
     <p class="local">Votre projet dans le Pas-de-Calais : Lens, Béthune, Arras et alentours.</p>
-    <p class="question">Quels travaux ?</p>
+    <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
     <div class="choix">
 {liens}
       <button type="button" data-service="Autre" data-ic="autre">Autre / je ne sais pas</button>
@@ -1279,8 +1317,8 @@ def page_service(q):
 <form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" data-service="{q['nom']}" novalidate AB_A>
   <div data-etape="1" hidden>
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 1 sur 2</p>
-    <p class="question">{sv['question']}</p>
+    <p class="pas">Étape 1 sur 2 · 30 secondes</p>
+    <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
     <div class="choix">
 {rep_sv}
     </div>

@@ -1,0 +1,22 @@
+{
+  "2026-12-19": {
+    "/clotures-portails|phrase-etape2|A|autre|mobile|-|entree": 1,
+    "/clotures-portails|phrase-etape2|A|autre|mobile|-|vue": 1,
+    "~|autre|mobile|-|/clotures-portails": 1,
+    "/clotures-portails|phrase-etape2|A|autre|mobile|-|expo": 1,
+    "/clotures-portails|phrase-etape2|A|autre|mobile|-|f2": 1,
+    "/clotures-portails|phrase-etape2|A|autre|mobile|-|svc:clotures-et-portails-cloture-n": 1,
+    "/|-|-|autre|mobile|-|entree": 3,
+    "/|-|-|autre|mobile|-|vue": 3,
+    "~|autre|mobile|-|/": 0,
+    "/clotures-portails|phrase-etape2|B|autre|mobile|-|vue": 3,
+    "~|autre|mobile|-|/>/clotures-portails": 0,
+    "/clotures-portails|phrase-etape2|B|autre|mobile|-|expo": 3,
+    "/elagage-abattage|phrase-etape2|B|autre|mobile|-|vue": 3,
+    "~|autre|mobile|-|/>/clotures-portails>/elagage-abattage": 0,
+    "/devis-cloture-portail|phrase-etape2|B|autre|mobile|-|vue": 3,
+    "~|autre|mobile|-|/>/clotures-portails>/elagage-abattage>/devis-cloture-portail": 0,
+    "/devis|phrase-etape2|B|autre|mobile|-|vue": 3,
+    "~|autre|mobile|-|/>/clotures-portails>/elagage-abattage>/devis-cloture-portail>/devis": 3
+  }
+}
