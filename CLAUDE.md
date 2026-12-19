@@ -92,7 +92,7 @@ Fichiers de connaissances :
   page est impossible (Léo : 10 clics/jour minimum sur le groupe). Léo : un seul changement de site à la fois.
 - Corrections P7 de Léo : « Étape 1 sur 2 · 30 secondes » et « Remplissez le formulaire pour obtenir un prix en
   2 minutes » faites le 19/12 (avec le formulaire entier dans le 1er écran mobile) ; « ← Modifier » existe déjà.
-  Reste : avis juste sous le 1er écran. « On vous rappelle » / « Appeler votre artisan » : à tester en A/B (IDEES_TESTS_AB.md n°6), pas en direct.
+  Reste : avis juste sous le 1er écran. « On vous rappelle » / bouton « Obtenez votre devis » : à tester en A/B (IDEES_TESTS_AB.md n°6), pas en direct.
 - Les pages par service restent : ce sont elles qui convertissent (clôture ≈ 9 %) et elles servent au référencement.
 
 ## Façon de travailler
