@@ -2,11 +2,6 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<!-- TEST A/B : début — à retirer en fin de test (prompt M4) -->
-<meta name="ab-test" content="phrase-etape2">
-<script>(function(){var t='phrase-etape2',cible='',pageB='',d=document.documentElement,q=location.search,v=(q.match(/[?&]ab=([AB])(&|$)/)||[])[1];if(cible&&(q.match(/[?&]travaux=([\w-]+)/)||[])[1]!==cible)return;try{var s=JSON.parse(localStorage.getItem('ab-'+t)||'null');if(!v)v=s&&s.v&&Date.now()-s.d<42*864e5?s.v:(Math.random()<.5?'A':'B');localStorage.setItem('ab-'+t,JSON.stringify({v:v,d:s&&s.v===v?s.d:Date.now()}));sessionStorage.setItem('ab',JSON.stringify({t:t,v:v}))}catch(e){v=v||'A'}if(v==='B'&&pageB){location.replace(pageB+q);return}d.setAttribute('data-variante',v)})()</script>
-<style>html:not([data-variante="B"]) [data-ab="B"],[data-variante="B"] [data-ab="A"]{display:none!important}</style>
-<!-- TEST A/B : fin -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(/iP(hone|ad|od)/.test(navigator.userAgent))document.querySelector('meta[name=viewport]').content+=',maximum-scale=1'</script>
 <title>Clôtures et portails en Artois : devis gratuit sous 24 h | Allô Paysagiste Artois</title>
@@ -214,7 +209,7 @@ html{scroll-behavior:smooth}
   </div>
   <div data-etape="2" hidden>
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas" data-ab="A">Étape 2 sur 2 · c'est presque fini</p><p class="pas" data-ab="B">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>
+    <p class="pas">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi></b>
       <button type="button" data-retour aria-label="Modifier mon choix de travaux"><span aria-hidden="true">← </span>Modifier</button></p>
     <input type="hidden" name="service" value="">

@@ -81,16 +81,17 @@ Fichiers de connaissances :
   écrire « tout le Pas-de-Calais » serait faux.
 
 ## Règles du site
-- TEST A/B EN COURS : « phrase-etape2 » depuis le 16/12 (voir site-paysagiste-artois/TESTS-AB.md). Pendant le test :
-  AUCUN changement visible sur AUCUNE page du site (règle du kit), sauf bug qui empêche d'envoyer une demande.
+- AUCUN TEST A/B EN COURS depuis le 19/12 (« phrase-etape2 » arrêté, B gardé ; voir site-paysagiste-artois/TESTS-AB.md).
+  Prochain test voulu par l'utilisateur : « look » (photo du haut, fond des pages services, photos des choix, couleur du
+  bouton Appeler), après 7 jours de mesure du formulaire mobile corrigé. Pendant un test : AUCUN changement visible.
 - Voir site-paysagiste-artois/CLAUDE.md (règles du kit : moteur api/ lib/ demandes.html intouchable
   sans prompt du kit, un seul test A/B, pas de faux avis ni fausse urgence, pas de pop-up ni d'outil externe).
 - Champ « nom » obligatoire pour le moteur : un test qui le retire demande un prompt du kit.
 - Trafic ≈ 12-15 visites de pub/jour : un test A/B ne peut viser que tout le site ; un test d'une seule
   page est impossible (Léo : 10 clics/jour minimum sur le groupe). Léo : un seul changement de site à la fois.
-- Corrections P7 de Léo pas encore faites : bouton « ← Modifier » de l'étape 2 (« tunnel sans bouton retour »),
-  « Étape 1 sur 2 · 30 secondes », phrase « Remplissez le formulaire pour obtenir un prix en 2 minutes »,
-  avis juste sous le 1er écran.
+- Corrections P7 de Léo : « Étape 1 sur 2 · 30 secondes » et « Remplissez le formulaire pour obtenir un prix en
+  2 minutes » faites le 19/12 (avec le formulaire entier dans le 1er écran mobile) ; « ← Modifier » existe déjà.
+  Reste : avis juste sous le 1er écran. Refusé (skill) : enlever « On vous rappelle », « Appeler votre artisan ».
 - Les pages par service restent : ce sont elles qui convertissent (clôture ≈ 9 %) et elles servent au référencement.
 
 ## Façon de travailler

@@ -4,8 +4,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
 import artisan
 PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
-# Test A/B en cours : « phrase-etape2 » (tout le site, lancé le 16/12/2026). AB=0 l'éteint (seulement pour le trancher, prompt M4).
-AB_TEST = "phrase-etape2" if os.environ.get("AB", "1") == "1" else None
+# Aucun test A/B en cours (« phrase-etape2 » arrêté le 19/12/2026 : B gardé). Le prochain test : AB_TEST = "<nom>".
+AB_TEST = None
 PAS_A = "<p class=\"pas\">Étape 2 sur 2 · c'est presque fini</p>"
 PAS_B = "<p class=\"pas\">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>"
 AB_HEAD = ("<!-- TEST A/B : début — à retirer en fin de test (prompt M4) -->\n"
@@ -987,7 +987,7 @@ def mini():
 def etape2(exemple, visible=False, choisi=""):
     return f"""  <div data-etape="2"{"" if visible else " hidden"}>
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 2 sur 2 · c'est presque fini</p>
+    <p class="pas">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi>{choisi}</b>
       <button type="button" data-retour aria-label="Modifier mon choix de travaux"><span aria-hidden="true">← </span>Modifier</button></p>
     <input type="hidden" name="service" value="{choisi}">
