@@ -16,7 +16,13 @@
 - Mise en ligne : AB=1 python3 -I generateur/gen_site.py site-paysagiste-artois, puis vercel --prod.
 - Fin du test (prompt M4) : regénérer sans AB=1 et, si B gagne, passer la version B dans le générateur.
 
-## phrase-etape2 (EN COURS — lancé le 16/12/2026)
+## phrase-etape2 (ARRÊTÉ le 19/12/2026 — B gardé pour tous)
+- Arrêt décidé par l'utilisateur le 19/12 : site en panne 46 h les 17-18/12 (2 jours sur 3 perdus), trafic trop faible
+  pour trancher, et le formulaire mobile (choix sous l'écran) devait être corrigé tout de suite. Pas de gagnant mesuré :
+  B gardé parce que c'est la formulation de Léo (skill), pas sur les chiffres.
+- En même temps (même mise en ligne) : formulaire entier dans le 1er écran mobile, « Étape 1 sur 2 · 30 secondes »,
+  « Remplissez le formulaire pour obtenir un prix en 2 minutes », choix en gras avec flèche. Mesure 7 jours avant le test suivant.
+- Test suivant prévu : « look » (photo du haut, fond des pages services, photos des choix, couleur du bouton Appeler).
 - Idée n°6 / IDEES_TESTS_AB.md n°4. Fuite visée (stats du 16/12) : 29 services choisis → 6 formulaires commencés (79 % s'arrêtent à l'étape 2).
 - A : « Étape 2 sur 2 · c'est presque fini » · B : « Étape 2 sur 2 · 30 secondes pour obtenir votre prix » (formulation de Léo : « 30 secondes » + promesse de prix, cohérente avec les recherches « prix »). Rien d'autre ne change.
 - Où : les 15 pages à formulaire (prestations, devis-*, devis.html), mobile et ordinateur.

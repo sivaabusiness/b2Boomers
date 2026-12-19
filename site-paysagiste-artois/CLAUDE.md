@@ -15,6 +15,4 @@
   « mise en relation » : on est l'entreprise, on se déplace.
 
 ## Test A/B en cours
-phrase-etape2 — lancé le 16/12/2026. A : « Étape 2 sur 2 · c'est presque fini » ; B : « Étape 2 sur 2 · 30 secondes
-pour obtenir votre prix ». Les 15 pages à formulaire, mobile et ordinateur. Détail dans TESTS-AB.md.
-Le générateur l'allume par défaut (AB=0 seulement pour le trancher avec le prompt M4).
+Aucun (phrase-etape2 arrêté le 19/12/2026, version B gardée pour tous). Détail dans TESTS-AB.md.
