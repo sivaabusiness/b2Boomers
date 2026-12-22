@@ -4,8 +4,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
 import artisan
 PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
-# Test A/B en cours : « phrase-etape2 » (tout le site, lancé le 16/12/2026). AB=0 l'éteint (seulement pour le trancher, prompt M4).
-AB_TEST = "phrase-etape2" if os.environ.get("AB", "1") == "1" else None
+# Aucun test A/B en cours (« phrase-etape2 » arrêté le 19/12/2026 : B gardé). Le prochain test : AB_TEST = "<nom>".
+AB_TEST = None
 PAS_A = "<p class=\"pas\">Étape 2 sur 2 · c'est presque fini</p>"
 PAS_B = "<p class=\"pas\">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>"
 AB_HEAD = ("<!-- TEST A/B : début — à retirer en fin de test (prompt M4) -->\n"
@@ -611,7 +611,66 @@ html{scroll-behavior:smooth}
 @media(hover:hover){.btn:hover,form button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(110,45,25,.9)}
 .btn-blanc:hover,.btn-appel:hover{box-shadow:0 14px 24px -12px rgba(0,0,0,.4)}}
 .btn:active,form button[type=submit]:active{transform:translateY(0);box-shadow:0 4px 10px -8px rgba(110,45,25,.9)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,form button[type=submit]{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}"""
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,form button[type=submit]{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* 19/12 : le formulaire (tous les choix, « je ne sais pas » compris) tient dans le 1er écran du téléphone */
+.question{line-height:1.15}
+.choix a,.choix button{font-weight:700}
+.choix [data-ic]::after,.form-card .choix .tuile::after{content:"›";margin-left:auto;padding-left:6px;font-size:24px;line-height:1;font-weight:700;color:var(--brique)}
+.form-card .choix .tuile:has(img)::after{display:none}
+@media(max-width:820px){
+ .ariane,.sv-hero .kicker{display:none}
+ .sv-hero .pastille{margin:0 0 8px;padding:5px 12px;font-size:14px}
+ .sv-hero .wrap{padding-top:34px;padding-bottom:16px}
+ .sv-hero::before{background:linear-gradient(to bottom,rgba(34,42,36,.35) 0,rgba(34,42,36,.88) 34px,var(--sauge-f) 90px)}
+ .sv-hero h1{font-size:22px;line-height:1.15}.sv-hero .phrase{font-size:15.5px;margin:6px 0 0}
+ .sv-hero .act{margin-top:10px}.sv-hero .act .btn{min-height:44px}
+ .sv-hero-g{gap:10px}.sv-hero .carte-devis{padding:14px 14px 12px}.sv-hero .carte-devis h3{display:none}
+ .prog{margin-bottom:8px}.pas{font-size:13px;margin-bottom:4px}
+ .question,.carte-devis .question,.form-card .question{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:19px;color:var(--texte);letter-spacing:-.01em;margin:0 0 10px}
+ .sv-hero .carte-devis .choix{grid-template-columns:1fr 1fr;gap:8px}
+ .choix a,.choix button{min-height:50px;padding:5px 8px;gap:7px;font-size:15.5px;line-height:1.18}
+ [data-ic]::before{width:20px;height:20px}
+ .choix [data-ic]::after{font-size:18px;padding-left:0}
+ .hero .wrap{padding-top:96px;gap:14px}
+ .hero .phrase{margin:8px 0 12px}
+ .hero .btn-blanc{min-height:48px}
+ .form-card .pas{color:var(--brique);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+ .form-card .choix a:has(img){flex-direction:row;align-items:center;padding:0 8px 0 0;gap:8px;min-height:56px}
+ .form-card .choix a:has(img) img{width:52px;height:56px;border-radius:0}
+ .form-card .choix a:has(img) span{padding:4px 0;font-size:15px}
+ .hero .wrap{padding-top:70px}
+ .hero h1{font-size:25px}
+ .choix .tuile:last-child{min-height:46px}
+ .carte-form{padding:14px}.local{display:none}
+ .bandeau{height:215px}.bandeau .wrap{padding-bottom:52px}.bandeau h1{font-size:22px}
+}
+@media(max-width:820px){.choix > :last-child:nth-child(odd){grid-column:1/-1}
+ /* 19/12 (2) : le numéro passe dans l'en-tête (toujours visible), ce qui libère la place du gros bouton d'appel */
+ :root{--ic-tel:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E\")}
+ header.top .wrap{gap:10px;min-height:54px}
+ .marque{font-size:15.5px;line-height:1.08;gap:8px;max-width:172px}.logo{width:34px;height:34px}
+ header.top .h-tel{display:flex;margin-left:auto;font-size:0}
+ header.top .h-tel a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:15px;font-weight:800;padding:9px 13px;border-radius:999px;background:var(--sauge-n);color:#fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+ header.top .h-tel a::before{content:"";width:15px;height:15px;background:#fff;-webkit-mask:var(--ic-tel) center/contain no-repeat;mask:var(--ic-tel) center/contain no-repeat}
+ .sv-hero .act,.hero .btn-blanc{display:none}
+ .sv-hero .wrap{padding-top:22px;padding-bottom:14px}
+ .sv-hero h1{font-size:21px}.sv-hero .phrase,.hero .phrase{font-size:14.5px;line-height:1.35;margin:5px 0 0}
+ .sv-hero-g{gap:12px}
+ .hero .wrap{padding-top:60px;gap:12px}.hero h1{font-size:23px}
+ .question,.carte-devis .question,.form-card .question{font-size:18px}
+ .choix a,.choix button{border:1.5px solid #BFCBBF;background:#FBFCF9;box-shadow:0 3px 8px -6px rgba(34,42,36,.45)}
+ .choix button.urgent{border-color:#E3B9A8;background:#FBF1EC}
+}
+@media(max-width:380px){.hero .btn-blanc,.sv-hero .act .btn{font-size:16px;padding-left:10px;padding-right:10px}
+ .question,.carte-devis .question,.form-card .question{font-size:17.5px}
+ .choix [data-ic]::after{display:none}.choix a,.choix button{font-size:15px;padding:6px 8px}
+ .marque{font-size:14.5px;max-width:150px}header.top .h-tel a{font-size:14px;padding:8px 10px}
+ .sv-hero h1{font-size:19px}.hero h1{font-size:21px}.sv-hero .wrap{padding-top:16px}
+ .sv-hero .pastille{font-size:13px;padding:4px 10px;margin-bottom:6px}
+ .choix a,.choix button{min-height:44px;font-size:14.5px;line-height:1.15}
+ [data-ic]::before{display:none}
+ .confiance div:nth-child(n+2){display:none}
+ .form-card .choix a:has(img){gap:6px;padding-right:4px}.form-card .choix a:has(img) img{width:40px}.form-card .choix a:has(img) span{font-size:14px;hyphens:auto;-webkit-hyphens:auto}}"""
 
 def head(title, desc, preload, noindex=False, css="", canon=None, ld=None):
     return f"""<!DOCTYPE html>
@@ -733,7 +792,9 @@ def accueil():
     </div>
 <div class="form-card" id="devis-bloc" data-cacher-barre>
   <h2>Recevez votre devis gratuit</h2>
-  <p class="question">Quels travaux ?</p>
+  <div class="prog" aria-hidden="true"><i></i></div>
+  <p class="pas">Étape 1 sur 2 · 30 secondes</p>
+  <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
   <div class="choix">
 {tuiles}
     <a class="tuile" href="devis.html">Autre / je ne sais pas</a>
@@ -949,7 +1010,7 @@ def mini():
 def etape2(exemple, visible=False, choisi=""):
     return f"""  <div data-etape="2"{"" if visible else " hidden"}>
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 2 sur 2 · c'est presque fini</p>
+    <p class="pas">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi>{choisi}</b>
       <button type="button" data-retour aria-label="Modifier mon choix de travaux"><span aria-hidden="true">← </span>Modifier</button></p>
     <input type="hidden" name="service" value="{choisi}">
@@ -988,9 +1049,9 @@ def tunnel(s):
 <form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" novalidate>
   <div data-etape="1">
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 1 sur 2</p>
+    <p class="pas">Étape 1 sur 2 · 30 secondes</p>
     <p class="local">Votre projet dans le Pas-de-Calais : Lens, Béthune, Arras et alentours.</p>
-    <p class="question">{s['question']}</p>
+    <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
     <div class="choix">
 {rep}
       <button type="button" data-service="{s['nom']}" data-ic="autre">{s.get('autre', 'Autre / je ne sais pas')}</button>
@@ -1027,9 +1088,9 @@ def devis():
 <form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" novalidate>
   <div data-etape="1">
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 1 sur 2</p>
+    <p class="pas">Étape 1 sur 2 · 30 secondes</p>
     <p class="local">Votre projet dans le Pas-de-Calais : Lens, Béthune, Arras et alentours.</p>
-    <p class="question">Quels travaux ?</p>
+    <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
     <div class="choix">
 {liens}
       <button type="button" data-service="Autre" data-ic="autre">Autre / je ne sais pas</button>
@@ -1279,8 +1340,8 @@ def page_service(q):
 <form id="devis" data-moteur="devis" data-tel="{TEL_LIEN}" data-service="{q['nom']}" novalidate AB_A>
   <div data-etape="1" hidden>
     <div class="prog" aria-hidden="true"><i></i></div>
-    <p class="pas">Étape 1 sur 2</p>
-    <p class="question">{sv['question']}</p>
+    <p class="pas">Étape 1 sur 2 · 30 secondes</p>
+    <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
     <div class="choix">
 {rep_sv}
     </div>
