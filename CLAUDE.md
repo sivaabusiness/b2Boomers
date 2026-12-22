@@ -35,7 +35,8 @@ Fichiers de connaissances :
   - Cherché : un 3e artisan CLÔTURE (demandes de clôture sans acheteur pendant la fermeture de JS).
   - Une demande ne va qu'à UNE entreprise ; un 2e devis seulement avec l'accord du client.
   - Prix d'une demande de tonte : à fixer.
-- Vraies demandes (au 18/12) : 11 = 9 formulaires + 2 appels (Mazingarbe 09/12, Aire-sur-la-Lys 10/12). Clôture : 8 sur 11.
+- Vraies demandes (au 22/12) : 13 = 9 formulaires + 4 appels (Mazingarbe 09/12, Aire-sur-la-Lys 10/12, portail électrique
+  lundi 22/12 = pas vendable, élagage de 20 peupliers ~20 m à Martinpuich). Clôture : 8. Portails/clôtures électriques : on ne fait pas (négatifs).
   L'appel de Loison-sous-Lens du 10/12 = la même personne que le formulaire du 05/12 (ne pas compter deux fois).
 - Pas de hausse de budget tant qu'aucun artisan ne peut acheter les demandes en plus (fêtes : JS fermé).
 - Zone d'intervention : 40-50 km autour de Lens.
