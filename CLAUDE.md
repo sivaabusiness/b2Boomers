@@ -112,6 +112,14 @@ Mettre à jour cette liste à chaque pause/reprise.
   Reste : avis juste sous le 1er écran. « On vous rappelle » / bouton « Obtenez votre devis » : à tester en A/B (IDEES_TESTS_AB.md n°6), pas en direct.
 - Les pages par service restent : ce sont elles qui convertissent (clôture ≈ 9 %) et elles servent au référencement.
 
+## Référencement et Facebook (décidé le 24/12)
+- PAS de fiche Google « Allô Paysagiste Artois » : Google exclut les sociétés de génération de prospects.
+- Pas de page « Prix d'une clôture » : ~36 recherches/mois dans nos fiches. L'utilisateur n'a pas les prix et ne veut pas
+  les demander à Bel Vert pour l'instant : ne pas relancer.
+- Page Facebook : essai de 6 semaines (05/01 → 13/02), bilan le 15/02. Textes : communication/facebook/PUBLICATIONS.md ;
+  connexion à Claude Code sur le Mac (jamais de jeton dans la discussion) : communication/facebook/CONNEXION_MAC.md.
+  Accord de Manolo pour Facebook à confirmer. État au 24/12 : page pas encore confirmée comme créée.
+
 ## Façon de travailler
 - L'utilisateur lance les scripts Google Ads sur son Mac depuis ~/Desktop/b2Boomers-claude-gracious-hypatia-tvrggh
   (ou b2Boomers-main : ZIP de main depuis la fusion du 16/12 ; ZIP de la branche, pas un clone git : il faut retélécharger le ZIP après chaque nouveau script ;
