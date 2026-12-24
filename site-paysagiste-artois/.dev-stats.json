@@ -26,5 +26,20 @@
     "/clotures-portails|-|-|autre|mobile|-|entree": 1,
     "/clotures-portails|-|-|autre|mobile|-|f2": 1,
     "/clotures-portails|-|-|autre|mobile|-|svc:clotures-et-portails-cloture-n": 1
+  },
+  "2026-12-24": {
+    "/clotures-portails|-|-|autre|mobile|-|entree": 7,
+    "/clotures-portails|-|-|autre|mobile|-|vue": 7,
+    "~|autre|mobile|-|/clotures-portails": 0,
+    "/clotures-portails|-|-|autre|mobile|-|f2": 7,
+    "/clotures-portails|-|-|autre|mobile|-|svc:clotures-et-portails-portail-o": 7,
+    "/elagage-abattage|-|-|autre|mobile|-|vue": 6,
+    "~|autre|mobile|-|/clotures-portails>/elagage-abattage": 6,
+    "/elagage-abattage|-|-|autre|mobile|-|svc:elagage-abattage-et-haies-abat": 6,
+    "/clotures-portails|-|-|autre|mobile|-|f1": 1,
+    "/clotures-portails|-|-|autre|mobile|-|f3": 1,
+    "/clotures-portails|-|-|autre|mobile|-|f4": 1,
+    "~|autre|mobile|-|/clotures-portails>!envoi": 1,
+    "/clotures-portails|-|-|autre|mobile|-|svcenv:clotures-et-portails-portail-o": 1
   }
 }

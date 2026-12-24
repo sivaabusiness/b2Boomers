@@ -425,10 +425,11 @@ footer.pied .tel a{color:#fff;font-weight:700;font-size:19px;text-decoration:non
 .sv-hero .carte-devis{padding:22px 24px 18px}
 .sv-hero .carte-devis>p,.sv-hero .carte-devis>.tel{display:none}
 .sv-hero .carte-devis h3{margin:0 0 10px;font-size:22px}
-.sv-hero [data-etape="2"]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-areas:"prog prog" "pas pas" "res res" "ln lt" "in it" ". at" "lc lc" "ic ic" "ld ld" "td td" "sub sub"}
+.sv-hero [data-etape="2"]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-areas:"prog prog" "pas pas" "res res" "ra ra" "ln lt" "in it" ". at" "lc lc" "ic ic" "ld ld" "td td" "sub sub"}
 .sv-hero [data-etape="2"] .prog{grid-area:prog;margin-bottom:8px}
 .sv-hero [data-etape="2"] .pas{grid-area:pas}
 .sv-hero [data-etape="2"] .resume{grid-area:res;padding:8px 12px}
+.sv-hero [data-etape="2"] .rassure{grid-area:ra;margin:4px 0 0}
 .sv-hero [for=f-nom]{grid-area:ln}.sv-hero #f-nom{grid-area:in}
 .sv-hero [for=f-tel]{grid-area:lt}.sv-hero #f-tel{grid-area:it}.sv-hero .aide-tel{grid-area:at}
 .sv-hero [for=f-commune]{grid-area:lc}.sv-hero #f-commune{grid-area:ic}
@@ -562,6 +563,23 @@ html{scroll-behavior:smooth}
  .carte-form{padding:14px}.local{display:none}
  .bandeau{height:215px}.bandeau .wrap{padding-bottom:52px}.bandeau h1{font-size:22px}
 }
+/* 24/12 : étape 2 plus engageante (11 visiteurs sur 15 choisissaient un service sans toucher à l'étape 2) */
+.rassure{margin:6px 0 0;font-size:14.5px;line-height:1.35;color:var(--sauge-n);font-weight:600}
+.resume [data-retour]{padding:6px 2px;border:0;background:none;color:var(--sauge);font:600 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.resume [data-retour]:hover{background:none;color:var(--sauge-n)}
+@media(max-width:820px){
+ .sv-hero:has([data-etape="2"]:not([hidden])) :is(h1,.phrase,.pastille){display:none}
+ .sv-hero:has([data-etape="2"]:not([hidden])) .wrap{padding-top:12px}
+ body:has(.carte-form [data-etape="2"]:not([hidden])) .bandeau{height:80px}
+ body:has(.carte-form [data-etape="2"]:not([hidden])) .bandeau .wrap{display:none}
+ [data-etape="2"] .resume{padding:8px 12px;margin-bottom:2px}[data-etape="2"] .resume-lab{display:none}
+ [data-etape="2"] .pas{font-size:12px;letter-spacing:.03em}
+ [data-etape="2"] label small{display:inline}
+ [data-etape="2"] label,.carte-devis [data-etape="2"] label,.sv-hero .carte-devis form [data-etape="2"] label{margin:8px 0 3px;font-size:16px}
+ [data-etape="2"] input,.carte-devis [data-etape="2"] input{min-height:48px}
+ [data-etape="2"] textarea,.carte-devis [data-etape="2"] textarea{min-height:48px;height:48px}
+ [data-etape="2"] button[type=submit]{margin-top:14px}
+}
 @media(max-width:820px){.choix > :last-child:nth-child(odd){grid-column:1/-1}
  /* 19/12 (2) : le numéro passe dans l'en-tête (toujours visible), ce qui libère la place du gros bouton d'appel */
  :root{--ic-tel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2'/%3E%3C/svg%3E")}
@@ -633,6 +651,7 @@ html{scroll-behavior:smooth}
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi>Terrasses</b>
       <button type="button" data-retour aria-label="Modifier mon choix de travaux"><span aria-hidden="true">← </span>Modifier</button></p>
     <input type="hidden" name="service" value="Terrasses">
+    <p class="rassure">On vous rappelle sous 24 h avec votre prix. Jamais de démarchage.</p>
     <label for="f-nom">Votre nom et prénom</label>
     <input id="f-nom" type="text" name="nom" toolparamdescription="Nom de la personne" autocomplete="name" required>
     <label for="f-tel">Votre téléphone</label>
@@ -641,7 +660,7 @@ html{scroll-behavior:smooth}
     <small class="aide-tel">Il manque des chiffres, par exemple 06 12 34 56 78</small>
     <label for="f-commune">Votre commune</label>
     <input id="f-commune" type="text" name="commune" toolparamdescription="Commune où se trouve le chantier" placeholder="ex. Liévin, Béthune, Arras…" required>
-    <label for="f-desc">Un mot sur le chantier et vos délais <small>(facultatif)</small></label>
+    <label for="f-desc">Un mot sur le chantier <small>(facultatif)</small></label>
     <textarea id="f-desc" name="description" toolparamdescription="Description du chantier et délais souhaités (facultatif)"
       placeholder="ex. terrasse d'environ 25 m² le long de la maison, accès par le côté, pour cet été…"></textarea>
     <div aria-hidden="true" style="position:absolute;left:-6000px"><label>Laisser vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
