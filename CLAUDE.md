@@ -72,10 +72,13 @@ Fichiers de connaissances :
 - Titre épinglé n°1 = service + {LOCATION(City):…}, pas de ville en dur, ≤ 25 caractères.
 - Avant de conseiller, vérifier aussi : qui achète ces demandes, et l'accord annonce / page d'arrivée.
 
-## État des groupes (au 16/12)
-- Clôture & portail : actif (le meilleur, ~14,50 €/demande). Élagage, abattage & haies : actif (depuis le 06/12).
-- Terrasse, allées & murets : actif (réactivé le 06/12 sur conseil de Léo). Aménagement & création : EN PAUSE depuis
-  le 16/12 (seuil « > 50 € la demande »), à rallumer vers fin février. Mettre à jour cette liste à chaque pause/reprise.
+## État des groupes (au 24/12)
+- Clôture & portail : actif (le meilleur, 22,56 €/demande au 23/12).
+- Terrasse, allées & murets : actif (réactivé le 06/12 sur conseil de Léo) ; 2 premières demandes le 23/12 (29,61 €/demande).
+- Élagage, abattage & haies : EN PAUSE depuis le 24/12 (169,75 €/demande, règle « 1 demande puis 100-150 € sans la 2e »
+  dépassée). À relancer plus tard avec une campagne propre, resserrée (voir note Reyes élagage ci-dessus).
+- Aménagement & création : EN PAUSE depuis le 16/12 (seuil « > 50 € la demande »), à rallumer vers fin février.
+Mettre à jour cette liste à chaque pause/reprise.
 
 ## Écarts connus avec le skill (décidés avec l'utilisateur, à garder en tête)
 - Les annonces mènent aux pages de service (le skill dit : accueil ?travaux=). Gardé car la page Clôture
