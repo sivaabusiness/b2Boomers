@@ -29,9 +29,13 @@ Fichiers de connaissances :
   - Reyes élagage (Manolo, Lens) : élagage, abattage, haies, tonte. EN TEST. 126 €/demande prévu, confirmé OK par
     Manolo (24/12). Capacité : 5-10 demandes/mois (confirmée 24/12). 40 km autour de Lens,
     Manolo + son fils (+ collègues parfois), assuré. Avis et photos autorisés. 1 demande envoyée (14/12) : client n'en avait plus besoin.
-    Campagne Élagage recommandée en pause (23/12, coût/demande > seuil) : à relancer plus tard avec une campagne propre
-    (jamais l'ancienne), probablement resserrée sur moins de mots-clés (seul « tailleur de haie autour de moi » a
-    converti jusqu'ici ; les gros volumes « élagueur », « abattage arbre » n'ont rien donné).
+    Campagne Élagage mise en pause le 24/12 (coût/demande > seuil) : à relancer avec une sélection resserrée, dans le
+    budget partagé (décision du 24/12 : pas de campagne séparée). Reyes veut surtout élagage + abattage (pas haie,
+    dessouchage, broyage pour l'instant). Liste resserrée préparée (24/12, CPC des fiches Atlas 06/12, pas inventés) :
+    élagueur 2,02 €, entreprise élagage 2,02 €, élagueur grimpeur autour de moi 2,02 €, abattage arbre 2,09 €,
+    tarif abattage arbre 2,09 €, élagage/taille d'arbre 1,56 €, devis élagage 1,56 €, prix élagage arbre 1,56 €.
+    Écarté : jardinier autour de moi, entreprise de jardinage, entretien jardin/espace vert, recherche jardinier,
+    jardinier à domicile (trop génériques, probable cause du gaspillage).
   - JS Aménagement (Jonathan, Avion) : clôtures, portails, terrasses, création, gazon, tonte. EN TEST, rien payé ; pack de 5 = 935 €
     prévu. 50 km autour de Lens, équipe de 3, prêt à embaucher. FERMÉ du 19/12 au 03/01. 4 demandes envoyées → 4 devis, tous en
     attente des assurances (réponse en janvier). Autorisation photos/logo/avis PAS signée : rien de JS sur le site.
