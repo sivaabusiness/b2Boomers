@@ -42,8 +42,8 @@ Fichiers de connaissances :
   - ArboGrimp (Christophe) : ARRÊTÉ (voulait payer au chantier signé, pas à la demande). 2 demandes reçues (bassin : rdv début janvier).
   - Bel Vert (Benjamin, Méricourt, raison sociale BERT-VERT PAYSAGE, SIREN 943 190 041, TVA non applicable) : clôtures, pavages,
     terrasses, création minéral/végétal, tous gazons, terrassement, tontes, tailles de haies — couvre la clôture (peut combler le
-    3e artisan cherché ci-dessous). EN TEST : récapitulatif envoyé le 23/12 (2 demandes gratuites, rappel le jour même, puis
-    935 €/5 demandes ou 1 870 €/10, sans engagement, exclusivité secteur). 30 km autour de Méricourt (15 rue des Narcisses),
+    3e artisan cherché ci-dessous). EN TEST : récapitulatif envoyé le 23/12 (jusqu'à 2 demandes gratuites, rappel le jour même, puis
+    935 €/5 demandes ou 1 870 €/10, soit 187 €/demande, sans engagement, exclusivité secteur). 30 km autour de Méricourt (15 rue des Narcisses),
     formulaires envoyés sur WhatsApp. Autorisation nom/avis/photos envoyée le 23/12, pas encore signée : rien de Bel Vert sur le site.
   - Cherché : un 3e artisan CLÔTURE (demandes de clôture sans acheteur pendant la fermeture de JS) — Bel Vert est candidat, à confirmer après le test.
   - Une demande ne va qu'à UNE entreprise ; un 2e devis seulement avec l'accord du client.
