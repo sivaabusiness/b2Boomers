@@ -148,7 +148,7 @@ html{scroll-behavior:smooth}
 /* 19/12 : le formulaire (tous les choix, « je ne sais pas » compris) tient dans le 1er écran du téléphone */
 .question{line-height:1.15}
 .choix a,.choix button{font-weight:700}
-.choix [data-ic]::after,.form-card .choix .tuile::after{content:"›";margin-left:auto;padding-left:6px;font-size:24px;line-height:1;font-weight:700;color:var(--brique)}
+.choix [data-ic]::after,.form-card .choix .tuile::after{content:"›" / "";margin-left:auto;padding-left:6px;font-size:24px;line-height:1;font-weight:700;color:var(--brique)}
 .form-card .choix .tuile:has(img)::after{display:none}
 @media(max-width:820px){
  .ariane,.sv-hero .kicker{display:none}
@@ -178,6 +178,10 @@ html{scroll-behavior:smooth}
  .bandeau{height:215px}.bandeau .wrap{padding-bottom:52px}.bandeau h1{font-size:22px}
 }
 /* 24/12 : étape 2 plus engageante (11 visiteurs sur 15 choisissaient un service sans toucher à l'étape 2) */
+.ex-desc{position:relative;z-index:1;height:0;margin:0;top:11px;padding:0 14px;font-size:14px;line-height:1.35;color:#8A8F88;pointer-events:none}
+[data-etape="2"]:has(textarea:not(:placeholder-shown)) .ex-desc{display:none}
+[data-etape="2"]:has(.ex-desc:not([hidden])) textarea::placeholder{color:transparent}
+.sv-hero [data-etape="2"] .ex-desc{grid-area:lx;top:24px}
 .rassure{margin:6px 0 0;font-size:14.5px;line-height:1.35;color:var(--sauge-n);font-weight:600}
 .resume [data-retour]{padding:6px 2px;border:0;background:none;color:var(--sauge);font:600 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .resume [data-retour]:hover{background:none;color:var(--sauge-n)}
@@ -192,6 +196,8 @@ html{scroll-behavior:smooth}
  [data-etape="2"] label,.carte-devis [data-etape="2"] label,.sv-hero .carte-devis form [data-etape="2"] label{margin:8px 0 3px;font-size:16px}
  [data-etape="2"] input,.carte-devis [data-etape="2"] input{min-height:48px}
  [data-etape="2"] textarea,.carte-devis [data-etape="2"] textarea{min-height:48px;height:48px}
+ [data-etape="2"]:has(.ex-desc:not([hidden])) textarea{min-height:62px;height:62px}
+ .ex-desc{font-size:13.5px;top:16px;padding:0 13px}
  [data-etape="2"] button[type=submit]{margin-top:14px}
 }
 @media(max-width:820px){.choix > :last-child:nth-child(odd){grid-column:1/-1}
@@ -240,10 +246,10 @@ html{scroll-behavior:smooth}
     <p class="local">Votre projet dans le Pas-de-Calais : Lens, Béthune, Arras et alentours.</p>
     <p class="question">Remplissez le formulaire pour obtenir un prix en 2 minutes</p>
     <div class="choix">
-      <button type="button" data-service="Terrasse et allées — Terrasse bois ou composite" data-ic="terrasse">Terrasse bois ou composite</button>
-      <button type="button" data-service="Terrasse et allées — Terrasse dallage ou pierre" data-ic="dalles">Terrasse dallage ou pierre</button>
-      <button type="button" data-service="Terrasse et allées — Allée, cour, entrée de garage" data-ic="allee">Allée, cour, entrée de garage</button>
-      <button type="button" data-service="Terrasse et allées — Muret, enrochement, talus" data-ic="muret">Muret, enrochement, talus</button>
+      <button type="button" data-service="Terrasse et allées — Terrasse bois ou composite" data-ic="terrasse" data-travaux="terrasse">Terrasse bois ou composite</button>
+      <button type="button" data-service="Terrasse et allées — Terrasse dallage ou pierre" data-ic="dalles" data-travaux="dalles">Terrasse dallage ou pierre</button>
+      <button type="button" data-service="Terrasse et allées — Allée, cour, entrée de garage" data-ic="allee" data-travaux="allee">Allée, cour, entrée de garage</button>
+      <button type="button" data-service="Terrasse et allées — Muret, enrochement, talus" data-ic="muret" data-travaux="muret">Muret, enrochement, talus</button>
       <button type="button" data-service="Terrasse et allées" data-ic="autre">Autre / je ne sais pas</button>
     </div>
   </div>
@@ -253,7 +259,7 @@ html{scroll-behavior:smooth}
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi></b>
       <button type="button" data-retour aria-label="Modifier mon choix de travaux"><span aria-hidden="true">← </span>Modifier</button></p>
     <input type="hidden" name="service" value="">
-    <p class="rassure">On vous rappelle sous 24 h avec votre prix. Jamais de démarchage.</p>
+    <p class="rassure">Un seul appel, et on fixe le rendez-vous quand ça vous arrange. Devis gratuit.</p>
     <label for="f-nom">Votre nom et prénom</label>
     <input id="f-nom" type="text" name="nom" toolparamdescription="Nom de la personne" autocomplete="name" required>
     <label for="f-tel">Votre téléphone</label>
@@ -263,6 +269,10 @@ html{scroll-behavior:smooth}
     <label for="f-commune">Votre commune</label>
     <input id="f-commune" type="text" name="commune" toolparamdescription="Commune où se trouve le chantier" placeholder="ex. Liévin, Béthune, Arras…" required>
     <label for="f-desc">Un mot sur le chantier <small>(facultatif)</small></label>
+    <p class="ex-desc" data-pour="terrasse" hidden>Par ex. : terrasse de 20 m² en composite, à côté de la cuisine</p>
+    <p class="ex-desc" data-pour="dalles" hidden>Par ex. : 25 m² de dalles le long de la maison, terrain en pente</p>
+    <p class="ex-desc" data-pour="allee" hidden>Par ex. : allée de 15 m en pavés jusqu'au garage</p>
+    <p class="ex-desc" data-pour="muret" hidden>Par ex. : muret de 8 m pour retenir un talus</p>
     <textarea id="f-desc" name="description" toolparamdescription="Description du chantier et délais souhaités (facultatif)"
       placeholder="ex. terrasse d'environ 25 m² le long de la maison, accès par le côté, pour cet été…"></textarea>
     <div aria-hidden="true" style="position:absolute;left:-6000px"><label>Laisser vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>

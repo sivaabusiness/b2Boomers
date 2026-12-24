@@ -615,7 +615,7 @@ html{scroll-behavior:smooth}
 /* 19/12 : le formulaire (tous les choix, « je ne sais pas » compris) tient dans le 1er écran du téléphone */
 .question{line-height:1.15}
 .choix a,.choix button{font-weight:700}
-.choix [data-ic]::after,.form-card .choix .tuile::after{content:"›";margin-left:auto;padding-left:6px;font-size:24px;line-height:1;font-weight:700;color:var(--brique)}
+.choix [data-ic]::after,.form-card .choix .tuile::after{content:"›" / "";margin-left:auto;padding-left:6px;font-size:24px;line-height:1;font-weight:700;color:var(--brique)}
 .form-card .choix .tuile:has(img)::after{display:none}
 @media(max-width:820px){
  .ariane,.sv-hero .kicker{display:none}
@@ -645,6 +645,10 @@ html{scroll-behavior:smooth}
  .bandeau{height:215px}.bandeau .wrap{padding-bottom:52px}.bandeau h1{font-size:22px}
 }
 /* 24/12 : étape 2 plus engageante (11 visiteurs sur 15 choisissaient un service sans toucher à l'étape 2) */
+.ex-desc{position:relative;z-index:1;height:0;margin:0;top:11px;padding:0 14px;font-size:14px;line-height:1.35;color:#8A8F88;pointer-events:none}
+[data-etape="2"]:has(textarea:not(:placeholder-shown)) .ex-desc{display:none}
+[data-etape="2"]:has(.ex-desc:not([hidden])) textarea::placeholder{color:transparent}
+.sv-hero [data-etape="2"] .ex-desc{grid-area:lx;top:24px}
 .rassure{margin:6px 0 0;font-size:14.5px;line-height:1.35;color:var(--sauge-n);font-weight:600}
 .resume [data-retour]{padding:6px 2px;border:0;background:none;color:var(--sauge);font:600 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .resume [data-retour]:hover{background:none;color:var(--sauge-n)}
@@ -659,6 +663,8 @@ html{scroll-behavior:smooth}
  [data-etape="2"] label,.carte-devis [data-etape="2"] label,.sv-hero .carte-devis form [data-etape="2"] label{margin:8px 0 3px;font-size:16px}
  [data-etape="2"] input,.carte-devis [data-etape="2"] input{min-height:48px}
  [data-etape="2"] textarea,.carte-devis [data-etape="2"] textarea{min-height:48px;height:48px}
+ [data-etape="2"]:has(.ex-desc:not([hidden])) textarea{min-height:62px;height:62px}
+ .ex-desc{font-size:13.5px;top:16px;padding:0 13px}
  [data-etape="2"] button[type=submit]{margin-top:14px}
 }
 @media(max-width:820px){.choix > :last-child:nth-child(odd){grid-column:1/-1}
@@ -1024,14 +1030,45 @@ def mini():
     return """<footer class="mini">Travaux réalisés par des professionnels assurés. Photos d'illustration.<br>
 <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></footer>"""
 
-def etape2(exemple, visible=False, choisi=""):
+# 24/12 : exemple de description qui s'adapte au choix de l'étape 1 (blocs [data-pour] du moteur, sans script ajouté)
+EXEMPLES = {
+    "Créer ou refaire tout le jardin": "jardin de 300 m² à refaire, pelouse et massifs, pour le printemps",
+    "Planter une haie, des massifs": "20 m de haie de charmes le long de la clôture",
+    "Gazon, pelouse": "150 m² de pelouse à refaire, terrain bosselé",
+    "Arrosage ou bassin": "bassin de 2 m à nettoyer, ou arrosage automatique pour 200 m²",
+    "Terrasse bois ou composite": "terrasse de 20 m² en composite, à côté de la cuisine",
+    "Terrasse dallage ou pierre": "25 m² de dalles le long de la maison, terrain en pente",
+    "Allée, cour, entrée de garage": "allée de 15 m en pavés jusqu'au garage",
+    "Muret, enrochement, talus": "muret de 8 m pour retenir un talus",
+    "Élagage, abattage d'arbre": "2 sapins de 12 m près de la maison, bois à évacuer",
+    "Taille de haies": "30 m de haie de thuyas, 2 m de haut, à tailler",
+    "Tonte, entretien régulier": "pelouse de 400 m², une tonte toutes les 2 semaines",
+    "Remise en état d'un jardin négligé": "jardin laissé à l'abandon depuis 2 ans, plein de ronces",
+    "Débroussaillage, évacuation": "terrain de 500 m² envahi de ronces, déchets à évacuer",
+    "Urgent : arbre dangereux, tempête": "arbre penché sur la maison après le coup de vent",
+    "Clôture neuve": "25 m de grillage rigide vert, 1,50 m de haut, côté voisin",
+    "Portail ou portillon": "portail battant de 3,50 m et un portillon, en alu",
+    "Remplacer une clôture abîmée": "15 m d'ancien grillage à enlever et remplacer",
+    "Urgent : dégâts, tempête": "3 panneaux tombés avec le vent, un poteau cassé",
+    "Élaguer, tailler un arbre": "chêne de 15 m, branches au-dessus du toit",
+    "Abattre un arbre": "sapin de 12 m près de la maison, bois à évacuer",
+    "Haie trop haute à rabattre": "30 m de thuyas de 4 m à ramener à 2 m",
+    "Broyage, évacuation du bois": "tas de branches après élagage, à broyer et évacuer",
+}
+
+def ex_blocs(f):
+    """Un exemple par choix de l'étape 1 (montré par le moteur selon le data-travaux du bouton choisi)."""
+    l = list(f["reponses"]) + ([("urgent", f["urgent"][0])] if f.get("urgent") else [])
+    return "".join(f'\n    <p class="ex-desc" data-pour="{i}" hidden>Par ex. : {EXEMPLES[r]}</p>' for i, r in l if r in EXEMPLES)
+
+def etape2(exemple, visible=False, choisi="", ex=""):
     return f"""  <div data-etape="2"{"" if visible else " hidden"}>
     <div class="prog" aria-hidden="true"><i></i></div>
     <p class="pas">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>
     <p class="question resume"><span class="resume-lab">Votre projet</span> <b data-choisi>{choisi}</b>
       <button type="button" data-retour aria-label="Modifier mon choix de travaux"><span aria-hidden="true">← </span>Modifier</button></p>
     <input type="hidden" name="service" value="{choisi}">
-    <p class="rassure">On vous rappelle sous 24 h avec votre prix. Jamais de démarchage.</p>
+    <p class="rassure">Un seul appel, et on fixe le rendez-vous quand ça vous arrange. Devis gratuit.</p>
     <label for="f-nom">Votre nom et prénom</label>
     <input id="f-nom" type="text" name="nom" autocomplete="name" required>
     <label for="f-tel">Votre téléphone</label>
@@ -1040,7 +1077,7 @@ def etape2(exemple, visible=False, choisi=""):
     <small class="aide-tel">Il manque des chiffres, par exemple 06 12 34 56 78</small>
     <label for="f-commune">Votre commune</label>
     <input id="f-commune" type="text" name="commune" placeholder="ex. Liévin, Béthune, Arras…" required>
-    <label for="f-desc">Un mot sur le chantier <small>(facultatif)</small></label>
+    <label for="f-desc">Un mot sur le chantier <small>(facultatif)</small></label>{ex}
     <textarea id="f-desc" name="description"
       placeholder="{exemple}"></textarea>
     <div aria-hidden="true" style="position:absolute;left:-6000px"><label>Laisser vide <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
@@ -1049,9 +1086,9 @@ def etape2(exemple, visible=False, choisi=""):
 
 def tunnel(s):
     photo = f"photos/action-{s['slug']}.webp"
-    rep = "\n".join(f'      <button type="button" data-service="{s["nom"]} — {r}" data-ic="{i}">{r}</button>' for i, r in s["reponses"])
+    rep = "\n".join(f'      <button type="button" data-service="{s["nom"]} — {r}" data-ic="{i}" data-travaux="{i}">{r}</button>' for i, r in s["reponses"])
     if s.get("urgent"):
-        rep += f'\n      <button type="button" class="urgent" data-service="URGENT — {s["nom"]} — {s["urgent"][1]}" data-ic="urgent">{s["urgent"][0]}</button>'
+        rep += f'\n      <button type="button" class="urgent" data-service="URGENT — {s["nom"]} — {s["urgent"][1]}" data-ic="urgent" data-travaux="urgent">{s["urgent"][0]}</button>'
     return head(f"{s['nom']} en Artois : devis gratuit sous 24 h | {NOM}",
                 f"{s['nom']} à {VILLES} : décrivez votre projet en 2 étapes, on vous rappelle sous 24 h. Devis et déplacement gratuits.",
                 photo, noindex=True, css=CSS_TUNNEL) + f"""<body>
@@ -1075,7 +1112,7 @@ def tunnel(s):
       <button type="button" data-service="{s['nom']}" data-ic="autre">{s.get('autre', 'Autre / je ne sais pas')}</button>
     </div>
   </div>
-{etape2(s['exemple'])}
+{etape2(s['exemple'], ex=ex_blocs(s))}
 {CONFIANCE}
 </form>
 </div>
@@ -1214,7 +1251,7 @@ CSS_SERVICE = """
 .sv-hero .carte-devis{padding:22px 24px 18px}
 .sv-hero .carte-devis>p,.sv-hero .carte-devis>.tel{display:none}
 .sv-hero .carte-devis h3{margin:0 0 10px;font-size:22px}
-.sv-hero [data-etape="2"]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-areas:"prog prog" "pas pas" "res res" "ra ra" "ln lt" "in it" ". at" "lc lc" "ic ic" "ld ld" "td td" "sub sub"}
+.sv-hero [data-etape="2"]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:14px;grid-template-areas:"prog prog" "pas pas" "res res" "ra ra" "ln lt" "in it" ". at" "lc lc" "ic ic" "ld ld" "lx lx" "td td" "sub sub"}
 .sv-hero [data-etape="2"] .prog{grid-area:prog;margin-bottom:8px}
 .sv-hero [data-etape="2"] .pas{grid-area:pas}
 .sv-hero [data-etape="2"] .resume{grid-area:res;padding:8px 12px}
@@ -1318,9 +1355,9 @@ def page_service(q):
     url = f"{BASE}/{q['slug']}.html"
     devis_href = "#devis"
     sv = dict({x["slug"]: x for x in SERVICES}[q["tunnel"]], **q.get("form", {}))
-    rep_sv = "\n".join(f'      <button type="button" data-service="{sv["nom"]} — {r}" data-ic="{i}">{r}</button>' for i, r in sv["reponses"])
+    rep_sv = "\n".join(f'      <button type="button" data-service="{sv["nom"]} — {r}" data-ic="{i}" data-travaux="{i}">{r}</button>' for i, r in sv["reponses"])
     if sv.get("urgent"):
-        rep_sv += f'\n      <button type="button" class="urgent" data-service="URGENT — {sv["nom"]} — {sv["urgent"][1]}" data-ic="urgent">{sv["urgent"][0]}</button>'
+        rep_sv += f'\n      <button type="button" class="urgent" data-service="URGENT — {sv["nom"]} — {sv["urgent"][1]}" data-ic="urgent" data-travaux="urgent">{sv["urgent"][0]}</button>'
     rep_sv += f'\n      <button type="button" data-service="{sv["nom"]}" data-ic="autre">{sv.get("autre", "Autre / je ne sais pas")}</button>'
     focus = q.get("focus", "center")
     par = "".join(f"<p>{x}</p>" for x in q["intro"])
@@ -1365,7 +1402,7 @@ def page_service(q):
 {rep_sv}
     </div>
   </div>
-{etape2(sv['exemple'], visible=True, choisi=q['nom'])}
+{etape2(sv['exemple'], visible=True, choisi=q['nom'], ex=ex_blocs(sv))}
 {CONFIANCE}
 </form>
       {tel("tel", "ou appelez le " + TEL_AFF)}
