@@ -24,7 +24,7 @@ Après chaque `read`, coller la valeur (rien ne s'affiche, c'est voulu) puis Ent
     npx -y @thenavidm/facebook-mcp-cli@0.3.0 login "$FB_TOKEN"
     unset FB_TOKEN FACEBOOK_APP_SECRET FACEBOOK_APP_ID
     npx -y @thenavidm/facebook-mcp-cli@0.3.0 doctor
-    claude mcp add --scope user --transport stdio --env FACEBOOK_ALLOW_WRITE=true facebook -- npx -y @thenavidm/facebook-mcp-cli@0.3.0
+    claude mcp add facebook --scope user --transport stdio --env FACEBOOK_ALLOW_WRITE=true -- npx -y @thenavidm/facebook-mcp-cli@0.3.0
     claude mcp list
 
 Node 22 minimum. `--scope user` : la connexion reste valable quand le dossier ZIP change.
