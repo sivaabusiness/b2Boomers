@@ -26,8 +26,12 @@ Fichiers de connaissances :
 - Une demande n'est transmise qu'à UNE entreprise (mentions légales : « transmise à une entreprise locale »).
   Le site promet « vos coordonnées ne sont jamais revendues » : ne jamais vendre la même demande à deux artisans.
 - Artisans (au 18/12 ; aucun n'a encore PAYÉ : les demandes ne rapportent rien tant qu'un artisan ne paie pas) :
-  - Reyes élagage (Manolo, Lens) : élagage, abattage, haies, tonte. EN TEST. 126 €/demande prévu. 40 km autour de Lens,
+  - Reyes élagage (Manolo, Lens) : élagage, abattage, haies, tonte. EN TEST. 126 €/demande prévu, confirmé OK par
+    Manolo (24/12). Capacité : 5-10 demandes/mois (confirmée 24/12). 40 km autour de Lens,
     Manolo + son fils (+ collègues parfois), assuré. Avis et photos autorisés. 1 demande envoyée (14/12) : client n'en avait plus besoin.
+    Campagne Élagage recommandée en pause (23/12, coût/demande > seuil) : à relancer plus tard avec une campagne propre
+    (jamais l'ancienne), probablement resserrée sur moins de mots-clés (seul « tailleur de haie autour de moi » a
+    converti jusqu'ici ; les gros volumes « élagueur », « abattage arbre » n'ont rien donné).
   - JS Aménagement (Jonathan, Avion) : clôtures, portails, terrasses, création, gazon, tonte. EN TEST, rien payé ; pack de 5 = 935 €
     prévu. 50 km autour de Lens, équipe de 3, prêt à embaucher. FERMÉ du 19/12 au 03/01. 4 demandes envoyées → 4 devis, tous en
     attente des assurances (réponse en janvier). Autorisation photos/logo/avis PAS signée : rien de JS sur le site.
@@ -113,7 +117,7 @@ Fichiers de connaissances :
   dire « je ne sais pas » quand l'info manque, et demander la donnée plutôt que deviner.
 
 ## Ce qui manque encore (à demander)
-- Capacité des artisans (combien de demandes par mois ils peuvent prendre), prix de la tonte.
+- Capacité de JS (combien de demandes par mois il peut prendre) — celle de Reyes est connue (5-10/mois, 24/12). Prix de la tonte.
 - Prix de départ de JS (fourchettes pour la page creation-jardin).
 - Combien de demandes ont abouti à un chantier (taux de signature) : c'est ce qui dit si l'artisan rachètera.
 - Saisonnalité par service (quels mois pour création, gazon, élagage, clôture).
