@@ -571,7 +571,7 @@ form button[type=submit]:hover{background:var(--brique-f)}
 
 CONFIANCE = """  <div class="confiance">
     <div>Gratuit et sans engagement</div>
-    <div>Un seul appel pour fixer le rendez-vous, jamais de démarchage</div>
+    <div>Un seul appel pour fixer le rendez-vous</div>
     <div>Vos coordonnées ne sont jamais revendues</div>
   </div>"""
 
