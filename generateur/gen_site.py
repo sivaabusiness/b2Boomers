@@ -571,7 +571,7 @@ form button[type=submit]:hover{background:var(--brique-f)}
 
 CONFIANCE = """  <div class="confiance">
     <div>Gratuit et sans engagement</div>
-    <div>Pas d'appels à répétition, jamais de démarchage</div>
+    <div>Un seul appel pour fixer le rendez-vous</div>
     <div>Vos coordonnées ne sont jamais revendues</div>
   </div>"""
 
@@ -1293,6 +1293,8 @@ CSS_SERVICE = """
 .sv-var p{margin:0 20px 14px;color:var(--gris);font-size:16px}
 .sv-var a{margin:auto 20px 20px;font-weight:700;color:var(--brique);text-decoration:none}
 .sv-inclus{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.sv-mini{display:none}
+@media(max-width:820px){.sv-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sv-mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}}
 .sombre .garanties{border-top-color:rgba(255,255,255,.18);color:#fff}
 .sombre .garanties li::before{color:#F2B9A2}
 .sv-autres ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -1364,6 +1366,9 @@ def page_service(q):
     var = "".join(f"""<article><div class="ph"><img src="photos/{ph}.webp" alt="{t}" width="800" height="600" loading="lazy"{' style="object-position:' + focus + '"' if ph == q['photo'] and q.get('focus') else ''}></div>
   <h3>{t}</h3><p>{d}</p><a href="{devis_href}">Demander un devis gratuit →</a></article>""" for ph, t, d in q["variantes"])
     inclus = "".join(f"<li>{x}</li>" for x in q["inclus"])
+    # téléphone : la photo du haut est cachée derrière le formulaire, on la montre ici en petit, avec 2 photos de la galerie
+    mini = [q["photo"]] + [ph for ph, _, _ in q["variantes"] if ph != q["photo"]][:2]
+    mini = "".join(f'<img src="photos/{ph}.webp" alt="" width="200" height="200" loading="lazy">' for ph in mini)
     conseils = "".join(f'<div class="regle"><h3>{t}</h3><p>{d}</p></div>' for t, d in q["conseils"])
     faq = "\n".join(f"<details name=\"faq\"><summary>{a}</summary><p>{b}</p></details>" for a, b in q["faq"])
     par_slug = {x["slug"]: x for x in PAGES}
@@ -1432,6 +1437,7 @@ def page_service(q):
   <div class="wrap sv-inclus">
     <div><p class="kicker">Ce qui est inclus</p><h2 class="t">Tout est compris, de la visite au nettoyage</h2></div>
     <ul class="garanties">{inclus}</ul>
+    <div class="sv-mini" aria-hidden="true">{mini}</div>
   </div>
 </section>
 
@@ -1529,7 +1535,7 @@ def _variantes(nom):
     v = [(f"photos/w/{nom}-{w}.webp", w) for w in (200, 400, 600, 800) if os.path.exists(os.path.join(_PH, "w", f"{nom}-{w}.webp"))]
     return v
 def _sizes(w):
-    return {"46": "(max-width:480px) 40vw, 46px", "600": "(max-width:820px) 46vw, 290px", "800": "(max-width:820px) 92vw, 380px",
+    return {"46": "(max-width:480px) 40vw, 46px", "200": "31vw", "600": "(max-width:820px) 46vw, 290px", "800": "(max-width:820px) 92vw, 380px",
             "1200": "(max-width:820px) 92vw, 470px"}.get(w, "(max-width:820px) 92vw, 580px")
 def _img(m):
     tag = m.group(0)
@@ -1554,7 +1560,7 @@ def _preload(m):
     return (f'<link rel="preload" as="image" href="{mob}" media="(max-width:820px)" fetchpriority="high">\n'
             f'<link rel="preload" as="image" href="photos/{nom}.webp" media="(min-width:821px)" fetchpriority="high">')
 FOND_MOBILE = ("<style>@media(max-width:820px){.bandeau,.sv-hero{background-image:var(--bgm)!important}"
-               ".hero{background-image:url('photos/w/" + HERO + "-600.webp')}"
+               ".hero{background-image:url('" + (dict((w, u) for u, w in _variantes(HERO)).get(600) or "photos/" + HERO + ".webp") + "')}"
                "}</style>")
 TEL_JS = "<script>document.querySelectorAll('input[name=tel]').forEach(function(i){i.addEventListener('input',function(){if(i.selectionStart!==i.value.length)return;var v=i.value,d=v.replace(/\\D/g,''),f;if(/^\\s*\\+/.test(v)){if(d.indexOf('33')!==0)return;var r=d.slice(2).replace(/^0/,'');f='+33'+(r?' '+r.charAt(0):'')+(r.length>1?' '+r.slice(1,9).replace(/(\\d{2})(?=\\d)/g,'$1 '):'');}else if(d.charAt(0)==='0'){f=d.slice(0,10).replace(/(\\d{2})(?=\\d)/g,'$1 ');}else if(d){f=d.charAt(0)+(d.length>1?' '+d.slice(1,9).replace(/(\\d{2})(?=\\d)/g,'$1 '):'');}else return;if(f!==v)i.value=f;});});document.addEventListener('submit',function(e){var i=e.target.querySelector&&e.target.querySelector('input[name=tel]');if(i){var v=i.value,d=v.replace(/\\D/g,''),r=null;if(/^\\s*\\+/.test(v)){if(d.indexOf('33')===0)r=d.slice(2).replace(/^0/,'');}else if(d.length===10&&d.charAt(0)==='0')r=d.slice(1);else if(d.length===9&&d.charAt(0)!=='0')r=d;if(r&&r.length===9)i.value='+33 '+r.charAt(0)+' '+r.slice(1).replace(/(\\d{2})(?=\\d)/g,'$1 ');}},true);</script>"
 # WhatsApp dans l'en-tête (ordinateur), suivi comme un clic sur le numéro (Telegram + /demandes)

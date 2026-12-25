@@ -13,7 +13,7 @@ NOM = "Reyes élagage"
 VILLE = "Lens"
 NOTE, NB, RELEVE = "5,0", "+130",  "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
-HERO, HERO_POS = None, "center"  # photo du haut : None = illustration du site
+HERO, HERO_POS = os.environ.get("HERO_ACCUEIL") or "grimpeur-tronconneuse-reyes-elagage", "center"  # photo du haut : None = illustration du site (HERO_ACCUEIL=… pour les captures d'essai)
 POINTS = [
     ("Depuis 2009", "Plus de 17 ans d'expertise à Lens : élagage, abattage et entretien."),
     ("Élagage à la nacelle", "Le bon outil pour les arbres hauts, sans abîmer le jardin."),
@@ -43,14 +43,36 @@ PH = {
     "abattage-pin-jardin-avant-apres-reyes-elagage": "Abattage d'un pin le long d'un mur de clôture : avant et après",
     "equipe-reyes-elagage-chantier-abattage": "L'équipe d'élagueurs sur un chantier d'abattage",
     "taille-haie-thuyas-jardin-avant-apres-reyes-elagage": "Taille d'une haie de thuyas le long d'un jardin, déchets sur bâche : avant et après",
+    # photos ajoutées le 25/12 (choisies par l'utilisateur)
+    "grimpeur-corde-conifere-reyes-elagage": "Élagueur grimpeur encordé en haut d'un arbre",
+    "grimpeur-branche-reyes-elagage": "Élagueur grimpeur qui coupe une branche, encordé",
+    "grimpeur-assis-pin-reyes-elagage": "Élagueur grimpeur en haut d'un pin, pendant le démontage",
+    "grimpeur-tronconneuse-reyes-elagage": "Élagueur grimpeur à la tronçonneuse, encordé dans un arbre",
+    "grimpeur-branche-miroir-reyes-elagage": "Élagueur grimpeur qui coupe une branche, encordé",
+    "gazon-pose-sallaumines-reyes-elagage": "Gazon en rouleau posé dans un jardin à Sallaumines",
+    "gazon-rouleau-sallaumines-avant-apres-reyes-elagage": "Pose de 100 m² de gazon en rouleau à Sallaumines : avant et après",
+    "cloture-beton-avant-apres-reyes-elagage": "Pose d'une clôture en plaques de béton : pendant et après",
+    "cloture-beton-posee-reyes-elagage": "Clôture en plaques de béton posée, terrain nettoyé",
+    "nacelle-camion-haie-reyes-elagage": "Camion nacelle devant une haie",
+    "taille-grande-haie-avant-apres-reyes-elagage": "Grande haie reprise et taillée droit : avant et après",
+    "grande-haie-taillee-reyes-elagage": "Grande haie taillée droit",
+    "taille-haie-longue-avant-apres-reyes-elagage": "Longue haie taillée le long d'une pelouse : avant et après",
+    "haie-longue-taillee-reyes-elagage": "Longue haie taillée droit le long d'une pelouse",
+    "tonte-herbes-hautes-avant-apres-reyes-elagage": "Herbes hautes coupées et pelouse tondue : avant et après",
+    "jardin-tondu-reyes-elagage": "Jardin tondu et dégagé",
+    "debroussaillage-pied-de-mur-avant-apres-reyes-elagage": "Pied de mur débroussaillé, le long d'un abri : avant et après",
+    "abattage-tronc-debite-reyes-elagage": "Abattage d'un grand arbre : tronc débité et souche coupée net",
+    "abattage-coniferes-avant-apres-reyes-elagage": "Abattage de grands conifères : avant et après",
+    "elagage-arbre-jardin-avant-apres-reyes-elagage": "Élagage d'un grand arbre dans un jardin : avant et après",
 }
-PHOTOS = ["equipe-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
+PHOTOS = ["equipe-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "abattage-tronc-debite-reyes-elagage",
           "abattage-sapin-jardin-avant-apres-reyes-elagage", "taille-haie-cypres-echelle-reyes-elagage",
           "abattage-saule-pleureur-avant-apres-reyes-elagage", "elagage-alignement-peupliers-avant-apres-reyes-elagage",
-          "dessouchage-rogneuse-souche-reyes-elagage", "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"]
+          "dessouchage-rogneuse-souche-reyes-elagage", "gazon-rouleau-sallaumines-avant-apres-reyes-elagage"]
 PHOTOS_PAGE = {
     "elagage-abattage.html": ["elagueur-grimpeur-pin-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage",
-                              "elagage-chene-carvin-avant-apres-reyes-elagage", "elagueur-grimpeur-saule-maison-reyes-elagage",
+                              "abattage-tronc-debite-reyes-elagage", "elagueur-grimpeur-saule-maison-reyes-elagage",
+                              "grimpeur-tronconneuse-reyes-elagage", "abattage-coniferes-avant-apres-reyes-elagage",
                               "abattage-sapin-jardin-avant-apres-reyes-elagage", "abattage-pin-jardin-avant-apres-reyes-elagage",
                               "equipe-reyes-elagage-chantier-abattage",
                               "elagueur-grimpeur-cime-epicea-reyes-elagage",
@@ -58,9 +80,9 @@ PHOTOS_PAGE = {
                               "elagage-alignement-peupliers-avant-apres-reyes-elagage", "taille-arbres-tetard-avant-apres-reyes-elagage",
                               "dessouchage-rogneuse-souche-reyes-elagage", "dessouchage-rogneuse-souche-jardin-reyes-elagage",
                               "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
-    "entretien-jardin.html": ["taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
-                              "elagage-sapin-nacelle-reyes-elagage"],
-    "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-arbustes-avant-apres-reyes-elagage",
+    "entretien-jardin.html": ["tonte-herbes-hautes-avant-apres-reyes-elagage", "taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-longue-avant-apres-reyes-elagage",
+                              "debroussaillage-pied-de-mur-avant-apres-reyes-elagage"],
+    "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-longue-avant-apres-reyes-elagage",
                                        "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
     "gazon-engazonnement.html": [],
 }
@@ -70,7 +92,32 @@ LOGO = None  # logo retiré du site (fichier photos/logo-reyes-elagage.webp gard
 REMPLACE = {
     "entretien-jardin.html": {"action-entretien-jardin": "taille-haie-cypres-echelle-reyes-elagage",
                               "avant-entretien-jardin": "remise-en-etat-cour-avant-apres-reyes-elagage"},
-    "gazon-engazonnement.html": {"gazon-rouleau": "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"},
+    "gazon-engazonnement.html": {"gazon-rouleau": "gazon-rouleau-sallaumines-avant-apres-reyes-elagage"},
+}
+
+# Photos changées le 25/12 (revue de l'utilisateur) : (page ou "*" pour toutes, ancienne photo, nouvelle photo).
+# Remplace toutes les apparitions de l'ancienne photo sur la page (haut de page, choix, cartes, galerie).
+REMPLACE_PHOTOS = [
+    ("*", "action-cloture-portail", "cloture-beton-posee-reyes-elagage"),        # pose de clôture (img 6)
+    ("elagage-abattage.html", "equipe", "equipe-reyes-elagage"),                  # équipe / appel final (img 8) : seulement
+    ("plantations-massifs-haies.html", "equipe", "equipe-reyes-elagage"),         # sur les pages des travaux de Reyes (25/12)
+    ("entretien-jardin.html", "equipe", "equipe-reyes-elagage"),
+    ("*", "equipe", "chantier-propre"),                                           # ailleurs : plus de fausse « équipe » IA
+    ("index.html", "materiel", "nacelle-camion-haie-reyes-elagage"),              # bandeau « bien fait » (img 7)
+    ("creation-jardin.html", "action-amenagement-jardin", "gazon-pose-sallaumines-reyes-elagage"),   # haut de page (img 11)
+    ("entretien-jardin.html", "action-entretien-jardin", "haie-longue-taillee-reyes-elagage"),     # haut de page : haie taillée (img 10) ; l'avant/après 12 n'y était pas lisible
+    ("plantations-massifs-haies.html", "haie-plantation", "grande-haie-taillee-reyes-elagage"),     # ouvrier à genoux (img 9)
+]
+# Textes des cartes « réalisations types » qui suivent leur nouvelle photo
+REMPLACE_TEXTES = {
+    "entretien-jardin.html": [("background-position:center 8%", "background-position:center 75%")],  # haie taillée visible, pas le ciel
+    "index.html": [("Un jardin bien fait, ça se voit", "Un travail bien fait, ça se voit")],  # bandeau avec le camion nacelle (img 7)
+    "clotures-portails.html": [("<h3>Pose des panneaux</h3>", "<h3>Clôture en plaques de béton</h3>"), ('alt="Pose des panneaux"', 'alt="Clôture en plaques de béton"'),
+                               ("Poteaux alignés et scellés, panneaux fixés droit, à deux pour plus de précision.",
+                                "Ancienne clôture retirée, plaques de béton posées droit, terrain nettoyé à la fin.")],
+    "plantations-massifs-haies.html": [("<h3>Plantation d'une haie mélangée</h3>", "<h3>Haie remise en forme</h3>"), ('alt="Plantation d\'une haie mélangée"', 'alt="Haie remise en forme"'),
+                                       ("Jeunes plants à racines nues plantés en ligne le long de la clôture, puis paillés.",
+                                        "Une haie devenue trop large, reprise et taillée droit, déchets évacués.")],
 }
 
 # « La preuve en images » de l'accueil : vrais avant/après (nom, avant, après, légende)
@@ -78,12 +125,12 @@ PAIRES = [
     ("abattage-saule", "saule pleureur au milieu de la pelouse", "arbre abattu, pelouse dégagée", "Abattage d'un saule pleureur"),
     ("elagage-peupliers", "alignement de grands peupliers", "peupliers élagués, allée dégagée", "Élagage d'un alignement de peupliers"),
     ("taille-haie-thuyas", "haie de thuyas débordante", "haie taillée, pelouse propre", "Taille d'une haie de thuyas"),
-    ("gazon-sallaumines", "terrain nu après débroussaillage", "100 m² de gazon en rouleau posé", "Pose de gazon à Sallaumines"),
+    ("pelouse-sallaumines", "terrain nu après débroussaillage", "100 m² de gazon en rouleau posé", "Pose de gazon à Sallaumines"),
 ]
 
 
 # Formulaires de devis : leur avant/après généré remplacé par un vrai chantier qui montre la même chose
-PAIRE_TUNNEL = {"devis-entretien-jardin.html": ["abattage-saule", "taille-haie-thuyas"], "devis-amenagement-jardin.html": ["gazon-sallaumines"]}
+PAIRE_TUNNEL = {"devis-entretien-jardin.html": ["abattage-saule", "taille-haie-thuyas"], "devis-amenagement-jardin.html": ["pelouse-sallaumines"]}
 
 
 def paires_vraies(seules=None):
@@ -292,16 +339,83 @@ a.pastille:hover{background:#fff}
 """
 
 
+# Haut de page « version C » (choisie le 25/12, version B du test « look ») : sur ordinateur, titre et bouton Appeler en haut,
+# formulaire à gauche, photo entière à droite, à peine plus haute que le formulaire. Téléphone : rien ne change.
+# Fond « vert pâle » (25/12) sur ordinateur, texte foncé. Téléphone (piste 2) : la photo nette en haut, voile plus
+# foncé derrière le titre seulement, puis vert foncé derrière le formulaire. Réglé pour 320 à 430 px de large.
+POS_MOB = {"grimpeur-tronconneuse-reyes-elagage": "center -105px"}
+# Pages où, sur téléphone, la photo se voit mieux nette au-dessus du titre (le formulaire tient encore en entier au 1er écran)
+PHOTO_DESSUS = {"cloture-beton-posee-reyes-elagage", "gazon-pose-sallaumines-reyes-elagage"}
+# Décalage vertical de la photo (téléphone) pour garder le sujet au-dessus du titre
+DESSUS_Y = {"cloture-beton-posee-reyes-elagage": "-21vw"}
+PHOTO_DESSUS_CSS = ("<style>@media(max-width:820px){{body .sv-hero{{background:linear-gradient(to bottom,rgba(47,59,51,0) 0,rgba(47,59,51,0) 30vw,#2F3B33 52vw),"
+                    "url('photos/{img}.webp') center {y}/100% auto no-repeat,#2F3B33!important}}"
+                    ".sv-hero::before{{background:linear-gradient(to bottom,rgba(20,28,22,0) 0,rgba(20,28,22,0) 26vw,rgba(20,28,22,.6) 38vw,rgba(20,28,22,0) 100%)!important}}"
+                    ".sv-hero .wrap{{padding-top:30vw!important}}}}</style>")  # cadrage téléphone par photo (sinon : haut de la photo)
+
+
+def fond_b(img):
+    pos = POS_MOB.get(img, "center 0")
+    return ("<style>@media(min-width:821px){.hero,.sv-hero{--sauge-f:#E3EDDA;color:#222A24}"
+            ".hero h1,.sv-hero h1{color:#1F3A24}.hero h1 [data-titre-travaux]{color:#A04A30}.hero .phrase,.sv-hero .phrase{color:#2F3B33}"
+            ".hero .btn-blanc,.sv-hero .btn-blanc{background:#2F5E35!important;color:#fff!important}"
+            ".hero .form-card,.sv-hero .carte-devis{box-shadow:0 18px 40px -18px rgba(34,42,36,.35)!important}}"
+            "@media(max-width:820px){"
+            f"body .hero,body .sv-hero{{background:linear-gradient(to bottom,rgba(47,59,51,0) 0,rgba(47,59,51,0) 52vw,#2F3B33 78vw),url('photos/{img}.webp') {pos}/112% auto no-repeat,#2F3B33!important}}"
+            ".hero::before,.sv-hero::before{background:linear-gradient(to bottom,rgba(20,28,22,.25) 0,rgba(20,28,22,.62) 30vw,rgba(20,28,22,.35) 60vw,rgba(20,28,22,0) 80vw)!important}"
+            ".hero h1,.sv-hero h1,.hero .phrase,.sv-hero .phrase{text-shadow:0 1px 4px rgba(0,0,0,.85)!important}"
+            ".hero h1 [data-titre-travaux]{color:#fff!important}"
+            ".pastille{font-size:13.5px;padding:5px 11px;margin-bottom:8px!important;white-space:nowrap}}"
+            "@media(max-width:380px){.pastille{font-size:12px;padding:4px 9px;gap:5px}.pastille .g{width:15px;height:15px}"
+            ".marque{font-size:13.5px!important;max-width:128px!important}.logo{width:30px!important;height:30px!important}"
+            ".hero .phrase,.sv-hero .phrase{font-size:13.5px!important}}"
+            "@media(max-width:820px) and (max-height:620px){.hero .phrase,.sv-hero .phrase{display:none}}"
+            "</style>")
+
+
+def haut_c_accueil(img):
+    return ("<style>@media(min-width:821px){"
+            ".hero{background:var(--sauge-f)!important}.hero::before{display:none}"
+            ".hero .wrap{grid-template-columns:1.05fr .95fr!important;column-gap:36px!important;row-gap:14px!important;align-items:start!important;min-height:0!important;padding-top:26px!important;padding-bottom:30px!important}"
+            ".hero .wrap>div:first-child{grid-column:1/span 2;grid-row:1}.hero .wrap>.form-card{grid-column:1;grid-row:2;padding:20px}"
+            f".hero .wrap::after{{content:\"\";grid-column:2;grid-row:2;align-self:stretch;margin:-12px 0;background:url('photos/{img}.webp') center 45%/cover;border-radius:20px}}"
+            ".hero h1{font-size:38px!important}.hero .sous,.hero .puces{display:none!important}.hero .phrase{margin:6px 0 10px!important;font-size:17px!important}"
+            ".hero .btn-blanc{min-height:44px!important;font-size:16px!important}}</style>")
+
+
+def haut_c_service(img):
+    return ("<style>@media(min-width:821px){"
+            ".sv-hero{background:var(--sauge-f)!important;min-height:0!important}.sv-hero::before{display:none}"
+            ".sv-hero .wrap.sv-hero-g{display:grid;grid-template-columns:1.05fr .95fr!important;column-gap:36px!important;row-gap:14px!important;align-items:start!important;padding-top:26px!important;padding-bottom:30px!important}"
+            ".sv-hero-g>div:first-child{grid-column:1/span 2;grid-row:1}.sv-hero-g>.carte-devis{grid-column:1;grid-row:2}"
+            f".sv-hero-g::after{{content:\"\";grid-column:2;grid-row:2;align-self:stretch;margin:-12px 0;background:url('photos/{img}.webp') center 45%/cover;border-radius:20px}}"
+            ".sv-hero h1{font-size:32px!important}.sv-hero .kicker,.sv-hero .sous,.sv-hero .carte-devis h3{display:none!important}"
+            ".sv-hero .pastille{margin-bottom:8px!important}.sv-hero .phrase{margin:4px 0 10px!important}.sv-hero .act .btn{min-height:44px!important;font-size:16px!important}"
+            ".ariane{padding-top:8px;padding-bottom:8px}}</style>")
+
+
 def appliquer(nom, h):
     """Ajoute pastille, avis et bloc entreprise à une page déjà générée (si ACTIF)."""
     if not ACTIF:
         return h
+    for page, ancien, nouveau in REMPLACE_PHOTOS:
+        if page in ("*", nom):
+            # galerie : la photo de la carte « réalisations types » garde son texte (sauf REMPLACE_TEXTES)
+            h = h.replace(f"photos/{ancien}.webp", f"photos/{nouveau}.webp")
+    for ancien, nouveau in REMPLACE_TEXTES.get(nom, []):
+        h = h.replace(ancien, nouveau)
     # FAQ « Qui réalise les travaux ? » : sur l'accueil et les pages des travaux de l'artisan
     if nom == "index.html" or nom in PAR_PAGE:
         h = h.replace(QUI_GEN, QUI)
     # pied de page de toutes les pages : qui réalise les travaux
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
                   f"Élagage, abattage et entretien réalisés par une entreprise de {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
+    if nom == "index.html" and HERO:
+        h = h.replace("</head>", haut_c_accueil(HERO) + fond_b(HERO) + "</head>", 1)
+    m = re.search(r"""<section class="sv-hero" style="background-image:url\('photos/([a-z0-9-]+)\.webp'\)""", h)
+    if m:  # toutes les pages de services : même haut de page, avec la photo du haut de la page
+        dessus = PHOTO_DESSUS_CSS.format(img=m.group(1), y=DESSUS_Y.get(m.group(1), "0")) if m.group(1) in PHOTO_DESSUS else ""
+        h = h.replace("</head>", haut_c_service(m.group(1)) + fond_b(m.group(1)) + dessus + "</head>", 1)
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="[^"]+" width="1600" height="1000"',
