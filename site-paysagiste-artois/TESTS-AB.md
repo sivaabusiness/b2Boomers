@@ -1,5 +1,20 @@
 # Tests A/B — allopaysagisteartois.fr
 
+## look (PRÉPARÉ le 25/12/2026, PAS LANCÉ — lancement après le 31/12, avec le « oui » de l'utilisateur)
+- Idée : la présentation du site (vraies photos de Reyes en haut de page et dans les choix, haut de page « version C »
+  + vert pâle sur ordinateur, photo nette derrière le titre sur téléphone, petites photos sous « Ce qui est inclus »).
+- A : le site en ligne au 25/12, où seule la fausse photo d'équipe IA est remplacée (chantier-propre ; équipe de Reyes
+  sur Élagage, Haies, Entretien). B : la nouvelle présentation (PR 19). Commun à A et B : la coche « Un seul appel pour fixer le rendez-vous ».
+- Pages : l'accueil et les 10 pages de services. B = pages à part (accueil-b.html, <page>-b.html, noindex) ; le petit script
+  du haut de la page A y envoie les visiteurs B (adresse de la pub gardée, gclid compris). Les formulaires devis-* : A pour tous.
+- Mesure principale : part des visiteurs qui choisissent un service (« Service choisi », tableau A/B de /demandes).
+  Il y a trop peu de formulaires envoyés pour trancher dessus.
+- Durée : environ 4 semaines (~13 visites de pub/jour) ; seul un gros écart sera visible (ex. 26 % contre 40 %).
+  Si A et B sont proches : on garde B (vraies photos).
+- Générateur : AB_TEST = "look" (gen_site.py) fabrique A et B d'un coup ; AB_TEST=0 = pas de test, A pour tous ;
+  LOOK=B AB_TEST=0 = B pour tous (fin du test si B gagne, prompt M4 : passer B dans le générateur, retirer les pages -b).
+- Au lancement : mettre « look » dans la section « Test A/B en cours » de CLAUDE.md, puis plus AUCUN changement visible.
+
 ## etape1-prestations (pas lancé : version B appliquée à tous le 09/12/2026)
 - Décision du 09/12 : test abandonné, trafic trop faible pour conclure (plusieurs semaines pour 50 visites par version).
   Le format B (étape 1 visible) marche déjà sur les pages devis-*, et A ne produisait aucun formulaire commencé.

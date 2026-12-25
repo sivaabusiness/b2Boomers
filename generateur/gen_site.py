@@ -4,13 +4,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services_seo import PAGES
 import artisan
 PAGES = [q for q in PAGES if not q.get("artisan") or artisan.ACTIF]
-# Aucun test A/B en cours (« phrase-etape2 » arrêté le 19/12/2026 : B gardé). Le prochain test : AB_TEST = "<nom>".
-AB_TEST = None
+# Test A/B « look » PRÉPARÉ le 25/12 (pas lancé : lancement après le 31/12, avec l'accord de l'utilisateur) : A = site actuel,
+# B = nouvelle présentation (voir artisan.LOOK). Pages B à part (accueil-b.html, <page>-b.html, noindex), le visiteur B y est
+# envoyé dès le haut de la page A. Mesure principale : part des visiteurs qui choisissent un service. AB_TEST=0 : pas de test (A pour tous).
+AB_TEST = None if os.environ.get("AB_TEST") == "0" else "look"
 PAS_A = "<p class=\"pas\">Étape 2 sur 2 · c'est presque fini</p>"
 PAS_B = "<p class=\"pas\">Étape 2 sur 2 · 30 secondes pour obtenir votre prix</p>"
 AB_HEAD = ("<!-- TEST A/B : début — à retirer en fin de test (prompt M4) -->\n"
            '<meta name="ab-test" content="{t}">\n'
-           "<script>(function(){{var t='{t}',cible='',pageB='',d=document.documentElement,q=location.search,v=(q.match(/[?&]ab=([AB])(&|$)/)||[])[1];if(cible&&(q.match(/[?&]travaux=([\\w-]+)/)||[])[1]!==cible)return;try{{var s=JSON.parse(localStorage.getItem('ab-'+t)||'null');if(!v)v=s&&s.v&&Date.now()-s.d<42*864e5?s.v:(Math.random()<.5?'A':'B');localStorage.setItem('ab-'+t,JSON.stringify({{v:v,d:s&&s.v===v?s.d:Date.now()}}));sessionStorage.setItem('ab',JSON.stringify({{t:t,v:v}}))}}catch(e){{v=v||'A'}}if(v==='B'&&pageB){{location.replace(pageB+q);return}}d.setAttribute('data-variante',v)}})()</script>\n"
+           "<script>(function(){{var t='{t}',cible='',pageB='{pageB}',pageA='{pageA}',d=document.documentElement,q=location.search,v=(q.match(/[?&]ab=([AB])(&|$)/)||[])[1];if(cible&&(q.match(/[?&]travaux=([\\w-]+)/)||[])[1]!==cible)return;try{{var s=JSON.parse(localStorage.getItem('ab-'+t)||'null');if(!v)v=s&&s.v&&Date.now()-s.d<42*864e5?s.v:(Math.random()<.5?'A':'B');localStorage.setItem('ab-'+t,JSON.stringify({{v:v,d:s&&s.v===v?s.d:Date.now()}}));sessionStorage.setItem('ab',JSON.stringify({{t:t,v:v}}))}}catch(e){{v=v||'A'}}if(v==='B'&&pageB){{location.replace(pageB+q);return}}if(v==='A'&&pageA){{location.replace(pageA+q);return}}d.setAttribute('data-variante',v)}})()</script>\n"
            '<style>html:not([data-variante="B"]) [data-ab="B"],[data-variante="B"] [data-ab="A"]{{display:none!important}}</style>\n'
            "<!-- TEST A/B : fin -->")
 HERO = (artisan.HERO if artisan.ACTIF else None) or "action-amenagement-jardin"  # photo du haut de l'accueil
@@ -1369,6 +1371,7 @@ def page_service(q):
     # téléphone : la photo du haut est cachée derrière le formulaire, on la montre ici en petit, avec 2 photos de la galerie
     mini = [q["photo"]] + [ph for ph, _, _ in q["variantes"] if ph != q["photo"]][:2]
     mini = "".join(f'<img src="photos/{ph}.webp" alt="" width="200" height="200" loading="lazy">' for ph in mini)
+    mini = f'    <div class="sv-mini" aria-hidden="true">{mini}</div>' if artisan.LOOK == "B" else ""  # version B du test « look »
     conseils = "".join(f'<div class="regle"><h3>{t}</h3><p>{d}</p></div>' for t, d in q["conseils"])
     faq = "\n".join(f"<details name=\"faq\"><summary>{a}</summary><p>{b}</p></details>" for a, b in q["faq"])
     par_slug = {x["slug"]: x for x in PAGES}
@@ -1437,7 +1440,7 @@ def page_service(q):
   <div class="wrap sv-inclus">
     <div><p class="kicker">Ce qui est inclus</p><h2 class="t">Tout est compris, de la visite au nettoyage</h2></div>
     <ul class="garanties">{inclus}</ul>
-    <div class="sv-mini" aria-hidden="true">{mini}</div>
+{mini}
   </div>
 </section>
 
@@ -1502,10 +1505,10 @@ def ab_prestation(h):
 
 def ab_phrase(h):
     """Test « phrase-etape2 » : A = « c'est presque fini », B = « 30 secondes pour obtenir votre prix » (toutes les pages à formulaire)."""
-    if not AB_TEST or PAS_A not in h:
+    if AB_TEST != "phrase-etape2" or PAS_A not in h:
         return h
     h = h.replace(PAS_A, PAS_A.replace('<p class="pas"', '<p class="pas" data-ab="A"', 1) + PAS_B.replace('<p class="pas"', '<p class="pas" data-ab="B"', 1))
-    return h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + AB_HEAD.format(t=AB_TEST), 1)
+    return h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + AB_HEAD.format(t=AB_TEST, pageB='', pageA=''), 1)
 
 for q in PAGES:
     pages[f"{q['slug']}.html"] = ab_prestation(page_service(q))
@@ -1653,3 +1656,30 @@ for n, h in pages.items():
     with open(os.path.join(OUT, n), "w", encoding="utf-8") as f:
         f.write(h + "\n")
     print(n, len(h))
+
+# Test A/B « look » : ce passage (version B, par défaut) fabrique aussi la version A (LOOK=A, dans un dossier à part),
+# puis met A sous le nom normal de chaque page et B sous <page>-b.html.
+if AB_TEST == "look" and "LOOK" not in os.environ:
+    import subprocess, tempfile, shutil, re as _re
+    NOMS_B = {"index.html": "accueil-b.html", **{f"{q['slug']}.html": f"{q['slug']}-b.html" for q in PAGES}}
+    def _liens_b(h):  # dans les pages B, les liens vers les autres pages du test restent en B (pas d'aller-retour)
+        h = _re.sub(r'href="/(?=["#])', 'href="accueil-b.html', h)
+        return _re.sub(r'href="([a-z0-9-]+\.html)(?=["#])', lambda m: f'href="{NOMS_B.get(m.group(1), m.group(1))}', h)
+    def _tete(h, **k):
+        return h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + AB_HEAD.format(t=AB_TEST, **k), 1)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable, "-I", os.path.abspath(__file__), tmp], check=True, stdout=subprocess.DEVNULL,
+                       env=dict(os.environ, LOOK="A"))
+        for n, nb in NOMS_B.items():
+            b = open(os.path.join(OUT, n), encoding="utf-8").read()
+            a = open(os.path.join(tmp, n), encoding="utf-8").read()
+            b = _tete(_liens_b(b), pageB="", pageA=("./" if n == "index.html" else n)).replace(
+                '<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
+            with open(os.path.join(OUT, nb), "w", encoding="utf-8") as f:
+                f.write(b)
+            with open(os.path.join(OUT, n), "w", encoding="utf-8") as f:
+                f.write(_tete(a, pageB=nb, pageA=""))
+        for n in os.listdir(tmp):  # pages hors test (formulaires devis-*, mentions…) : version A
+            if n.endswith(".html") and n not in NOMS_B:
+                shutil.copy(os.path.join(tmp, n), os.path.join(OUT, n))
+    print("test look : A =", len(NOMS_B), "pages, B =", ", ".join(NOMS_B.values()))

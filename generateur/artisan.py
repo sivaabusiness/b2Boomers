@@ -132,6 +132,30 @@ PAIRES = [
 # Formulaires de devis : leur avant/après généré remplacé par un vrai chantier qui montre la même chose
 PAIRE_TUNNEL = {"devis-entretien-jardin.html": ["abattage-saule", "taille-haie-thuyas"], "devis-amenagement-jardin.html": ["pelouse-sallaumines"]}
 
+# Test A/B « look » (préparé le 25/12, lancement après le 31/12) : LOOK=A = le site en ligne au 25/12 (main), où seule la
+# fausse photo d'équipe IA est remplacée ; LOOK=B (par défaut) = la nouvelle présentation (photos de Reyes, haut de page C,
+# vert pâle sur ordinateur, photo en haut sur téléphone). gen_site.py fabrique les deux quand AB_TEST = "look".
+LOOK = os.environ.get("LOOK", "B")
+if LOOK == "A":
+    HERO = None
+    PHOTOS = ["equipe-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "elagage-chene-carvin-avant-apres-reyes-elagage",
+              "abattage-sapin-jardin-avant-apres-reyes-elagage", "taille-haie-cypres-echelle-reyes-elagage",
+              "abattage-saule-pleureur-avant-apres-reyes-elagage", "elagage-alignement-peupliers-avant-apres-reyes-elagage",
+              "dessouchage-rogneuse-souche-reyes-elagage", "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"]
+    PHOTOS_PAGE = dict(PHOTOS_PAGE)
+    PHOTOS_PAGE["elagage-abattage.html"] = [x for x in PHOTOS_PAGE["elagage-abattage.html"]
+                                            if x not in ("grimpeur-tronconneuse-reyes-elagage", "abattage-coniferes-avant-apres-reyes-elagage")]
+    PHOTOS_PAGE["elagage-abattage.html"][2] = "elagage-chene-carvin-avant-apres-reyes-elagage"
+    PHOTOS_PAGE["entretien-jardin.html"] = ["taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage",
+                                            "taille-haie-arbustes-avant-apres-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage"]
+    PHOTOS_PAGE["plantations-massifs-haies.html"] = [x.replace("taille-haie-longue-avant-apres", "taille-haie-arbustes-avant-apres")
+                                                     for x in PHOTOS_PAGE["plantations-massifs-haies.html"]]
+    REMPLACE = dict(REMPLACE, **{"gazon-engazonnement.html": {"gazon-rouleau": "pose-gazon-rouleau-sallaumines-avant-apres-reyes-elagage"}})
+    REMPLACE_PHOTOS = [x for x in REMPLACE_PHOTOS if x[1] == "equipe"]  # A : seulement la fausse équipe IA retirée
+    REMPLACE_TEXTES = {}
+    PAIRES = [x if x[0] != "pelouse-sallaumines" else ("gazon-sallaumines",) + x[1:] for x in PAIRES]
+    PAIRE_TUNNEL = {"devis-entretien-jardin.html": ["abattage-saule", "taille-haie-thuyas"], "devis-amenagement-jardin.html": ["gazon-sallaumines"]}
+
 
 def paires_vraies(seules=None):
     def ph(p, cote, alt, lab):
@@ -410,9 +434,9 @@ def appliquer(nom, h):
     # pied de page de toutes les pages : qui réalise les travaux
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
                   f"Élagage, abattage et entretien réalisés par une entreprise de {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
-    if nom == "index.html" and HERO:
+    if nom == "index.html" and HERO and LOOK == "B":
         h = h.replace("</head>", haut_c_accueil(HERO) + fond_b(HERO) + "</head>", 1)
-    m = re.search(r"""<section class="sv-hero" style="background-image:url\('photos/([a-z0-9-]+)\.webp'\)""", h)
+    m = LOOK == "B" and re.search(r"""<section class="sv-hero" style="background-image:url\('photos/([a-z0-9-]+)\.webp'\)""", h)
     if m:  # toutes les pages de services : même haut de page, avec la photo du haut de la page
         dessus = PHOTO_DESSUS_CSS.format(img=m.group(1), y=DESSUS_Y.get(m.group(1), "0")) if m.group(1) in PHOTO_DESSUS else ""
         h = h.replace("</head>", haut_c_service(m.group(1)) + fond_b(m.group(1)) + dessus + "</head>", 1)

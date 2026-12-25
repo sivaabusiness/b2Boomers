@@ -1,6 +1,8 @@
 # Contenu des pages services (référencement naturel) — Allô Paysagiste Artois.
 # Règles : textes originaux, aucun prix, aucun avis, aucun chiffre inventé.
 # "tunnel" = la page de devis vers laquelle renvoient les boutons.
+import os
+_LOOK = os.environ.get("LOOK", "B")  # test A/B « look » : voir artisan.py
 
 PAGES = [
 dict(
@@ -73,7 +75,7 @@ dict(
   h1="Élagage et abattage d'arbres à Lens, Béthune, Arras et 40 km autour",
   title="Élagage et abattage d'arbres à Lens, Béthune, Arras | Devis gratuit",
   desc="Élagage, abattage et démontage d'arbres à Lens, Béthune, Arras : grimpeurs, nacelle, broyage et évacuation. Rappel sous 24 h, devis gratuit.",
-  photo="grimpeur-tronconneuse-reyes-elagage", focus="center 30%",  # img 15 choisie le 25/12
+  photo="grimpeur-tronconneuse-reyes-elagage" if _LOOK == "B" else "elagage-sapin-nacelle-reyes-elagage", focus="center 30%" if _LOOK == "B" else "center 35%",  # img 15 choisie le 25/12 (version B du test « look »)
   accroche="Arbre trop haut, branches au-dessus du toit, arbre malade ou couché par la tempête : on élague ou on abat, en sécurité.",
   form=dict(question="Quel travail ?", exemple="ex. grand sapin d'environ 15 m tout près de la maison, à abattre, bois à évacuer…",
             reponses=[("taille", "Élaguer, tailler un arbre"), ("debroussaillage", "Abattre un arbre"),
@@ -85,7 +87,7 @@ dict(
     "Après le chantier, les branches sont broyées et évacuées, et le bois peut être laissé sur place, coupé en bûches, si vous le souhaitez. Le terrain est rendu propre.",
   ],
   variantes=[
-    ("elagage-arbre-jardin-avant-apres-reyes-elagage", "Élagage d'un grand arbre", "Les branches trop longues ou mortes sont coupées aux bons endroits : l'arbre est allégé sans être abîmé."),
+    ("elagage-arbre-jardin-avant-apres-reyes-elagage" if _LOOK == "B" else "elagage-chene-carvin-avant-apres-reyes-elagage", "Élagage d'un grand arbre", "Les branches trop longues ou mortes sont coupées aux bons endroits : l'arbre est allégé sans être abîmé."),
     ("abattage-sapin-jardin-avant-apres-reyes-elagage", "Abattage près d'une maison", "L'arbre est démonté par morceaux, descendus un à un, sans toucher la maison ni la clôture."),
     ("dessouchage-rogneuse-souche-reyes-elagage", "Dessouchage et finitions", "La souche est rognée sous le niveau du sol, branches broyées, bois coupé ou évacué selon le devis."),
   ],
