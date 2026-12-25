@@ -342,13 +342,14 @@ a.pastille:hover{background:#fff}
 # Haut de page « version C » (choisie le 25/12, version B du test « look ») : sur ordinateur, titre et bouton Appeler en haut,
 # formulaire à gauche, photo entière à droite, à peine plus haute que le formulaire. Téléphone : rien ne change.
 # Fond « vert pâle » (25/12, à valider) : seulement avec le haut version C (accueil, élagage), texte foncé
-FOND_PALE = ("<style>.hero,.sv-hero{--sauge-f:#E3EDDA;color:#222A24}"
+FOND_PALE = ("<style>@media(min-width:821px){.hero,.sv-hero{--sauge-f:#E3EDDA;color:#222A24}"
              ".hero h1,.sv-hero h1{color:#1F3A24}.hero h1 [data-titre-travaux]{color:#A04A30}.hero .phrase,.sv-hero .phrase{color:#2F3B33}"
-             ".sv-hero .pastille-clair,.sv-hero .kicker{color:#2F3B33}"
              ".hero .btn-blanc,.sv-hero .btn-blanc{background:#2F5E35!important;color:#fff!important}"
-             ".hero .form-card,.sv-hero .carte-devis{box-shadow:0 18px 40px -18px rgba(34,42,36,.35)!important}"
-             ".hero::before,.sv-hero::before{opacity:0}"
-             "@media(max-width:820px){.hero::before,.sv-hero::before{opacity:1;background:linear-gradient(to bottom,rgba(227,237,218,.2) 0,rgba(227,237,218,.92) 34px,#E3EDDA 90px)!important}}</style>")
+             ".hero .form-card,.sv-hero .carte-devis{box-shadow:0 18px 40px -18px rgba(34,42,36,.35)!important}}"
+             # téléphone : la photo se voit en fond sur toute la hauteur du haut de page, voile sombre léger, texte blanc
+             "@media(max-width:820px){.hero,.sv-hero{background-size:cover!important;background-position:center 35%!important}"
+             ".hero::before,.sv-hero::before{background:linear-gradient(to bottom,rgba(20,28,22,.3) 0,rgba(20,28,22,.55) 45%,rgba(20,28,22,.7) 100%)!important}"
+             ".hero h1,.sv-hero h1,.hero .phrase,.sv-hero .phrase{text-shadow:0 1px 3px rgba(0,0,0,.6)}}</style>")
 
 
 def haut_c_accueil(img):
