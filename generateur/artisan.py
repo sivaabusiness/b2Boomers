@@ -341,16 +341,28 @@ a.pastille:hover{background:#fff}
 
 # Haut de page « version C » (choisie le 25/12, version B du test « look ») : sur ordinateur, titre et bouton Appeler en haut,
 # formulaire à gauche, photo entière à droite, à peine plus haute que le formulaire. Téléphone : rien ne change.
-# Fond « vert pâle » (25/12, à valider) : seulement avec le haut version C (accueil, élagage), texte foncé
-FOND_PALE = ("<style>@media(min-width:821px){.hero,.sv-hero{--sauge-f:#E3EDDA;color:#222A24}"
-             ".hero h1,.sv-hero h1{color:#1F3A24}.hero h1 [data-titre-travaux]{color:#A04A30}.hero .phrase,.sv-hero .phrase{color:#2F3B33}"
-             ".hero .btn-blanc,.sv-hero .btn-blanc{background:#2F5E35!important;color:#fff!important}"
-             ".hero .form-card,.sv-hero .carte-devis{box-shadow:0 18px 40px -18px rgba(34,42,36,.35)!important}}"
-             # téléphone (piste 2, 25/12) : photo nette en haut, le grimpeur derrière le titre ; fond vert foncé derrière le formulaire
-             "@media(max-width:820px){body .hero,body .sv-hero{background:linear-gradient(to bottom,transparent 0,transparent 200px,#2F3B33 300px),"
-             "url('photos/grimpeur-tronconneuse-reyes-elagage.webp') 0 -120px/100% auto no-repeat,#2F3B33!important}"
-             ".hero::before,.sv-hero::before{background:linear-gradient(to bottom,rgba(20,28,22,.15) 0,rgba(20,28,22,.45) 120px,rgba(20,28,22,0) 260px)!important}"
-             ".hero h1,.sv-hero h1,.hero .phrase,.sv-hero .phrase{text-shadow:0 1px 4px rgba(0,0,0,.8)!important}}</style>")
+# Fond « vert pâle » (25/12) sur ordinateur, texte foncé. Téléphone (piste 2) : la photo nette en haut, voile plus
+# foncé derrière le titre seulement, puis vert foncé derrière le formulaire. Réglé pour 320 à 430 px de large.
+POS_MOB = {"grimpeur-tronconneuse-reyes-elagage": "center -105px"}  # cadrage téléphone par photo (sinon : haut de la photo)
+
+
+def fond_b(img):
+    pos = POS_MOB.get(img, "center 0")
+    return ("<style>@media(min-width:821px){.hero,.sv-hero{--sauge-f:#E3EDDA;color:#222A24}"
+            ".hero h1,.sv-hero h1{color:#1F3A24}.hero h1 [data-titre-travaux]{color:#A04A30}.hero .phrase,.sv-hero .phrase{color:#2F3B33}"
+            ".hero .btn-blanc,.sv-hero .btn-blanc{background:#2F5E35!important;color:#fff!important}"
+            ".hero .form-card,.sv-hero .carte-devis{box-shadow:0 18px 40px -18px rgba(34,42,36,.35)!important}}"
+            "@media(max-width:820px){"
+            f"body .hero,body .sv-hero{{background:linear-gradient(to bottom,rgba(47,59,51,0) 0,rgba(47,59,51,0) 52vw,#2F3B33 78vw),url('photos/{img}.webp') {pos}/112% auto no-repeat,#2F3B33!important}}"
+            ".hero::before,.sv-hero::before{background:linear-gradient(to bottom,rgba(20,28,22,.25) 0,rgba(20,28,22,.62) 30vw,rgba(20,28,22,.35) 60vw,rgba(20,28,22,0) 80vw)!important}"
+            ".hero h1,.sv-hero h1,.hero .phrase,.sv-hero .phrase{text-shadow:0 1px 4px rgba(0,0,0,.85)!important}"
+            ".hero h1 [data-titre-travaux]{color:#fff!important}"
+            ".pastille{font-size:13.5px;padding:5px 11px;margin-bottom:8px!important;white-space:nowrap}}"
+            "@media(max-width:380px){.pastille{font-size:12px;padding:4px 9px;gap:5px}.pastille .g{width:15px;height:15px}"
+            ".marque{font-size:13.5px!important;max-width:128px!important}.logo{width:30px!important;height:30px!important}"
+            ".hero .phrase,.sv-hero .phrase{font-size:13.5px!important}}"
+            "@media(max-width:820px) and (max-height:620px){.hero .phrase,.sv-hero .phrase{display:none}}"
+            "</style>")
 
 
 def haut_c_accueil(img):
@@ -391,9 +403,10 @@ def appliquer(nom, h):
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
                   f"Élagage, abattage et entretien réalisés par une entreprise de {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
     if nom == "index.html" and HERO:
-        h = h.replace("</head>", haut_c_accueil(HERO) + FOND_PALE + "</head>", 1)
-    if nom == "elagage-abattage.html":
-        h = h.replace("</head>", haut_c_service("grimpeur-tronconneuse-reyes-elagage") + FOND_PALE + "</head>", 1)
+        h = h.replace("</head>", haut_c_accueil(HERO) + fond_b(HERO) + "</head>", 1)
+    m = re.search(r"""<section class="sv-hero" style="background-image:url\('photos/([a-z0-9-]+)\.webp'\)""", h)
+    if m:  # toutes les pages de services : même haut de page, avec la photo du haut de la page
+        h = h.replace("</head>", haut_c_service(m.group(1)) + fond_b(m.group(1)) + "</head>", 1)
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="[^"]+" width="1600" height="1000"',
