@@ -47,8 +47,8 @@ def main():
     cl = GoogleAdsClient(os.path.join(pack, "env.local.txt")); cid = cl.customer_id
 
     ops, journal, vus = [], [], set()
-    for r in cl.search(cid, "SELECT campaign_asset.resource_name, campaign_asset.status, asset.resource_name, "
-                             "asset.sitelink_asset.link_text, asset.final_urls FROM campaign_asset "
+    for r in cl.search(cid, "SELECT campaign.name, campaign_asset.resource_name, campaign_asset.status, "
+                             "asset.resource_name, asset.sitelink_asset.link_text, asset.final_urls FROM campaign_asset "
                              f"WHERE campaign.name = '{NOM}' AND campaign_asset.field_type = 'SITELINK' "
                              "AND campaign_asset.status != 'REMOVED'"):
         a_res = r["asset"]
