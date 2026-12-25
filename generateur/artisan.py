@@ -346,10 +346,10 @@ a.pastille:hover{background:#fff}
 POS_MOB = {"grimpeur-tronconneuse-reyes-elagage": "center -105px"}
 # Pages où, sur téléphone, la photo se voit mieux nette au-dessus du titre (le formulaire tient encore en entier au 1er écran)
 PHOTO_DESSUS = {"cloture-beton-posee-reyes-elagage", "gazon-pose-sallaumines-reyes-elagage"}
-PHOTO_DESSUS_CSS = ("<style>@media(max-width:820px){{body .sv-hero{{background:linear-gradient(to bottom,rgba(47,59,51,0) 0,rgba(47,59,51,0) 36vw,#2F3B33 56vw),"
-                    "url('photos/{img}.webp') center 0/auto 60vw no-repeat,#2F3B33!important}}"
-                    ".sv-hero::before{{background:linear-gradient(to bottom,rgba(20,28,22,0) 0,rgba(20,28,22,0) 30vw,rgba(20,28,22,.6) 42vw,rgba(20,28,22,0) 100%)!important}}"
-                    ".sv-hero .wrap{{padding-top:34vw!important}}}}</style>")  # cadrage téléphone par photo (sinon : haut de la photo)
+PHOTO_DESSUS_CSS = ("<style>@media(max-width:820px){{body .sv-hero{{background:linear-gradient(to bottom,rgba(47,59,51,0) 0,rgba(47,59,51,0) 30vw,#2F3B33 52vw),"
+                    "url('photos/{img}.webp') center 0/100% auto no-repeat,#2F3B33!important}}"
+                    ".sv-hero::before{{background:linear-gradient(to bottom,rgba(20,28,22,0) 0,rgba(20,28,22,0) 26vw,rgba(20,28,22,.6) 38vw,rgba(20,28,22,0) 100%)!important}}"
+                    ".sv-hero .wrap{{padding-top:30vw!important}}}}</style>")  # cadrage téléphone par photo (sinon : haut de la photo)
 
 
 def fond_b(img):
