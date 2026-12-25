@@ -346,8 +346,10 @@ a.pastille:hover{background:#fff}
 POS_MOB = {"grimpeur-tronconneuse-reyes-elagage": "center -105px"}
 # Pages où, sur téléphone, la photo se voit mieux nette au-dessus du titre (le formulaire tient encore en entier au 1er écran)
 PHOTO_DESSUS = {"cloture-beton-posee-reyes-elagage", "gazon-pose-sallaumines-reyes-elagage"}
+# Décalage vertical de la photo (téléphone) pour garder le sujet au-dessus du titre
+DESSUS_Y = {"cloture-beton-posee-reyes-elagage": "-21vw"}
 PHOTO_DESSUS_CSS = ("<style>@media(max-width:820px){{body .sv-hero{{background:linear-gradient(to bottom,rgba(47,59,51,0) 0,rgba(47,59,51,0) 30vw,#2F3B33 52vw),"
-                    "url('photos/{img}.webp') center 0/100% auto no-repeat,#2F3B33!important}}"
+                    "url('photos/{img}.webp') center {y}/100% auto no-repeat,#2F3B33!important}}"
                     ".sv-hero::before{{background:linear-gradient(to bottom,rgba(20,28,22,0) 0,rgba(20,28,22,0) 26vw,rgba(20,28,22,.6) 38vw,rgba(20,28,22,0) 100%)!important}}"
                     ".sv-hero .wrap{{padding-top:30vw!important}}}}</style>")  # cadrage téléphone par photo (sinon : haut de la photo)
 
@@ -412,7 +414,7 @@ def appliquer(nom, h):
         h = h.replace("</head>", haut_c_accueil(HERO) + fond_b(HERO) + "</head>", 1)
     m = re.search(r"""<section class="sv-hero" style="background-image:url\('photos/([a-z0-9-]+)\.webp'\)""", h)
     if m:  # toutes les pages de services : même haut de page, avec la photo du haut de la page
-        dessus = PHOTO_DESSUS_CSS.format(img=m.group(1)) if m.group(1) in PHOTO_DESSUS else ""
+        dessus = PHOTO_DESSUS_CSS.format(img=m.group(1), y=DESSUS_Y.get(m.group(1), "0")) if m.group(1) in PHOTO_DESSUS else ""
         h = h.replace("</head>", haut_c_service(m.group(1)) + fond_b(m.group(1)) + dessus + "</head>", 1)
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
