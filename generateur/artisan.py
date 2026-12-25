@@ -346,10 +346,11 @@ FOND_PALE = ("<style>@media(min-width:821px){.hero,.sv-hero{--sauge-f:#E3EDDA;co
              ".hero h1,.sv-hero h1{color:#1F3A24}.hero h1 [data-titre-travaux]{color:#A04A30}.hero .phrase,.sv-hero .phrase{color:#2F3B33}"
              ".hero .btn-blanc,.sv-hero .btn-blanc{background:#2F5E35!important;color:#fff!important}"
              ".hero .form-card,.sv-hero .carte-devis{box-shadow:0 18px 40px -18px rgba(34,42,36,.35)!important}}"
-             # téléphone : la photo se voit en fond sur toute la hauteur du haut de page, voile sombre léger, texte blanc
-             "@media(max-width:820px){.hero,.sv-hero{background-size:cover!important;background-position:center 35%!important}"
-             ".hero::before,.sv-hero::before{background:linear-gradient(to bottom,rgba(20,28,22,.3) 0,rgba(20,28,22,.55) 45%,rgba(20,28,22,.7) 100%)!important}"
-             ".hero h1,.sv-hero h1,.hero .phrase,.sv-hero .phrase{text-shadow:0 1px 3px rgba(0,0,0,.6)}}</style>")
+             # téléphone (piste 2, 25/12) : photo nette en haut, le grimpeur derrière le titre ; fond vert foncé derrière le formulaire
+             "@media(max-width:820px){body .hero,body .sv-hero{background:linear-gradient(to bottom,transparent 0,transparent 200px,#2F3B33 300px),"
+             "url('photos/grimpeur-tronconneuse-reyes-elagage.webp') 0 -120px/100% auto no-repeat,#2F3B33!important}"
+             ".hero::before,.sv-hero::before{background:linear-gradient(to bottom,rgba(20,28,22,.15) 0,rgba(20,28,22,.45) 120px,rgba(20,28,22,0) 260px)!important}"
+             ".hero h1,.sv-hero h1,.hero .phrase,.sv-hero .phrase{text-shadow:0 1px 4px rgba(0,0,0,.8)!important}}</style>")
 
 
 def haut_c_accueil(img):
