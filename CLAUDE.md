@@ -40,7 +40,12 @@ Fichiers de connaissances :
     prévu. 50 km autour de Lens, équipe de 3, prêt à embaucher. FERMÉ du 19/12 au 03/01. 4 demandes envoyées → 4 devis, tous en
     attente des assurances (réponse en janvier). Autorisation photos/logo/avis PAS signée : rien de JS sur le site.
   - ArboGrimp (Christophe) : ARRÊTÉ (voulait payer au chantier signé, pas à la demande). 2 demandes reçues (bassin : rdv début janvier).
-  - Cherché : un 3e artisan CLÔTURE (demandes de clôture sans acheteur pendant la fermeture de JS).
+  - Bel Vert (Benjamin, Méricourt, raison sociale BERT-VERT PAYSAGE, SIREN 943 190 041, TVA non applicable) : clôtures, pavages,
+    terrasses, création minéral/végétal, tous gazons, terrassement, tontes, tailles de haies — couvre la clôture (peut combler le
+    3e artisan cherché ci-dessous). EN TEST : récapitulatif envoyé le 23/12 (jusqu'à 2 demandes gratuites, rappel le jour même, puis
+    935 €/5 demandes ou 1 870 €/10, soit 187 €/demande, sans engagement, exclusivité secteur). 30 km autour de Méricourt (15 rue des Narcisses),
+    formulaires envoyés sur WhatsApp. Autorisation nom/avis/photos envoyée le 23/12, pas encore signée : rien de Bel Vert sur le site.
+  - Cherché : un 3e artisan CLÔTURE (demandes de clôture sans acheteur pendant la fermeture de JS) — Bel Vert est candidat, à confirmer après le test.
   - Une demande ne va qu'à UNE entreprise ; un 2e devis seulement avec l'accord du client.
   - Prix d'une demande de tonte : à fixer.
 - Vraies demandes (au 22/12) : 13 = 9 formulaires + 4 appels (Mazingarbe 09/12, Aire-sur-la-Lys 10/12, portail électrique
@@ -106,6 +111,14 @@ Mettre à jour cette liste à chaque pause/reprise.
   2 minutes » faites le 19/12 (avec le formulaire entier dans le 1er écran mobile) ; « ← Modifier » existe déjà.
   Reste : avis juste sous le 1er écran. « On vous rappelle » / bouton « Obtenez votre devis » : à tester en A/B (IDEES_TESTS_AB.md n°6), pas en direct.
 - Les pages par service restent : ce sont elles qui convertissent (clôture ≈ 9 %) et elles servent au référencement.
+
+## Référencement et Facebook (décidé le 24/12)
+- PAS de fiche Google « Allô Paysagiste Artois » : Google exclut les sociétés de génération de prospects.
+- Pas de page « Prix d'une clôture » : ~36 recherches/mois dans nos fiches. L'utilisateur n'a pas les prix et ne veut pas
+  les demander à Bel Vert pour l'instant : ne pas relancer.
+- Page Facebook : essai de 6 semaines (05/01 → 13/02), bilan le 15/02. Textes : communication/facebook/PUBLICATIONS.md ;
+  connexion à Claude Code sur le Mac (jamais de jeton dans la discussion) : communication/facebook/CONNEXION_MAC.md.
+  Accord de Manolo pour Facebook à confirmer. État au 24/12 : page pas encore confirmée comme créée.
 
 ## Façon de travailler
 - L'utilisateur lance les scripts Google Ads sur son Mac depuis ~/Desktop/b2Boomers-claude-gracious-hypatia-tvrggh
