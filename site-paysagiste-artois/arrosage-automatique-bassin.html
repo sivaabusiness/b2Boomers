@@ -467,6 +467,8 @@ footer.pied .tel a{color:#fff;font-weight:700;font-size:19px;text-decoration:non
 .sv-var p{margin:0 20px 14px;color:var(--gris);font-size:16px}
 .sv-var a{margin:auto 20px 20px;font-weight:700;color:var(--brique);text-decoration:none}
 .sv-inclus{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.sv-mini{display:none}
+@media(max-width:820px){.sv-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sv-mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}}
 .sombre .garanties{border-top-color:rgba(255,255,255,.18);color:#fff}
 .sombre .garanties li::before{color:#F2B9A2}
 .sv-autres ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -709,6 +711,7 @@ html{scroll-behavior:smooth}
   <div class="wrap sv-inclus">
     <div><p class="kicker">Ce qui est inclus</p><h2 class="t">Tout est compris, de la visite au nettoyage</h2></div>
     <ul class="garanties"><li>Visite et devis gratuits</li><li>Plan du réseau par zones</li><li>Tranchées et pose des tuyaux enterrés</li><li>Arroseurs escamotables et goutte-à-goutte</li><li>Programmateur réglé selon les saisons</li><li>Bassin d'ornement sur demande</li></ul>
+    <div class="sv-mini" aria-hidden="true"><img src="photos/arrosage-tuyere.webp" alt="" width="200" height="200" loading="lazy" srcset="photos/w/arrosage-tuyere-200.webp 200w, photos/w/arrosage-tuyere-400.webp 400w, photos/w/arrosage-tuyere-600.webp 600w, photos/w/arrosage-tuyere-800.webp 800w, photos/arrosage-tuyere.webp 1184w" sizes="31vw"><img src="photos/bassin-jardin.webp" alt="" width="200" height="200" loading="lazy" srcset="photos/w/bassin-jardin-200.webp 200w, photos/w/bassin-jardin-400.webp 400w, photos/w/bassin-jardin-600.webp 600w, photos/w/bassin-jardin-800.webp 800w, photos/bassin-jardin.webp 1184w" sizes="31vw"><img src="photos/conseil-client.webp" alt="" width="200" height="200" loading="lazy" srcset="photos/w/conseil-client-200.webp 200w, photos/w/conseil-client-400.webp 400w, photos/w/conseil-client-600.webp 600w, photos/conseil-client.webp 800w" sizes="31vw"></div>
   </div>
 </section>
 <section class="s">
@@ -742,7 +745,7 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 <section class="final">
-  <img class="fond" src="photos/equipe.webp" alt="" width="1600" height="1000" loading="lazy" srcset="photos/w/equipe-200.webp 200w, photos/w/equipe-400.webp 400w, photos/w/equipe-600.webp 600w, photos/w/equipe-800.webp 800w, photos/equipe.webp 1184w" sizes="(max-width:820px) 92vw, 580px">
+  <img class="fond" src="photos/equipe-reyes-elagage.webp" alt="" width="1600" height="1000" loading="lazy" srcset="photos/w/equipe-reyes-elagage-400.webp 400w, photos/equipe-reyes-elagage.webp 574w" sizes="(max-width:820px) 92vw, 580px">
   <div class="wrap">
     <h2>Parlons de votre projet</h2>
     <p>Devis et déplacement gratuits, sans engagement.</p>

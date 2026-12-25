@@ -85,7 +85,7 @@ dict(
     "Après le chantier, les branches sont broyées et évacuées, et le bois peut être laissé sur place, coupé en bûches, si vous le souhaitez. Le terrain est rendu propre.",
   ],
   variantes=[
-    ("elagage-chene-carvin-avant-apres-reyes-elagage", "Élagage d'un grand arbre", "Les branches trop longues ou mortes sont coupées aux bons endroits : l'arbre est allégé sans être abîmé."),
+    ("elagage-arbre-jardin-avant-apres-reyes-elagage", "Élagage d'un grand arbre", "Les branches trop longues ou mortes sont coupées aux bons endroits : l'arbre est allégé sans être abîmé."),
     ("abattage-sapin-jardin-avant-apres-reyes-elagage", "Abattage près d'une maison", "L'arbre est démonté par morceaux, descendus un à un, sans toucher la maison ni la clôture."),
     ("dessouchage-rogneuse-souche-reyes-elagage", "Dessouchage et finitions", "La souche est rognée sous le niveau du sol, branches broyées, bois coupé ou évacué selon le devis."),
   ],
