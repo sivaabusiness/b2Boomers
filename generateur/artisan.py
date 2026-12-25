@@ -44,16 +44,16 @@ PH = {
     "equipe-reyes-elagage-chantier-abattage": "L'équipe d'élagueurs sur un chantier d'abattage",
     "taille-haie-thuyas-jardin-avant-apres-reyes-elagage": "Taille d'une haie de thuyas le long d'un jardin, déchets sur bâche : avant et après",
     # photos ajoutées le 25/12 (choisies par l'utilisateur)
-    "grimpeur-corde-conifere-reyes-elagage": "Élagueur grimpeur encordé en haut d'un conifère",
+    "grimpeur-corde-conifere-reyes-elagage": "Élagueur grimpeur encordé en haut d'un arbre",
     "grimpeur-branche-reyes-elagage": "Élagueur grimpeur qui coupe une branche, encordé",
     "grimpeur-assis-pin-reyes-elagage": "Élagueur grimpeur en haut d'un pin, pendant le démontage",
-    "grimpeur-tronconneuse-reyes-elagage": "Élagueur grimpeur à la tronçonneuse dans un saule",
+    "grimpeur-tronconneuse-reyes-elagage": "Élagueur grimpeur à la tronçonneuse, encordé dans un arbre",
     "grimpeur-branche-miroir-reyes-elagage": "Élagueur grimpeur qui coupe une branche, encordé",
     "gazon-pose-sallaumines-reyes-elagage": "Gazon en rouleau posé dans un jardin à Sallaumines",
     "gazon-rouleau-sallaumines-avant-apres-reyes-elagage": "Pose de 100 m² de gazon en rouleau à Sallaumines : avant et après",
     "cloture-beton-avant-apres-reyes-elagage": "Pose d'une clôture en plaques de béton : pendant et après",
     "cloture-beton-posee-reyes-elagage": "Clôture en plaques de béton posée, terrain nettoyé",
-    "nacelle-camion-haie-reyes-elagage": "Camion nacelle devant une haie, avant la taille",
+    "nacelle-camion-haie-reyes-elagage": "Camion nacelle devant une haie",
     "taille-grande-haie-avant-apres-reyes-elagage": "Grande haie reprise et taillée droit : avant et après",
     "grande-haie-taillee-reyes-elagage": "Grande haie taillée droit",
     "taille-haie-longue-avant-apres-reyes-elagage": "Longue haie taillée le long d'une pelouse : avant et après",
@@ -62,7 +62,7 @@ PH = {
     "jardin-tondu-reyes-elagage": "Jardin tondu et dégagé",
     "debroussaillage-pied-de-mur-avant-apres-reyes-elagage": "Pied de mur débroussaillé, le long d'un abri : avant et après",
     "abattage-tronc-debite-reyes-elagage": "Abattage d'un grand arbre : tronc débité et souche coupée net",
-    "abattage-coniferes-avant-apres-reyes-elagage": "Abattage de grands conifères au fond d'un terrain : avant et après",
+    "abattage-coniferes-avant-apres-reyes-elagage": "Abattage de grands conifères : avant et après",
     "elagage-arbre-jardin-avant-apres-reyes-elagage": "Élagage d'un grand arbre dans un jardin : avant et après",
 }
 PHOTOS = ["equipe-reyes-elagage", "elagage-sapin-nacelle-reyes-elagage", "elagueur-grimpeur-pin-reyes-elagage", "abattage-tronc-debite-reyes-elagage",
@@ -361,7 +361,7 @@ def appliquer(nom, h):
         if i >= 0:
             h = h[:j] + f"""
 <section class="photo-pleine"><style>.photo-pleine{{background:var(--sauge-f);padding:26px 0 30px}}.photo-pleine figure{{margin:0 auto;max-width:560px}}.photo-pleine img{{width:100%;border-radius:18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}}.photo-pleine figcaption{{color:rgba(255,255,255,.85);text-align:center;font-size:15px;margin-top:10px}}</style>
-  <div class="wrap"><figure><img src="photos/{HERO}.webp" alt="{E(PH.get(HERO, ''))}" width="600" height="600" loading="lazy"><figcaption>{E(PH.get(HERO, ''))}, près de {VILLE}</figcaption></figure></div>
+  <div class="wrap"><figure><img src="photos/{HERO}.webp" alt="{E(PH.get(HERO, ''))}" width="600" height="600" loading="lazy"><figcaption>{E(PH.get(HERO, ''))}</figcaption></figure></div>
 </section>""" + h[j:]
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
