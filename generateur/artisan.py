@@ -355,6 +355,14 @@ def appliquer(nom, h):
     # pied de page de toutes les pages : qui réalise les travaux
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
                   f"Élagage, abattage et entretien réalisés par une entreprise de {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
+    if nom == "index.html" and HERO:
+        # la photo du haut est en grande partie cachée par le titre et le formulaire : on la montre entière juste dessous (25/12)
+        i = h.find('<section class="hero"'); j = h.find("</section>", i) + len("</section>")
+        if i >= 0:
+            h = h[:j] + f"""
+<section class="photo-pleine"><style>.photo-pleine{{background:var(--sauge-f);padding:26px 0 30px}}.photo-pleine figure{{margin:0 auto;max-width:560px}}.photo-pleine img{{width:100%;border-radius:18px;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}}.photo-pleine figcaption{{color:rgba(255,255,255,.85);text-align:center;font-size:15px;margin-top:10px}}</style>
+  <div class="wrap"><figure><img src="photos/{HERO}.webp" alt="{E(PH.get(HERO, ''))}" width="600" height="600" loading="lazy"><figcaption>{E(PH.get(HERO, ''))}, près de {VILLE}</figcaption></figure></div>
+</section>""" + h[j:]
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="[^"]+" width="1600" height="1000"',
