@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """Corrige 4 des 6 liens annexes (sitelinks) de la campagne : ils menaient aux pages
 tunnel devis-*.html (courtes, 0 demande) au lieu des vraies pages de service qui convertissent.
+Met aussi en pause « Arrosage et bassin » : presque pas de visites (2/30 j) et surtout plus
+aucun artisan ne fait ce service (ArboGrimp arrêté, JS ne le liste pas) — une demande dessus
+ne se vendrait pas. « Devis en 2 minutes » (6 visites/30 j, trop peu pour juger) est gardé.
 
     python3 campagne/corriger_sitelinks.py --dry     -> montre avant/après, Google vérifie, rien ne change
     python3 campagne/corriger_sitelinks.py --apply   -> applique, puis relit le compte pour vérifier
 
-Repéré par campagne/liens.py le 25/12. Les 2 autres sitelinks (« Arrosage et bassin »,
-« Devis en 2 minutes ») sont de vraies pages à part : non touchés.
+Repéré par campagne/liens.py le 25/12.
 """
 import argparse, datetime, json, os, sys
 
@@ -19,6 +21,8 @@ CORRECTIONS = {
     "Devis Aménagement Jardin": "https://allopaysagisteartois.fr/creation-jardin.html?travaux=amenagement-jardin",
     "Devis Entretien Jardin": "https://allopaysagisteartois.fr/elagage-abattage.html?travaux=entretien-jardin",
 }
+# link_text du sitelink à mettre en pause (pas de suppression) : pas d'artisan pour ce service
+A_PAUSER = {"Arrosage et bassin"}
 
 
 def trouver_pack(arg):
@@ -43,12 +47,23 @@ def main():
     cl = GoogleAdsClient(os.path.join(pack, "env.local.txt")); cid = cl.customer_id
 
     ops, journal, vus = [], [], set()
-    for r in cl.search(cid, "SELECT campaign_asset.status, asset.resource_name, asset.sitelink_asset.link_text, "
-                             "asset.final_urls FROM campaign_asset "
+    for r in cl.search(cid, "SELECT campaign_asset.resource_name, campaign_asset.status, asset.resource_name, "
+                             "asset.sitelink_asset.link_text, asset.final_urls FROM campaign_asset "
                              f"WHERE campaign.name = '{NOM}' AND campaign_asset.field_type = 'SITELINK' "
                              "AND campaign_asset.status != 'REMOVED'"):
         a_res = r["asset"]
         texte = a_res.get("sitelinkAsset", {}).get("linkText", "")
+        if texte in A_PAUSER:
+            vus.add(texte)
+            ca_res = r["campaignAsset"]["resourceName"]
+            if r["campaignAsset"]["status"] == "PAUSED":
+                print(f"   .  {texte:30} déjà en pause")
+                continue
+            print(f"   ⏸ {texte:30} → PAUSED (pas d'artisan pour ce service)")
+            journal.append({"resource": ca_res, "texte": texte, "pause": True})
+            ops.append({"campaignAssetOperation": {"update": {"resourceName": ca_res, "status": "PAUSED"},
+                        "updateMask": "status"}})
+            continue
         if texte not in CORRECTIONS:
             print(f"   =  {texte:30} inchangé")
             continue
@@ -63,7 +78,7 @@ def main():
         ops.append({"assetOperation": {"update": {"resourceName": a_res["resourceName"], "finalUrls": [apres]},
                     "updateMask": "final_urls"}})
 
-    manquants = set(CORRECTIONS) - vus
+    manquants = (set(CORRECTIONS) | A_PAUSER) - vus
     for texte in manquants:
         print(f"   (introuvable dans le compte : {texte})")
 
