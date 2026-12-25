@@ -343,7 +343,13 @@ a.pastille:hover{background:#fff}
 # formulaire à gauche, photo entière à droite, à peine plus haute que le formulaire. Téléphone : rien ne change.
 # Fond « vert pâle » (25/12) sur ordinateur, texte foncé. Téléphone (piste 2) : la photo nette en haut, voile plus
 # foncé derrière le titre seulement, puis vert foncé derrière le formulaire. Réglé pour 320 à 430 px de large.
-POS_MOB = {"grimpeur-tronconneuse-reyes-elagage": "center -105px"}  # cadrage téléphone par photo (sinon : haut de la photo)
+POS_MOB = {"grimpeur-tronconneuse-reyes-elagage": "center -105px"}
+# Pages où, sur téléphone, la photo se voit mieux nette au-dessus du titre (le formulaire tient encore en entier au 1er écran)
+PHOTO_DESSUS = {"cloture-beton-posee-reyes-elagage", "gazon-pose-sallaumines-reyes-elagage"}
+PHOTO_DESSUS_CSS = ("<style>@media(max-width:820px){{body .sv-hero{{background:linear-gradient(to bottom,rgba(47,59,51,0) 0,rgba(47,59,51,0) 36vw,#2F3B33 56vw),"
+                    "url('photos/{img}.webp') center 0/auto 60vw no-repeat,#2F3B33!important}}"
+                    ".sv-hero::before{{background:linear-gradient(to bottom,rgba(20,28,22,0) 0,rgba(20,28,22,0) 30vw,rgba(20,28,22,.6) 42vw,rgba(20,28,22,0) 100%)!important}}"
+                    ".sv-hero .wrap{{padding-top:34vw!important}}}}</style>")  # cadrage téléphone par photo (sinon : haut de la photo)
 
 
 def fond_b(img):
@@ -406,7 +412,8 @@ def appliquer(nom, h):
         h = h.replace("</head>", haut_c_accueil(HERO) + fond_b(HERO) + "</head>", 1)
     m = re.search(r"""<section class="sv-hero" style="background-image:url\('photos/([a-z0-9-]+)\.webp'\)""", h)
     if m:  # toutes les pages de services : même haut de page, avec la photo du haut de la page
-        h = h.replace("</head>", haut_c_service(m.group(1)) + fond_b(m.group(1)) + "</head>", 1)
+        dessus = PHOTO_DESSUS_CSS.format(img=m.group(1)) if m.group(1) in PHOTO_DESSUS else ""
+        h = h.replace("</head>", haut_c_service(m.group(1)) + fond_b(m.group(1)) + dessus + "</head>", 1)
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="[^"]+" width="1600" height="1000"',
