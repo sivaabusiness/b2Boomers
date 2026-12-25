@@ -339,6 +339,39 @@ a.pastille:hover{background:#fff}
 """
 
 
+# Haut de page « version C » (choisie le 25/12, version B du test « look ») : sur ordinateur, titre et bouton Appeler en haut,
+# formulaire à gauche, photo entière à droite, à peine plus haute que le formulaire. Téléphone : rien ne change.
+# Fond « vert pâle » (25/12, à valider) : seulement avec le haut version C (accueil, élagage), texte foncé
+FOND_PALE = ("<style>.hero,.sv-hero{--sauge-f:#E3EDDA;color:#222A24}"
+             ".hero h1,.sv-hero h1{color:#1F3A24}.hero h1 [data-titre-travaux]{color:#A04A30}.hero .phrase,.sv-hero .phrase{color:#2F3B33}"
+             ".sv-hero .pastille-clair,.sv-hero .kicker{color:#2F3B33}"
+             ".hero .btn-blanc,.sv-hero .btn-blanc{background:#2F5E35!important;color:#fff!important}"
+             ".hero .form-card,.sv-hero .carte-devis{box-shadow:0 18px 40px -18px rgba(34,42,36,.35)!important}"
+             ".hero::before,.sv-hero::before{opacity:0}"
+             "@media(max-width:820px){.hero::before,.sv-hero::before{opacity:1;background:linear-gradient(to bottom,rgba(227,237,218,.2) 0,rgba(227,237,218,.92) 34px,#E3EDDA 90px)!important}}</style>")
+
+
+def haut_c_accueil(img):
+    return ("<style>@media(min-width:821px){"
+            ".hero{background:var(--sauge-f)!important}.hero::before{display:none}"
+            ".hero .wrap{grid-template-columns:1.05fr .95fr!important;column-gap:36px!important;row-gap:14px!important;align-items:start!important;min-height:0!important;padding-top:26px!important;padding-bottom:30px!important}"
+            ".hero .wrap>div:first-child{grid-column:1/span 2;grid-row:1}.hero .wrap>.form-card{grid-column:1;grid-row:2;padding:20px}"
+            f".hero .wrap::after{{content:\"\";grid-column:2;grid-row:2;align-self:stretch;margin:-12px 0;background:url('photos/{img}.webp') center 45%/cover;border-radius:20px}}"
+            ".hero h1{font-size:38px!important}.hero .sous,.hero .puces{display:none!important}.hero .phrase{margin:6px 0 10px!important;font-size:17px!important}"
+            ".hero .btn-blanc{min-height:44px!important;font-size:16px!important}}</style>")
+
+
+def haut_c_service(img):
+    return ("<style>@media(min-width:821px){"
+            ".sv-hero{background:var(--sauge-f)!important;min-height:0!important}.sv-hero::before{display:none}"
+            ".sv-hero .wrap.sv-hero-g{display:grid;grid-template-columns:1.05fr .95fr!important;column-gap:36px!important;row-gap:14px!important;align-items:start!important;padding-top:26px!important;padding-bottom:30px!important}"
+            ".sv-hero-g>div:first-child{grid-column:1/span 2;grid-row:1}.sv-hero-g>.carte-devis{grid-column:1;grid-row:2}"
+            f".sv-hero-g::after{{content:\"\";grid-column:2;grid-row:2;align-self:stretch;margin:-12px 0;background:url('photos/{img}.webp') center 45%/cover;border-radius:20px}}"
+            ".sv-hero h1{font-size:32px!important}.sv-hero .kicker,.sv-hero .sous,.sv-hero .carte-devis h3{display:none!important}"
+            ".sv-hero .pastille{margin-bottom:8px!important}.sv-hero .phrase{margin:4px 0 10px!important}.sv-hero .act .btn{min-height:44px!important;font-size:16px!important}"
+            ".ariane{padding-top:8px;padding-bottom:8px}}</style>")
+
+
 def appliquer(nom, h):
     """Ajoute pastille, avis et bloc entreprise à une page déjà générée (si ACTIF)."""
     if not ACTIF:
@@ -355,15 +388,10 @@ def appliquer(nom, h):
     # pied de page de toutes les pages : qui réalise les travaux
     h = h.replace("Travaux réalisés par des professionnels assurés. Photos d'illustration.",
                   f"Élagage, abattage et entretien réalisés par une entreprise de {VILLE}, depuis 2009. Certaines photos sont des illustrations.")
-    if nom == "index.html" and HERO == "grimpeur-tronconneuse-reyes-elagage":
-        # ordinateur : texte plus court et colonne du milieu libre, pour que le grimpeur se voie entre le titre et le formulaire (25/12)
-        h = h.replace("</head>", """<style>@media(min-width:821px){
-.hero{background-size:auto 140%!important;background-position:300px 42%!important}
-.hero::before{background:linear-gradient(90deg,rgba(34,42,36,.95) 0%,rgba(34,42,36,.9) 30%,rgba(34,42,36,.05) 45%,rgba(34,42,36,0) 62%,rgba(34,42,36,.35) 100%)!important}
-.hero .wrap{grid-template-columns:400px 1fr 380px!important;gap:24px!important}
-.hero .wrap>div:first-child{grid-column:1}.hero .wrap>.form-card{grid-column:3}
-.hero h1{font-size:40px!important}.hero .sous,.hero .puces{display:none!important}.hero .phrase{font-size:18px!important}
-}</style></head>""", 1)
+    if nom == "index.html" and HERO:
+        h = h.replace("</head>", haut_c_accueil(HERO) + FOND_PALE + "</head>", 1)
+    if nom == "elagage-abattage.html":
+        h = h.replace("</head>", haut_c_service("grimpeur-tronconneuse-reyes-elagage") + FOND_PALE + "</head>", 1)
     if nom == "index.html":
         # carte « Nos prestations » Élagage : vraie photo de Manolo (taille de haie)
         h = re.sub(r'<img src="photos/action-entretien-jardin\.webp" alt="[^"]+" width="1600" height="1000"',
