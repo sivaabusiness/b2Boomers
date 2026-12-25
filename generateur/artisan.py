@@ -13,7 +13,7 @@ NOM = "Reyes élagage"
 VILLE = "Lens"
 NOTE, NB, RELEVE = "5,0", "+130",  "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
-HERO, HERO_POS = os.environ.get("HERO_ACCUEIL") or None, "center"  # photo du haut : None = illustration du site (HERO_ACCUEIL=… pour les captures d'essai)
+HERO, HERO_POS = os.environ.get("HERO_ACCUEIL") or "grimpeur-branche-miroir-reyes-elagage", "center"  # photo du haut : None = illustration du site (HERO_ACCUEIL=… pour les captures d'essai)
 POINTS = [
     ("Depuis 2009", "Plus de 17 ans d'expertise à Lens : élagage, abattage et entretien."),
     ("Élagage à la nacelle", "Le bon outil pour les arbres hauts, sans abîmer le jardin."),
@@ -48,6 +48,7 @@ PH = {
     "grimpeur-branche-reyes-elagage": "Élagueur grimpeur qui coupe une branche, encordé",
     "grimpeur-assis-pin-reyes-elagage": "Élagueur grimpeur en haut d'un pin, pendant le démontage",
     "grimpeur-tronconneuse-reyes-elagage": "Élagueur grimpeur à la tronçonneuse dans un saule",
+    "grimpeur-branche-miroir-reyes-elagage": "Élagueur grimpeur qui coupe une branche, encordé",
     "gazon-pose-sallaumines-reyes-elagage": "Gazon en rouleau posé dans un jardin à Sallaumines",
     "gazon-rouleau-sallaumines-avant-apres-reyes-elagage": "Pose de 100 m² de gazon en rouleau à Sallaumines : avant et après",
     "cloture-beton-avant-apres-reyes-elagage": "Pose d'une clôture en plaques de béton : pendant et après",
@@ -56,6 +57,7 @@ PH = {
     "taille-grande-haie-avant-apres-reyes-elagage": "Grande haie reprise et taillée droit : avant et après",
     "grande-haie-taillee-reyes-elagage": "Grande haie taillée droit",
     "taille-haie-longue-avant-apres-reyes-elagage": "Longue haie taillée le long d'une pelouse : avant et après",
+    "haie-longue-taillee-reyes-elagage": "Longue haie taillée droit le long d'une pelouse",
     "tonte-herbes-hautes-avant-apres-reyes-elagage": "Herbes hautes coupées et pelouse tondue : avant et après",
     "jardin-tondu-reyes-elagage": "Jardin tondu et dégagé",
     "debroussaillage-pied-de-mur-avant-apres-reyes-elagage": "Pied de mur débroussaillé, le long d'un abri : avant et après",
@@ -78,7 +80,7 @@ PHOTOS_PAGE = {
                               "elagage-alignement-peupliers-avant-apres-reyes-elagage", "taille-arbres-tetard-avant-apres-reyes-elagage",
                               "dessouchage-rogneuse-souche-reyes-elagage", "dessouchage-rogneuse-souche-jardin-reyes-elagage",
                               "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
-    "entretien-jardin.html": ["taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-longue-avant-apres-reyes-elagage",
+    "entretien-jardin.html": ["tonte-herbes-hautes-avant-apres-reyes-elagage", "taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-longue-avant-apres-reyes-elagage",
                               "debroussaillage-pied-de-mur-avant-apres-reyes-elagage"],
     "plantations-massifs-haies.html": ["taille-haie-cypres-echelle-reyes-elagage", "taille-haie-thuyas-rue-avant-apres-reyes-elagage", "taille-haie-thuyas-jardin-avant-apres-reyes-elagage", "taille-haie-longue-avant-apres-reyes-elagage",
                                        "arrachage-thuya-devant-maison-avant-apres-reyes-elagage"],
@@ -100,11 +102,13 @@ REMPLACE_PHOTOS = [
     ("*", "equipe", "equipe-reyes-elagage"),                                      # équipe / appel final (img 8)
     ("index.html", "materiel", "nacelle-camion-haie-reyes-elagage"),              # bandeau « bien fait » (img 7)
     ("creation-jardin.html", "action-amenagement-jardin", "gazon-pose-sallaumines-reyes-elagage"),   # haut de page (img 11)
-    ("entretien-jardin.html", "action-entretien-jardin", "jardin-tondu-reyes-elagage"),             # haut de page (img 12)
+    ("entretien-jardin.html", "action-entretien-jardin", "haie-longue-taillee-reyes-elagage"),     # haut de page : haie taillée (img 10) ; l'avant/après 12 n'y était pas lisible
     ("plantations-massifs-haies.html", "haie-plantation", "grande-haie-taillee-reyes-elagage"),     # ouvrier à genoux (img 9)
 ]
 # Textes des cartes « réalisations types » qui suivent leur nouvelle photo
 REMPLACE_TEXTES = {
+    "entretien-jardin.html": [("background-position:center 8%", "background-position:center 75%")],  # haie taillée visible, pas le ciel
+    "index.html": [("Un jardin bien fait, ça se voit", "Un travail bien fait, ça se voit")],  # bandeau avec le camion nacelle (img 7)
     "clotures-portails.html": [("<h3>Pose des panneaux</h3>", "<h3>Clôture en plaques de béton</h3>"), ('alt="Pose des panneaux"', 'alt="Clôture en plaques de béton"'),
                                ("Poteaux alignés et scellés, panneaux fixés droit, à deux pour plus de précision.",
                                 "Ancienne clôture retirée, plaques de béton posées droit, terrain nettoyé à la fin.")],

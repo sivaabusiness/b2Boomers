@@ -73,7 +73,7 @@ dict(
   h1="Élagage et abattage d'arbres à Lens, Béthune, Arras et 40 km autour",
   title="Élagage et abattage d'arbres à Lens, Béthune, Arras | Devis gratuit",
   desc="Élagage, abattage et démontage d'arbres à Lens, Béthune, Arras : grimpeurs, nacelle, broyage et évacuation. Rappel sous 24 h, devis gratuit.",
-  photo="elagage-sapin-nacelle-reyes-elagage", focus="center 35%",
+  photo="grimpeur-tronconneuse-reyes-elagage", focus="center 30%",  # img 15 choisie le 25/12
   accroche="Arbre trop haut, branches au-dessus du toit, arbre malade ou couché par la tempête : on élague ou on abat, en sécurité.",
   form=dict(question="Quel travail ?", exemple="ex. grand sapin d'environ 15 m tout près de la maison, à abattre, bois à évacuer…",
             reponses=[("taille", "Élaguer, tailler un arbre"), ("debroussaillage", "Abattre un arbre"),
