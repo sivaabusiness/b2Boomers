@@ -13,7 +13,7 @@ NOM = "Reyes élagage"
 VILLE = "Lens"
 NOTE, NB, RELEVE = "5,0", "+130",  "décembre 2026"  # NOTE à remplir avec la note Google affichée sur la fiche (ex. "4,9")
 FICHE = "https://www.google.com/maps?cid=4250217460974700339"
-HERO, HERO_POS = os.environ.get("HERO_ACCUEIL") or "grimpeur-branche-miroir-reyes-elagage", "center"  # photo du haut : None = illustration du site (HERO_ACCUEIL=… pour les captures d'essai)
+HERO, HERO_POS = os.environ.get("HERO_ACCUEIL") or "grimpeur-tronconneuse-reyes-elagage", "center"  # photo du haut : None = illustration du site (HERO_ACCUEIL=… pour les captures d'essai)
 POINTS = [
     ("Depuis 2009", "Plus de 17 ans d'expertise à Lens : élagage, abattage et entretien."),
     ("Élagage à la nacelle", "Le bon outil pour les arbres hauts, sans abîmer le jardin."),
@@ -99,7 +99,10 @@ REMPLACE = {
 # Remplace toutes les apparitions de l'ancienne photo sur la page (haut de page, choix, cartes, galerie).
 REMPLACE_PHOTOS = [
     ("*", "action-cloture-portail", "cloture-beton-posee-reyes-elagage"),        # pose de clôture (img 6)
-    ("*", "equipe", "equipe-reyes-elagage"),                                      # équipe / appel final (img 8)
+    ("elagage-abattage.html", "equipe", "equipe-reyes-elagage"),                  # équipe / appel final (img 8) : seulement
+    ("plantations-massifs-haies.html", "equipe", "equipe-reyes-elagage"),         # sur les pages des travaux de Reyes (25/12)
+    ("entretien-jardin.html", "equipe", "equipe-reyes-elagage"),
+    ("*", "equipe", "chantier-propre"),                                           # ailleurs : plus de fausse « équipe » IA
     ("index.html", "materiel", "nacelle-camion-haie-reyes-elagage"),              # bandeau « bien fait » (img 7)
     ("creation-jardin.html", "action-amenagement-jardin", "gazon-pose-sallaumines-reyes-elagage"),   # haut de page (img 11)
     ("entretien-jardin.html", "action-entretien-jardin", "haie-longue-taillee-reyes-elagage"),     # haut de page : haie taillée (img 10) ; l'avant/après 12 n'y était pas lisible
