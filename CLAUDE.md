@@ -42,8 +42,8 @@ Fichiers de connaissances :
   - ArboGrimp (Christophe) : ARRÊTÉ (voulait payer au chantier signé, pas à la demande). 2 demandes reçues (bassin : rdv début janvier).
   - Bel Vert (Benjamin, Méricourt) : ARRÊTÉ (29/12, plus de réponse de sa part depuis l'envoi des formulaires sur WhatsApp).
   - Cherché : un 3e artisan CLÔTURE et maintenant aussi TERRASSE (demandes sans acheteur pendant la fermeture de JS,
-    19/12-03/01) — toujours ouvert, Bel Vert n'a pas abouti. Appel terrasse du 29/12 : resté sans artisan (JS fermé,
-    Bel Vert ne répond plus).
+    19/12-03/01) — toujours ouvert, Bel Vert n'a pas abouti. Appel terrasse URGENT du 29/12 (Loos-en-Gohelle) : resté
+    sans artisan depuis 2 jours (JS fermé, Bel Vert ne répond plus) — chercher un artisan en urgence.
   - Une demande ne va qu'à UNE entreprise ; un 2e devis seulement avec l'accord du client.
   - Prix d'une demande de tonte : à fixer.
 - Vraies demandes (au 22/12) : 13 = 9 formulaires + 4 appels (Mazingarbe 09/12, Aire-sur-la-Lys 10/12, portail électrique
