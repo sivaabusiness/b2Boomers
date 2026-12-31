@@ -100,6 +100,13 @@ Mettre à jour cette liste à chaque pause/reprise.
 - AUCUN TEST A/B EN COURS depuis le 19/12 (« phrase-etape2 » arrêté, B gardé ; voir site-paysagiste-artois/TESTS-AB.md).
   Prochain test voulu par l'utilisateur : « look » (photo du haut, fond des pages services, photos des choix, couleur du
   bouton Appeler), après 7 jours de mesure du formulaire mobile corrigé. Pendant un test : AUCUN changement visible.
+- INCIDENT (31/12) : la phrase étape 2 « Un seul appel, et on fixe le rendez-vous... » (mise en ligne le 24/12) avait
+  disparu du site en ligne sur toutes les pages (régression probable : un `vercel --prod` du 25/12 lancé depuis un
+  dossier local qui n'avait que la correction des liens devis.html, pas celle du 24/12, a réécrasé les autres pages).
+  Reconstatée et corrigée le 31/12 (redéploiement du dossier complet à jour) : vérifiée en ligne sur elagage-abattage,
+  clotures-portails, terrasses, creation-jardin, devis.html. **La mesure des 7 jours repart de zéro à partir du 31/12**
+  (la lecture du 31/12 qui disait « la phrase n'a pas aidé » est invalide : elle n'a été en ligne qu'un jour avant
+  d'être effacée). Leçon : toujours redéployer le dossier `site-paysagiste-artois` complet, jamais un seul fichier.
 - Voir site-paysagiste-artois/CLAUDE.md (règles du kit : moteur api/ lib/ demandes.html intouchable
   sans prompt du kit, un seul test A/B, pas de faux avis ni fausse urgence, pas de pop-up ni d'outil externe).
 - Champ « nom » obligatoire pour le moteur : un test qui le retire demande un prompt du kit.
